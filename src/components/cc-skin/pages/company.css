@@ -1,0 +1,280 @@
+/* Company pages (about, team, partners, contact, chicago, docs index). Scoped under .ccs-skin. */
+.ccs-skin .ccs-company-grid {
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 900px) {
+  .ccs-skin .ccs-company-grid--2 {
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .ccs-skin .ccs-company-grid--story {
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 64px;
+  }
+}
+.ccs-skin .ccs-company-body {
+  display: grid;
+  gap: 16px;
+  color: var(--ccs-muted);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  max-width: 62ch;
+}
+.ccs-skin .ccs-company-body p {
+  margin: 0;
+}
+.ccs-skin .ccs-company-body strong {
+  color: var(--ccs-ink);
+  font-weight: 500;
+}
+.ccs-skin .ccs-company-pad {
+  padding: 24px;
+}
+@media (min-width: 640px) {
+  .ccs-skin .ccs-company-pad {
+    padding: 32px;
+  }
+}
+.ccs-skin .ccs-company-person {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+}
+.ccs-skin .ccs-company-photo {
+  position: relative;
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--ccs-subtle);
+  margin-bottom: 16px;
+}
+.ccs-skin .ccs-company-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ccs-skin .ccs-company-people {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 560px) {
+  .ccs-skin .ccs-company-people {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 1000px) {
+  .ccs-skin .ccs-company-people--4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.ccs-skin a.ccs-company-person-card {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 20px;
+  color: inherit;
+  text-decoration: none;
+  min-height: 44px;
+}
+.ccs-skin .ccs-company-person-card .ccs-company-photo {
+  max-width: none;
+  margin-bottom: 12px;
+}
+.ccs-skin .ccs-company-name {
+  margin: 0;
+  color: var(--ccs-ink);
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.ccs-skin .ccs-company-text {
+  margin: 0;
+  color: var(--ccs-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.ccs-skin .ccs-company-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--ccs-ink);
+  font-family: var(--ccs-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.ccs-skin .ccs-company-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ccs-skin .ccs-company-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ccs-skin .ccs-company-list li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--ccs-hairline);
+  color: var(--ccs-muted);
+  line-height: 1.5;
+}
+.ccs-skin .ccs-company-list li:last-child {
+  border-bottom: 1px solid var(--ccs-hairline);
+}
+.ccs-skin .ccs-company-cta {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+.ccs-skin .ccs-company-cta .ccs-actions {
+  width: 100%;
+}
+@media (max-width: 639px) {
+  .ccs-skin .ccs-company-cta .ccs-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+.ccs-skin .ccs-company-terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ccs-soft);
+  font-family: var(--ccs-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+/* Forms */
+.ccs-skin .ccs-company-form {
+  display: grid;
+  gap: 16px;
+}
+.ccs-skin .ccs-company-form label {
+  color: var(--ccs-muted);
+}
+.ccs-skin .ccs-company-types {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.ccs-skin .ccs-company-type {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  min-height: 64px;
+  padding: 12px 8px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--ccs-surface);
+  color: var(--ccs-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  box-shadow: 0 0 0 1px var(--ccs-border);
+  cursor: pointer;
+}
+.ccs-skin .ccs-company-type[aria-pressed="true"] {
+  color: var(--ccs-ink);
+  box-shadow:
+    inset 0 -2px 0 var(--ccs-ink),
+    0 0 0 1px var(--ccs-ink);
+}
+.ccs-skin .ccs-company-submit {
+  border: 0;
+  cursor: pointer;
+  width: 100%;
+  justify-content: center;
+}
+.ccs-skin .ccs-company-submit:disabled {
+  opacity: 0.6;
+}
+.ccs-skin .ccs-company-error {
+  margin: 0;
+  color: var(--error, #b3261e);
+  font-size: 0.875rem;
+}
+.ccs-skin details.ccs-company-details {
+  border-radius: 3px;
+  padding: 0 16px;
+  box-shadow: 0 0 0 1px var(--ccs-hairline);
+}
+.ccs-skin details.ccs-company-details summary {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  cursor: pointer;
+  color: var(--ccs-ink);
+  font-weight: 500;
+}
+.ccs-skin details.ccs-company-details > div,
+.ccs-skin details.ccs-company-details > p {
+  padding-bottom: 16px;
+  color: var(--ccs-muted);
+  line-height: 1.55;
+}
+.ccs-skin .ccs-company-faq {
+  display: grid;
+  gap: 8px;
+}
+.ccs-skin .ccs-company-address {
+  font-style: normal;
+  color: var(--ccs-muted);
+  line-height: 1.6;
+}
+.ccs-skin .ccs-company-docs {
+  max-width: 920px;
+  margin-inline: auto;
+}
+@media (min-width: 900px) {
+  .ccs-skin .ccs-company-people--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.ccs-skin .ccs-company-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  padding: 14px 20px;
+  color: var(--ccs-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.ccs-skin .ccs-company-docs-window {
+  margin-top: 32px;
+  max-width: 720px;
+}
+.ccs-skin .ccs-company-list li {
+  padding: 12px 0;
+  align-items: start;
+}
+.ccs-skin .ccs-company-list li svg {
+  margin-top: 3px;
+}
+@media (max-width: 559px) {
+  .ccs-skin .ccs-company-person-card .ccs-company-photo {
+    aspect-ratio: 4 / 3;
+  }
+  .ccs-skin .ccs-company-person-card .ccs-company-photo img {
+    object-position: center 20%;
+  }
+}
+.ccs-skin .ccs-company-docs-card {
+  border-radius: 3px;
+}

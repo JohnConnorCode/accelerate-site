@@ -1,0 +1,227 @@
+/* Industries and Work pages in the Command Center skin. */
+.ccs-ind-groups {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+}
+.ccs-ind-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--ccs-border);
+  background: var(--ccs-surface);
+  color: var(--ccs-ink);
+  font: 500 11px/1 var(--ccs-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.ccs-ind-chip:hover {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ccs-ink) 35%, transparent);
+}
+.ccs-ind-chip:focus-visible {
+  outline: 2px solid var(--ccs-ink);
+  outline-offset: 2px;
+}
+.ccs-ind-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+}
+.ccs-ind-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 44px;
+  padding: 24px;
+  color: inherit;
+  text-decoration: none;
+}
+.ccs-ind-card p {
+  margin: 0;
+  color: var(--ccs-muted);
+  line-height: 1.5;
+}
+.ccs-ind-card .ccs-label {
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--ccs-ink);
+}
+.ccs-ind-group + .ccs-ind-group {
+  margin-top: clamp(40px, 6vw, 72px);
+}
+.ccs-ind-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ccs-hairline);
+}
+.ccs-ind-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
+}
+.ccs-ind-step {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: 24px;
+}
+.ccs-ind-step p,
+.ccs-ind-faq p {
+  margin: 0;
+  color: var(--ccs-muted);
+  line-height: 1.6;
+}
+.ccs-ind-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ccs-ink);
+  font: 500 11px/1.2 var(--ccs-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-color: var(--ccs-border);
+  text-underline-offset: 4px;
+}
+.ccs-ind-link:hover {
+  text-decoration-color: var(--ccs-ink);
+}
+.ccs-ind-measure {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+.ccs-ind-measure .ccs-card {
+  height: 100%;
+  padding: 24px;
+}
+.ccs-ind-measure dt {
+  margin: 0 0 10px;
+}
+.ccs-ind-measure dd {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.ccs-ind-faq details {
+  border-top: 1px solid var(--ccs-hairline);
+  padding: 4px 0;
+}
+.ccs-ind-faq details:last-of-type {
+  border-bottom: 1px solid var(--ccs-hairline);
+}
+.ccs-ind-faq summary {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.ccs-ind-faq summary:focus-visible {
+  outline: 2px solid var(--ccs-ink);
+  outline-offset: 2px;
+}
+.ccs-ind-faq details p {
+  padding: 0 0 18px;
+  max-width: 70ch;
+}
+.ccs-ind-close {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 32px;
+}
+.ccs-ind-recipe-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 639px) {
+  .ccs-ind-close {
+    flex-direction: column;
+  }
+  .ccs-ind-close .ccs-btn {
+    width: 100%;
+  }
+  .ccs-ind-groups {
+    justify-content: flex-start;
+  }
+}
+
+/* Work index */
+.ccs-work-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+  .ccs-work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ccs-work-card--lead {
+    grid-column: 1 / -1;
+  }
+}
+.ccs-work-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+}
+.ccs-work-media {
+  position: relative;
+  border-bottom: 1px solid var(--ccs-hairline);
+}
+.ccs-work-media * {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+.ccs-work-media .ccs-tag {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 2;
+  background: var(--ccs-surface);
+  box-shadow: 0 0 0 1px var(--ccs-border) !important;
+  color: var(--ccs-ink);
+}
+.ccs-work-body {
+  display: grid;
+  gap: 12px;
+  padding: 20px 20px 24px;
+}
+.ccs-work-body p {
+  margin: 0;
+  color: var(--ccs-muted);
+  line-height: 1.55;
+}
+.ccs-work-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ccs-work-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: 4px;
+}

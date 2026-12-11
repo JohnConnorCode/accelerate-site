@@ -1,0 +1,200 @@
+/* Command Center product pages (/command-center, /features, /compare). Classes prefixed ccs-product-.
+   Gold marks only what the system did; ink is everything else.
+   brand-system: allow (public Command Center skin, gold accent) */
+
+.ccs-product-frame {
+  position: relative;
+  max-width: 1040px;
+  margin-inline: auto;
+  overflow: hidden;
+  overflow: clip;
+  border-radius: 4px;
+  background: var(--ccs-surface);
+  box-shadow: 0 0 0 1px var(--ccs-border), 0 30px 70px -40px color-mix(in srgb, var(--ccs-ink) 45%, transparent);
+  text-align: left;
+}
+.ccs-product-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--ccs-hairline);
+}
+.ccs-product-bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--ccs-soft);
+}
+.ccs-product-bar span {
+  margin-left: 8px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The shared slider keeps its markup; here it loses its own radius and shadow. */
+.ccs-product-frame > div > div:first-child {
+  border-radius: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.ccs-product-frame [role="region"] {
+  max-width: 100%;
+  overflow: hidden;
+}
+.ccs-product-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 24px;
+  margin: 20px auto 0;
+  max-width: 1040px;
+  color: var(--ccs-muted);
+  font-size: 0.875rem;
+}
+.ccs-product-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--ccs-ink);
+  font: 500 11px/1 var(--ccs-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid var(--ccs-border);
+}
+.ccs-product-link:hover {
+  border-bottom-color: var(--ccs-ink);
+}
+.ccs-product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+.ccs-product-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 28px 24px;
+}
+.ccs-product-card p {
+  margin: 0;
+  color: var(--ccs-muted);
+  line-height: 1.55;
+}
+.ccs-product-split {
+  display: grid;
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .ccs-product-split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+.ccs-product-note {
+  margin: 0;
+  color: var(--ccs-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  max-width: 64ch;
+}
+.ccs-product-stack {
+  display: grid;
+  gap: 24px;
+}
+/* The existing product components inside a skin section: square, hairline, no shadows. */
+.ccs-product-embed {
+  min-width: 0;
+  max-width: 100%;
+}
+.ccs-product-embed :where(img, svg, video) {
+  max-width: 100%;
+}
+.ccs-product-faq {
+  border-top: 1px solid var(--ccs-hairline);
+}
+.ccs-product-faq:last-of-type {
+  border-bottom: 1px solid var(--ccs-hairline);
+}
+.ccs-product-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 12px 0;
+  cursor: pointer;
+  color: var(--ccs-ink);
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  list-style: none;
+}
+.ccs-product-faq summary::-webkit-details-marker {
+  display: none;
+}
+.ccs-product-faq summary::after {
+  content: "+";
+  flex: none;
+  font: 400 1.25rem/1 var(--ccs-mono);
+  color: var(--ccs-muted);
+}
+.ccs-product-faq[open] summary::after {
+  content: "\2212";
+}
+.ccs-product-faq p {
+  margin: 0 0 20px;
+  max-width: 64ch;
+  color: var(--ccs-muted);
+  line-height: 1.6;
+}
+.ccs-product-ref {
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--ccs-hairline);
+  background: var(--ccs-surface);
+}
+.ccs-product-ref > summary {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 20px;
+  cursor: pointer;
+  font: 500 11px/1 var(--ccs-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ccs-product-ref[open] > summary {
+  border-bottom: 1px solid var(--ccs-hairline);
+}
+.ccs-product-ref > :not(summary) {
+  padding: 20px;
+}
+.ccs-product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+@media (max-width: 640px) {
+  .ccs-product-actions {
+    flex-direction: column;
+  }
+  .ccs-product-actions .ccs-btn {
+    width: 100%;
+  }
+}
+
+/* Square the existing product components to the skin's geometry. */
+.ccs-product-embed :is([class*="card"], [class*="Card"], [class*="figure"], [class*="step"], [class*="panel"], figure, article, img) {
+  border-radius: 3px !important;
+}
+.ccs-product-embed :is([class*="card"], [class*="Card"], article) {
+  box-shadow: 0 0 0 1px var(--ccs-hairline);
+  border-color: transparent;
+}

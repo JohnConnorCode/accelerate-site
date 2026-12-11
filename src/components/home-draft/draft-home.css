@@ -1,0 +1,5923 @@
+/* Homepage. Layout and motion adapted from the archived Montoya home page
+   (landing.css and landing-sections.css), mapped onto Accelerate's palette, type and a gold
+   accent. Everything is scoped under .hd-home, so nothing here reaches another page.
+   brand-system: allow (draft homepage exploration, not the shipped system) */
+
+.hd-home {
+  --admin-ink: var(--ink);
+  --admin-muted: var(--mid);
+  --admin-surface: #ffffff;
+  --admin-surface-subtle: #f2f2ee;
+  --admin-canvas: var(--paper);
+  --admin-canvas-dot: color-mix(in srgb, var(--admin-ink) 20%, transparent);
+  --admin-accent: #9a6f14;
+  --admin-accent-soft: color-mix(in srgb, #c9a03f 16%, transparent);
+  --admin-action: var(--ink);
+  --admin-action-ink: #ffffff;
+  --admin-success: #166534;
+  --admin-success-soft: rgba(21, 128, 61, 0.09);
+  --admin-warning: #8a5a00;
+  --admin-warning-soft: color-mix(in srgb, #c9a03f 18%, transparent);
+  --admin-border: color-mix(in srgb, var(--admin-ink) 13%, transparent);
+  --admin-rule: color-mix(in srgb, var(--admin-ink) 8%, transparent);
+  --admin-hairline: color-mix(in srgb, var(--admin-ink) 8%, transparent);
+  --admin-font: var(--body);
+  --admin-title-font: var(--display);
+  --admin-title-weight: 500;
+  --admin-title-tracking: -0.025em;
+  --admin-text-caption: 0.75rem;
+  --admin-text-label: 0.8125rem;
+  --admin-text-body: 0.9375rem;
+  --admin-space-1: 4px;
+  --admin-space-2: 8px;
+  --admin-space-3: 12px;
+  --admin-space-4: 16px;
+  --admin-space-5: 20px;
+  --admin-space-6: 24px;
+  --admin-space-8: 32px;
+  --admin-space-10: 40px;
+  --admin-space-12: 48px;
+  --admin-page-gutter: var(--gut);
+  --admin-control-height: 44px;
+  --admin-control-radius: 2px;
+  --admin-radius-control: 2px;
+  --admin-radius-surface: 3px;
+  --admin-radius-container: 4px;
+  --admin-radius-pill: 2px;
+  --admin-segment-inset: 3px;
+  --admin-motion-fast: 150ms;
+  --admin-motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --admin-shadow: 0 0 0 1px color-mix(in srgb, var(--admin-ink) 6%, transparent),
+    0 10px 30px -4px color-mix(in srgb, var(--admin-ink) 8%, transparent),
+    0 4px 12px -2px color-mix(in srgb, var(--admin-ink) 4%, transparent);
+  --admin-shadow-hover: 0 0 0 1px color-mix(in srgb, var(--admin-ink) 10%, transparent),
+    0 18px 40px -6px color-mix(in srgb, var(--admin-ink) 12%, transparent),
+    0 8px 16px -3px color-mix(in srgb, var(--admin-ink) 6%, transparent);
+  --admin-card-raised-shadow: var(--admin-shadow);
+  --admin-card-flat-shadow: 0 0 0 1px color-mix(in srgb, var(--admin-ink) 9%, transparent);
+  --admin-shadow-border: 0 0 0 1px color-mix(in srgb, var(--admin-ink) 12%, transparent);
+  --admin-shadow-border-hover: 0 0 0 1px color-mix(in srgb, var(--admin-ink) 24%, transparent);
+  background: var(--admin-canvas);
+  color: var(--admin-ink);
+  font-family: var(--admin-font);
+}
+:is([data-theme="dark"], [data-theme="operator"]) .hd-home {
+  --admin-ink: #ecebe6;
+  --admin-muted: #a8a8a4;
+  --admin-surface: #161615;
+  --admin-surface-subtle: #1f1f1d;
+  --admin-canvas: var(--ink);
+  --admin-accent: #e2b65a;
+  --admin-accent-soft: color-mix(in srgb, #e2b65a 16%, transparent);
+  --admin-action: #ecebe6;
+  --admin-action-ink: var(--ink);
+  --admin-success: #4ade80;
+  --admin-success-soft: rgba(74, 222, 128, 0.13);
+  --admin-warning: #e2b65a;
+  --admin-warning-soft: color-mix(in srgb, #e2b65a 16%, transparent);
+  --admin-shadow: 0 0 0 1px color-mix(in srgb, var(--admin-ink) 9%, transparent),
+    0 10px 30px -4px rgba(0, 0, 0, 0.5), 0 4px 12px -2px rgba(0, 0, 0, 0.32);
+  --admin-shadow-hover: 0 0 0 1px color-mix(in srgb, var(--admin-ink) 16%, transparent),
+    0 18px 40px -6px rgba(0, 0, 0, 0.58), 0 8px 16px -3px rgba(0, 0, 0, 0.38);
+}
+
+/* The two shared controls the sections use, renamed so they never meet the admin's own. */
+.hd-home .hd-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--admin-space-2);
+  min-height: var(--admin-control-height);
+  padding: 0 var(--admin-space-5);
+  border: 0;
+  border-radius: var(--admin-control-radius);
+  font: 600 var(--admin-text-body)/1.2 var(--admin-font);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color var(--admin-motion-fast) var(--admin-motion-ease),
+    background-color var(--admin-motion-fast) var(--admin-motion-ease),
+    box-shadow var(--admin-motion-fast) var(--admin-motion-ease),
+    transform var(--admin-motion-fast) var(--admin-motion-ease);
+}
+.hd-home .hd-button--primary {
+  background: var(--admin-action);
+  color: var(--admin-action-ink);
+}
+.hd-home .hd-button--secondary {
+  background: var(--admin-surface);
+  color: var(--admin-ink);
+  box-shadow: var(--admin-shadow-border);
+}
+.hd-home .hd-button:hover:not(:disabled) {
+  box-shadow: var(--admin-shadow-border-hover);
+}
+.hd-home .hd-button--primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--admin-action) 86%, var(--admin-action-ink));
+  box-shadow: none;
+}
+.hd-home .hd-button--secondary:hover:not(:disabled) {
+  background: var(--admin-surface-subtle);
+}
+.hd-home .hd-button:focus-visible {
+  outline: 2px solid var(--admin-action);
+  outline-offset: 2px;
+}
+.hd-home .hd-button:active {
+  transform: scale(0.96);
+}
+.hd-home .hd-segmented {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  width: fit-content;
+  max-width: 100%;
+  min-height: var(--admin-control-height);
+  gap: 2px;
+  padding: var(--admin-segment-inset);
+  border-radius: 2px;
+  background: var(--admin-surface-subtle);
+  box-shadow: inset 0 0 0 1px var(--admin-hairline);
+  user-select: none;
+}
+.hd-home .hd-segmented > button {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--admin-space-2);
+  padding: 0 var(--admin-space-4);
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--admin-muted);
+  font: 600 var(--admin-text-label)/1.2 var(--admin-font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.hd-home .hd-segmented > :is([aria-pressed="true"], [aria-selected="true"]) {
+  background: var(--admin-action);
+  color: var(--admin-action-ink);
+}
+
+/* The public home page (docs/DESIGN-SYSTEM.md). It composes the shared primitives (.hd-button,
+   .admin-field, .admin-surface, .admin-section-title) on the same tokens, so Paper and Dark follow
+   the one theme switch. Only layout and small illustrations live here: no colours of its own, no
+   stripes, no labels. Motion is transform and opacity only, and every block is visible without
+   script and under reduced motion. */
+
+/* The home page is static, so it draws both account variants and one is shown. `data-signed-in` on
+   <html> comes from the session cookie (src/lib/auth/account-hint.ts), set before first paint and kept
+   current by AccountHint. A variant that is not shown takes no space, so the page is exactly the
+   signed-out or the signed-in layout, never a swap after it has painted. */
+html:not([data-signed-in]) .account-member,
+html[data-signed-in] .account-out {
+  display: none !important;
+}
+
+.hd-home {
+  --landing-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --landing-header-h: 72px;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+
+  /* The hero's one entrance timeline, in milliseconds from first paint. Every block of the hero (the
+     header, the headline, the sentence, the buttons, the board and the board's own parts) reads its
+     start from this map, so it plays as one calm sequence of about 2.8s. LOOP_BEGIN_MS in
+     board-model.ts (2600ms) is the moment the board's auto-play may begin: it must stay after the
+     last block lands. */
+  --ease-rise: cubic-bezier(0.22, 1, 0.36, 1);
+  --tl-header: 0ms; /* the header fades, 500ms */
+  --tl-title: 80ms; /* the first headline line rises, 900ms; each line follows 120ms later */
+  --tl-title-step: 120ms;
+  --tl-sub: 520ms; /* the sentence */
+  --tl-actions: 680ms; /* the two buttons */
+  --tl-board: 820ms; /* the board rises 24px, 1000ms */
+  --tl-lines: 1300ms; /* inside the board: the connectors draw, one after another */
+  --tl-nodes: 1550ms; /* then the nodes pop from the centre out, one step apart */
+  --tl-node-step: 80ms;
+  --tl-counters: 1750ms; /* then the counters roll and the tab pill slides into place */
+  --tl-card: 2200ms; /* the first event card */
+  --tl-dock: 2250ms; /* the approval dock */
+  --tl-sheen: 2500ms; /* the headline's one sweep: 1.4s after its second line has landed (80 + 120 + 900 + 1400), 1400ms long */
+
+  /* The headline's highlight: the gold accent, so the one moving light on the page is the brand's.
+     Both tones stay above 3:1 on the page, so the display text is AA wherever the band is. */
+  --lh-sheen: var(--admin-accent);
+}
+
+/* The sheen's four numbers, registered so they can animate and ease: where the sweep is, how strong
+   it is, where the cursor is, and how much the cursor's band shows. */
+@property --sheen-x {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: -16%;
+}
+@property --sheen-a {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+@property --sheen-px {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+@property --sheen-pa {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* In-page links glide, and stop clear of the sticky header. Reduced motion jumps. */
+html:has(.hd-home) {
+  scroll-padding-top: calc(72px + env(safe-area-inset-top) + 8px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.hd-home) {
+    scroll-behavior: smooth;
+  }
+}
+
+.landing-skip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  padding: var(--admin-space-3) var(--admin-space-4);
+  border-radius: 0 0 var(--admin-control-radius) 0;
+  background: var(--admin-action);
+  color: var(--admin-action-ink);
+  font-weight: 600;
+  transform: translateY(-120%);
+}
+.landing-skip:focus {
+  transform: none;
+}
+
+.landing-inner {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-left: max(var(--admin-page-gutter), env(safe-area-inset-left));
+  padding-right: max(var(--admin-page-gutter), env(safe-area-inset-right));
+}
+
+/* Header */
+.landing-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding-top: env(safe-area-inset-top);
+}
+/* The header's background and rule are a layer whose opacity follows the scroll (LandingEffects sets
+   --header-solid from 0 to 1 over the first 24px), so the header sits clear on the page and firms
+   up smoothly. Without script the variable is never set: it is always solid, so content never runs
+   under bare links. */
+.landing-header::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--admin-canvas);
+  box-shadow: 0 1px 0 var(--admin-border);
+  content: "";
+  opacity: var(--header-solid, 1);
+  pointer-events: none;
+}
+/* One header at every width: a 72px bar (64px on a phone) with the logo at the left edge of the
+   page container and the two actions at the right edge. "Get started" is always there for a
+   signed-out visitor, and "Sign in" beside it. */
+.landing-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--admin-space-3);
+  min-height: var(--landing-header-h);
+}
+.landing-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  color: var(--admin-ink);
+  text-decoration: none;
+}
+.landing-logo-mark {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+.landing-wordmark {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.landing-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-space-3);
+}
+.landing-header-signin,
+.landing-header-cta {
+  --admin-control-height: 48px;
+  padding-inline: var(--admin-space-5);
+  font-size: 1rem;
+}
+/* A phone: a 64px bar, 44px buttons and a 28px mark, so the logo, "Get started" and "Sign in" fit
+   one row from 360px up. */
+@media (max-width: 639px) {
+  .hd-home {
+    --landing-header-h: 64px;
+  }
+  .landing-header-signin,
+  .landing-header-cta {
+    --admin-control-height: 44px;
+    padding-inline: var(--admin-space-4);
+    font-size: 0.9375rem;
+  }
+  .landing-header-actions {
+    gap: var(--admin-space-2);
+  }
+  .landing-logo-mark {
+    width: 28px;
+    height: 28px;
+  }
+  .landing-wordmark {
+    font-size: 1.125rem;
+  }
+}
+/* Logo, button and sign in share one row: the wordmark yields first, only on the narrowest phones
+   (at 360px the three fit with it). */
+@media (max-width: 359px) {
+  .landing-wordmark {
+    display: none;
+  }
+}
+
+/* Headings and copy */
+.landing-title,
+.landing-h2 {
+  margin: 0;
+  color: var(--admin-ink);
+  font-family: var(--admin-title-font);
+  font-weight: var(--admin-title-weight);
+  letter-spacing: var(--admin-title-tracking);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.landing-title {
+  max-width: 13em;
+  font-size: clamp(2.375rem, 1.1rem + 4.2vw, 3.75rem);
+  line-height: 1.04;
+}
+.landing-h2 {
+  font-size: clamp(1.875rem, 1.2rem + 2.6vw, 3rem);
+}
+.landing-lede {
+  max-width: 40rem;
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  text-wrap: pretty;
+}
+.landing-muted {
+  margin: 0;
+  color: var(--admin-muted);
+}
+.landing-heading {
+  display: grid;
+  gap: var(--admin-space-3);
+  max-width: 44rem;
+}
+
+/* Sections alternate between the page, a subtle well and the card colour, so the page reads as
+   bands without drawing any decoration. */
+.landing-section {
+  padding-block: clamp(64px, 10vw, 128px);
+  box-shadow: 0 -1px 0 var(--admin-rule);
+}
+.landing-section > .landing-inner {
+  display: grid;
+  gap: var(--admin-space-8);
+}
+.landing-section--subtle {
+  background: var(--admin-surface-subtle);
+}
+.landing-section--surface {
+  background: var(--admin-surface);
+}
+
+/* Hero: a centred showcase. The headline, the sentence and the two buttons sit on one centred axis
+   at every width, and the board is the wide showcase below them on the same axis. The board is
+   `min(100%, 68rem)`; the container grows to 68rem plus the page gutters so that it can be that
+   wide on a large screen (the header keeps its own 1120px container). The top padding is 96px on a
+   desktop, 56px on a phone, under the header. */
+.landing-hero {
+  --sheet-x: 50%;
+  --sheet-y: 24%;
+  padding-top: 56px;
+  padding-bottom: 72px;
+}
+@media (min-width: 640px) {
+  .landing-hero {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+}
+/* A blueprint sheet behind a hero (the home page and the welcome page): the workspace's dot grid
+   (--admin-canvas-dot) over a faint 96px rule grid, both fading out around the focal point
+   (--sheet-x, --sheet-y) and towards the next section. */
+.landing-sheet {
+  position: relative;
+  isolation: isolate;
+}
+.landing-sheet::before,
+.landing-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(
+    ellipse 85% 90% at var(--sheet-x, 70%) var(--sheet-y, 30%),
+    #000 0%,
+    transparent 72%
+  );
+  mask-image: radial-gradient(
+    ellipse 85% 90% at var(--sheet-x, 70%) var(--sheet-y, 30%),
+    #000 0%,
+    transparent 72%
+  );
+}
+.landing-sheet::before {
+  background-image: radial-gradient(var(--admin-canvas-dot) 1px, transparent 1.5px);
+  background-size: 24px 24px;
+  opacity: 0.35;
+}
+/* A soft warm light behind the headline in place of the rule grid: one quiet field, no lines. */
+.landing-sheet::after {
+  background: radial-gradient(
+    ellipse 60% 45% at 50% 18%,
+    color-mix(in srgb, #c9a03f 9%, transparent),
+    transparent 70%
+  );
+}
+.landing-hero-inner {
+  display: grid;
+  justify-items: center;
+}
+.landing-hero-copy {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+  /* The headline is capped by the width of this column, so it always fits it. */
+  container: hero-copy / inline-size;
+}
+.landing-hero-visual {
+  width: 100%;
+  min-width: 0;
+  margin-top: 48px;
+}
+@media (min-width: 640px) {
+  .landing-hero-visual {
+    margin-top: 64px;
+  }
+}
+
+/* The headline: display type, line by line, in one ink, centred. Each line is a mask (overflow
+   hidden) over the line that rises into it, so the text is laid out and painted by the server and
+   the reveal is CSS alone. The masks carry a little padding (and the same negative margin) so
+   nothing is clipped and the leading stays 0.98. "Your Real Estate" is about 8.5em wide, so the
+   size is also capped at the column's width over 8.8: both lines always fit, even at 360px. The
+   fixed size first is for a browser without container units. */
+.lh-title {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+  color: var(--admin-ink);
+  font-family: var(--admin-title-font);
+  font-weight: var(--admin-title-weight);
+  font-size: 2.5rem;
+  /* brand-system: allow (the home hero's one display headline: 96px on a wide screen) */
+  font-size: min(clamp(2.5rem, 6.4vw, 5.75rem), calc(100cqw / 12.2));
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+.lh-line {
+  position: relative;
+  display: block;
+  margin-block: -0.08em -0.16em;
+  padding-block: 0.08em 0.16em;
+  width: max-content;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.lh-line-in {
+  display: inline-block;
+  /* A little room above and below the glyphs (taken back by the margin, so nothing moves) so the
+     ink gradient of the sheen paints under every part of a letter. */
+  margin-block: -0.12em;
+  padding-block: 0.12em;
+}
+
+/* The sheen: the same ink, with one soft, slightly lighter band across it, the premium way (a
+   background clipped to the text, on an ink base). Both lines read one coordinate system: the
+   gradient sheet is the width of the copy column and centred on each line, and the lines are
+   centred on the column, so a band at 40% is at 40% of the column on both lines. Solid ink is the
+   fallback (no clip support) and the whole look under reduced motion. Text stays real text:
+   selectable, and its colour is still ink for anything that asks. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .lh-line-in {
+      -webkit-text-fill-color: transparent;
+      background-image:
+        /* the cursor's band */
+        linear-gradient(
+          104deg,
+          transparent calc(var(--sheen-px) - 15%),
+          color-mix(in srgb, var(--lh-sheen) calc(var(--sheen-pa) * 45%), transparent)
+            calc(var(--sheen-px) - 7%),
+          color-mix(in srgb, var(--lh-sheen) calc(var(--sheen-pa) * 100%), transparent)
+            var(--sheen-px),
+          color-mix(in srgb, var(--lh-sheen) calc(var(--sheen-pa) * 45%), transparent)
+            calc(var(--sheen-px) + 7%),
+          transparent calc(var(--sheen-px) + 15%)
+        ),
+        /* the sweep */
+        linear-gradient(
+          104deg,
+          transparent calc(var(--sheen-x) - 15%),
+          color-mix(in srgb, var(--lh-sheen) calc(var(--sheen-a) * 45%), transparent)
+            calc(var(--sheen-x) - 7%),
+          color-mix(in srgb, var(--lh-sheen) calc(var(--sheen-a) * 100%), transparent)
+            var(--sheen-x),
+          color-mix(in srgb, var(--lh-sheen) calc(var(--sheen-a) * 45%), transparent)
+            calc(var(--sheen-x) + 7%),
+          transparent calc(var(--sheen-x) + 15%)
+        ),
+        /* the ink */ linear-gradient(var(--admin-ink), var(--admin-ink));
+      background-repeat: no-repeat;
+      background-position: 50% 0;
+      background-size: 100cqw 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+  }
+  /* One sweep when the entrance ends, then a slower, fainter one every 9s. */
+  .lh-title {
+    animation:
+      lh-sheen 1400ms ease-in-out var(--tl-sheen) both,
+      lh-sheen-loop 9000ms ease-in-out calc(var(--tl-sheen) + 9000ms) infinite;
+  }
+}
+@keyframes lh-sheen {
+  from {
+    --sheen-x: -16%;
+  }
+  to {
+    --sheen-x: 116%;
+  }
+}
+@keyframes lh-sheen-loop {
+  0% {
+    --sheen-x: -16%;
+    --sheen-a: 0.5;
+  }
+  24% {
+    --sheen-x: 116%;
+    --sheen-a: 0.5;
+  }
+  100% {
+    --sheen-x: 116%;
+    --sheen-a: 0.5;
+  }
+}
+/* On a desktop the highlight follows the cursor along the headline (HeroTitle sets --sheen-px and
+   data-follow) and eases back when the pointer leaves. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .lh-title {
+    transition:
+      --sheen-px 420ms var(--ease-rise),
+      --sheen-pa 420ms ease;
+  }
+  .lh-title {
+    --sheen-px: 50%; /* HeroTitle writes the cursor's place over this, and clears it on leave */
+  }
+  .lh-title[data-follow] {
+    --sheen-pa: 1;
+  }
+}
+@media (forced-colors: active) {
+  .lh-line-in {
+    -webkit-text-fill-color: currentcolor;
+    background: none;
+  }
+}
+
+.lh-sub {
+  max-width: 48ch;
+  margin: var(--admin-space-6) 0 0;
+  color: var(--admin-muted);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+@media (min-width: 640px) {
+  .lh-sub {
+    font-size: 1.25rem;
+  }
+}
+
+/* The actions: a big primary button and a quiet secondary one, centred, side by side. On a phone
+   they stack at full width with a 12px gap. */
+.lh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--admin-space-4);
+  width: 100%;
+  margin-top: 36px;
+}
+.hd-home .lh-cta {
+  min-height: 56px;
+  padding-inline: 32px 28px;
+  gap: 10px;
+  font-size: 1.0625rem;
+}
+.lh-arrow {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.25;
+}
+.lh-link-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.25;
+}
+@media (max-width: 639px) {
+  .lh-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--admin-space-3);
+  }
+  .hd-home .lh-cta {
+    width: 100%;
+  }
+}
+
+/* The board as a showcase: the card's own radius and shadow, plus one soft, wide shadow under it
+   that fades out toward the page. */
+.landing-hero .hb {
+  box-shadow:
+    var(--admin-card-raised-shadow),
+    0 48px 80px -40px color-mix(in srgb, var(--admin-ink) 22%, transparent);
+}
+[data-theme="dark"] .landing-hero .hb {
+  box-shadow:
+    var(--admin-card-raised-shadow),
+    0 48px 80px -40px color-mix(in srgb, black 60%, transparent);
+}
+
+/* The entrance (one timeline, the --tl-* map on .hd-home). Everything is visible without script and
+   without motion; these only play for people who have not asked for less. */
+@media (prefers-reduced-motion: no-preference) {
+  .hd-home:has(.landing-hero) .landing-header {
+    animation: lh-fade 500ms ease var(--tl-header) backwards;
+  }
+  .lh-line-in {
+    animation: lh-line 900ms var(--ease-rise)
+      calc(var(--tl-title) + var(--i, 0) * var(--tl-title-step)) backwards;
+  }
+  .lh-sub,
+  .lh-actions {
+    animation: lh-rise 700ms var(--ease-rise) var(--t) backwards;
+  }
+  .lh-sub {
+    --t: var(--tl-sub);
+    --rise: 12px;
+  }
+  .lh-actions {
+    --t: var(--tl-actions);
+    --rise: 14px;
+  }
+  .landing-hero .hb {
+    animation: lh-board 1000ms var(--ease-rise) var(--tl-board) backwards;
+  }
+
+  /* After the entrance: the arrows glide and the buttons answer. */
+  .lh-link-icon,
+  .lh-arrow {
+    transition: transform 220ms var(--ease-rise);
+  }
+  .hd-home .lh-cta {
+    transition:
+      transform 200ms var(--ease-rise),
+      box-shadow 200ms var(--ease-rise),
+      background-color 200ms var(--ease-rise),
+      color 200ms var(--ease-rise);
+  }
+  .lh-cta:focus-visible .lh-arrow {
+    transform: translateX(4px);
+  }
+  .lh-cta:focus-visible .lh-link-icon {
+    transform: translateY(2px);
+  }
+}
+/* The primary buttons (Get started, and Approve on the board) carry a light sheen that crosses the
+   face once on hover: a pseudo-element behind the label, moved by transform only. */
+.lh-cta.hd-button--primary,
+.hb-approve {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.lh-cta.hd-button--primary::after,
+.hb-approve:not([data-done])::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    105deg,
+    transparent 34%,
+    color-mix(in srgb, white 34%, transparent) 50%,
+    transparent 66%
+  );
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-110%);
+}
+.hd-home .lh-cta:focus-visible {
+  outline: 2px solid var(--admin-accent);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  /* Get started and Approve: a deeper shadow under the lift. */
+  .hd-home .lh-cta.hd-button--primary:hover:not(:disabled),
+  .hd-home .hb-approve:not([data-done]):hover:not(:disabled) {
+    box-shadow:
+      var(--admin-shadow-hover),
+      0 14px 26px -12px color-mix(in srgb, var(--admin-action) 60%, transparent);
+  }
+  /* See how it works: the ring darkens and the face tints. */
+  .hd-home .lh-cta.hd-button--secondary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--admin-ink) 5%, var(--admin-surface));
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--admin-ink) 42%, transparent);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .lh-cta:hover:not(:disabled) .lh-arrow {
+    transform: translateX(4px);
+  }
+  .lh-cta:hover:not(:disabled) .lh-link-icon {
+    transform: translateY(2px);
+  }
+  .hd-home .lh-cta.hd-button--primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+  .lh-cta.hd-button--primary:hover:not(:disabled)::after,
+  .hb-approve:not([data-done]):hover:not(:disabled)::after {
+    opacity: 1;
+    transform: translateX(110%);
+    transition:
+      transform 620ms var(--ease-rise),
+      opacity 120ms ease;
+  }
+}
+/* Pressed: after the hover rules, so it wins while the pointer is still on the button. */
+@media (prefers-reduced-motion: no-preference) {
+  .hd-home .lh-cta.hd-button:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+}
+@keyframes lh-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes lh-line {
+  from {
+    transform: translateY(120%);
+  }
+}
+@keyframes lh-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 12px));
+  }
+}
+@keyframes lh-board {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes landing-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Blocks below the fold fade and rise in once as they scroll into view, on the hero timeline's own
+   ease (--ease-rise) and a step of --reveal-step between neighbours: a section's heading first, then
+   its lead, then its picture, then its details. Only once the script has run (landing-js) and only
+   for people who have not asked for less motion; without either, every block is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  .hd-home {
+    --reveal-step: 80ms;
+  }
+  .landing-js [data-reveal] {
+    transition:
+      opacity 640ms var(--ease-rise) calc(var(--reveal-i, 0) * var(--reveal-step)),
+      transform 640ms var(--ease-rise) calc(var(--reveal-i, 0) * var(--reveal-step));
+  }
+  .landing-js [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+/* The hero board: "your business, running". A card with a counter strip, a row of phase tabs, a
+   dotted canvas (the board's own desk: circles, elbow connectors, the dot grid token) and an
+   "ask your data" bar. The server HTML is a complete first frame; after hydration one interval
+   drives the state and this stylesheet does the moving. Colours are tokens only. Every loop is
+   transform, opacity or stroke-dashoffset, only for people who have not asked for less motion, and
+   every loop element carries data-loop so one rule pauses it all while the board is off screen or
+   the tab is hidden. Under reduced motion the frame is still and every control still works. */
+.hb {
+  --hb-ring: color-mix(in srgb, var(--admin-ink) 16%, transparent);
+  --hb-lift: 0 10px 28px -12px color-mix(in srgb, var(--admin-ink) 22%, transparent);
+  --hb-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  /* How far the phases that are not in focus fade: still plain to read, clearly behind. */
+  --hb-dim: 0.62;
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+  overflow: hidden;
+  container: hb / inline-size;
+  border-radius: var(--admin-radius-container);
+  background: var(--admin-surface);
+  box-shadow: var(--admin-card-raised-shadow);
+  color: var(--admin-ink);
+}
+/* Everything that loops stops while the board is off screen or the tab is hidden (data-run), so a
+   paused board never drifts out of step with its clock. The entrance and the first frame never
+   pause: they are part of the server's picture. */
+.hb[data-run="0"]
+  :is(
+    .hb-dot,
+    .hb-fly,
+    .hb-ring,
+    .hb-flash,
+    .hb-hit,
+    .hb-chip,
+    .hb-progress-fill,
+    .hb-caret,
+    .hb-event:not([data-life="static"]) .hb-card-body
+  ) {
+  animation-play-state: paused;
+}
+.hb[data-run="0"] .hb-node[data-kind="company"] .hb-body {
+  animation-play-state: running, paused;
+}
+
+/* The counter strip and the tabs */
+.hb-top {
+  display: grid;
+  gap: var(--admin-space-3);
+  padding: var(--admin-space-4);
+}
+.hb-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  margin: 0;
+}
+.hb-stat {
+  position: relative;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 3px;
+}
+.hb-stat::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--admin-surface-subtle);
+  opacity: 0;
+  content: "";
+}
+.hb-stat[data-active]::before {
+  opacity: 1;
+}
+.hb-stat > * {
+  position: relative;
+}
+.hb-stat dt {
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: var(--admin-text-caption, 0.75rem);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.hb-stat dd {
+  margin: 2px 0 0;
+  color: var(--admin-ink);
+  font-family: var(--admin-title-font);
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.hb-odo {
+  display: inline-flex;
+}
+.hb-digit {
+  display: inline-block;
+  height: 1.15em;
+  overflow: hidden;
+  line-height: 1.15;
+}
+.hb-strip {
+  display: block;
+  white-space: pre;
+  transform: translateY(calc(var(--n, 0) * -1.15em));
+}
+.hb-sym {
+  display: inline-block;
+  line-height: 1.15;
+}
+
+.hb-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 4px;
+  border-radius: var(--admin-radius-pill);
+  background: var(--admin-surface-subtle);
+  isolation: isolate;
+}
+/* The one pill: it slides under whichever tab is active and never jumps. */
+.hb-slide {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  z-index: 0;
+  width: calc((100% - 8px) / 4);
+  border-radius: var(--admin-radius-pill);
+  background: var(--admin-action);
+  transform: translateX(calc(var(--i, 0) * 100%));
+}
+.hb-progress {
+  position: absolute;
+  right: 16px;
+  bottom: 5px;
+  left: 16px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--admin-action-ink) 22%, transparent);
+}
+.hb-progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--admin-action-ink);
+  transform-origin: left center;
+}
+.hb[data-hold-tabs] .hb-progress-fill {
+  animation-play-state: paused;
+}
+.hb-tab {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 8px 2px;
+  border: 0;
+  border-radius: var(--admin-radius-pill);
+  background: transparent;
+  color: var(--admin-muted);
+  font: 600 0.875rem/1 var(--admin-font);
+  cursor: pointer;
+}
+.hb-tab[aria-selected="true"] {
+  color: var(--admin-action-ink);
+}
+.hb-tab:focus-visible {
+  outline: 2px solid var(--admin-accent);
+  outline-offset: 2px;
+}
+.hb-tab-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+/* The canvas: the scene (nodes, connectors, event cards) with the approval dock under it. One unit
+   (--u) is the scene's width divided by its own coordinate width, so the nodes, connectors and
+   cards scale together; the dock is outside the scene and sized in pixels, so nothing is ever under
+   it. The tall layout is drawn for the narrowest board it meets (see board-layout.ts); a board 820px
+   wide or more (a container query on .hb) swaps to the landscape layout: another set of
+   coordinates and its own connector drawing, the same nodes. */
+.hb-stage {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+  background-color: var(--admin-canvas);
+  background-image: radial-gradient(var(--admin-canvas-dot) 1px, transparent 1.5px);
+  background-size: 24px 24px;
+  box-shadow:
+    inset 0 1px 0 var(--admin-rule),
+    inset 0 -1px 0 var(--admin-rule);
+}
+.hb-scene {
+  --u: calc(100cqw / var(--tw));
+  position: relative;
+  aspect-ratio: var(--tw) / var(--th);
+}
+.hb-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hb-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.hb-svg--landscape,
+.hb-svg--narrow {
+  display: none;
+}
+
+/* Connectors */
+.hb-line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--admin-ink) 34%, transparent);
+  stroke-width: 2.2px;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+.hb-line--halo {
+  stroke: var(--admin-accent-soft);
+  stroke-width: 14px;
+  opacity: 0;
+}
+.hb-line--on {
+  stroke: var(--admin-accent);
+  stroke-width: 2.8px;
+  opacity: 0;
+}
+.hb-conn[data-active] :is(.hb-line--halo, .hb-line--on) {
+  opacity: 1;
+}
+/* A pulse is a zero-length dash with round caps, so its width is the dot's size. */
+.hb-dot,
+.hb-fly {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 0.001 2;
+  stroke-dashoffset: 0;
+  opacity: 0;
+}
+.hb-dot {
+  stroke: var(--admin-accent);
+}
+.hb-dot--glow {
+  stroke-opacity: 0.28;
+  stroke-width: 26px;
+}
+.hb-dot--core {
+  stroke-width: 10px;
+}
+.hb-fly {
+  stroke: var(--admin-success);
+}
+.hb-fly--glow {
+  stroke-opacity: 0.3;
+  stroke-width: 40px;
+}
+.hb-fly--core {
+  stroke-width: 15px;
+}
+
+/* Nodes */
+.hb-node {
+  --x: var(--tx);
+  --y: var(--ty);
+  --d: var(--size-tall);
+  position: absolute;
+  top: calc(var(--y) * var(--u));
+  left: calc(var(--x) * var(--u));
+  z-index: 2;
+  width: calc(var(--d) * var(--u));
+  height: calc(var(--d) * var(--u));
+  transform: translate(-50%, -50%);
+}
+/* A phase pops in by its distance from the company: --od on the wide boards, --on on the phone. */
+.hb-node[data-kind="phase"] {
+  --o: var(--od, 2);
+}
+.hb-node[data-kind="pill"] {
+  width: auto;
+  height: auto;
+  /* The pill's own box is steady while its face lifts, so a pointer at the lower edge never flickers. */
+  pointer-events: auto;
+}
+/* A phase circle is a real button: the same choice as its tab. */
+.hb-phase {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.hb-phase:focus-visible {
+  outline: 2px solid var(--admin-accent);
+  outline-offset: 3px;
+}
+/* The one plain line over a circle on hover or focus. It only names the phase: the button's own
+   name carries the same words, so this is hidden from assistive technology. */
+.hb-tip {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  z-index: 7;
+  padding: 7px 12px;
+  border-radius: var(--admin-radius-control);
+  background: var(--admin-surface);
+  box-shadow: var(--admin-shadow);
+  color: var(--admin-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.hb-node[data-kind="phase"]:has(.hb-phase:focus-visible) {
+  z-index: 6;
+}
+.hb-node[data-kind="phase"]:has(.hb-phase:focus-visible) .hb-tip {
+  opacity: 1;
+}
+.hb-body {
+  position: relative;
+  display: flex;
+  pointer-events: auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--admin-surface);
+  box-shadow:
+    0 0 0 1.5px var(--hb-ring),
+    var(--hb-lift);
+  text-align: center;
+}
+.hb-node[data-kind="company"] .hb-body {
+  box-shadow:
+    0 0 0 2.5px var(--admin-ink),
+    var(--hb-lift);
+}
+.hb-node[data-kind="pill"] .hb-body {
+  flex-direction: row;
+  gap: 7px;
+  width: max-content;
+  height: auto;
+  padding: 7px 13px 7px 10px;
+  border-radius: var(--admin-radius-pill);
+}
+.hb-icon {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2;
+}
+.hb-icon--company {
+  width: 26px;
+  height: 26px;
+}
+.hb-label {
+  max-width: 86%;
+  font-family: var(--admin-title-font);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.hb-node[data-kind="phase"] .hb-label {
+  max-width: none;
+  white-space: nowrap;
+}
+.hb-node[data-kind="company"] .hb-label {
+  max-width: 78%;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.hb-pill-icon {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+.hb-pill-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.hb-sel,
+.hb-ring,
+.hb-flash,
+.hb-hit {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.hb-sel {
+  box-shadow:
+    0 0 0 2.5px var(--admin-ink),
+    0 0 0 7px var(--admin-accent-soft);
+  opacity: 0;
+}
+.hb-node[data-active] .hb-sel {
+  opacity: 1;
+}
+.hb-ring {
+  box-shadow: 0 0 0 2px var(--admin-accent);
+  opacity: 0;
+}
+.hb-flash {
+  background: var(--admin-accent-soft);
+  opacity: 0;
+}
+.hb-hit {
+  box-shadow: 0 0 0 3px var(--admin-success);
+  opacity: 0;
+}
+.hb-chip {
+  position: absolute;
+  top: -10px;
+  right: -14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px 2px 6px;
+  border-radius: var(--admin-radius-pill);
+  background: var(--admin-success-soft);
+  box-shadow: 0 0 0 2px var(--admin-surface);
+  color: var(--admin-success);
+  font-size: var(--admin-text-caption, 0.75rem);
+  font-weight: 650;
+  line-height: 1.3;
+}
+.hb-chip-icon {
+  width: 12px;
+  height: 12px;
+  stroke-width: 3;
+}
+
+/* Cards. An event card sits in a slot clear of every node, pill and connector (board-layout.ts):
+   --x and --y are its vertical centre and the point on it that --ax names (0 left edge, 0.5 middle,
+   1 right edge). It is a solid surface, opaque for as long as it shows; it only fades in and out. */
+.hb-card {
+  z-index: 3;
+}
+.hb-event {
+  --x: var(--tx);
+  --y: var(--ty);
+  --ax: var(--tax);
+  position: absolute;
+  pointer-events: auto;
+  top: calc(var(--y) * var(--u));
+  left: calc(var(--x) * var(--u));
+  transform: translate(calc(var(--ax) * -100%), -50%);
+}
+.hb-card-body {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: 13.25rem;
+  padding: 8px 12px 8px 8px;
+  border-radius: 3px;
+  background: var(--admin-surface);
+  box-shadow: var(--admin-card-raised-shadow);
+}
+.hb-card-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 2px;
+  background: var(--admin-accent-soft);
+  color: var(--admin-accent);
+}
+.hb-card-glyph {
+  width: 16px;
+  height: 16px;
+}
+.hb-card-text,
+.hb-approval-text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.hb-card-title,
+.hb-card-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hb-card-title {
+  color: var(--admin-ink);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+.hb-card-value {
+  color: var(--admin-muted);
+  font-size: var(--admin-text-caption, 0.75rem);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* The approval card docks at the foot of the canvas, a full-width bar just above the Ask bar: the
+   badge, the title and value, then Approve on the right. The dock is its own band under the scene,
+   always as tall as the card, so nothing on the scene can sit under it and the board never jumps. */
+.hb-dock {
+  --dock-h: 82px;
+  position: relative;
+  z-index: 4;
+  min-height: calc(var(--dock-h) + var(--admin-space-2) + var(--admin-space-3));
+  padding: var(--admin-space-2) var(--admin-space-3) var(--admin-space-3);
+}
+.hb-approval-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 var(--admin-space-3);
+  width: 100%;
+  max-width: none;
+  min-height: var(--dock-h);
+  padding: var(--admin-space-2) var(--admin-space-2) var(--admin-space-2) var(--admin-space-4);
+  border-radius: var(--admin-radius-surface);
+}
+.hb-approval-text :is(.hb-card-title, .hb-card-value) {
+  white-space: normal;
+  overflow: visible;
+}
+.hb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px 2px 8px;
+  border-radius: var(--admin-radius-pill);
+  background: var(--admin-warning-soft);
+  color: var(--admin-warning);
+  font-size: var(--admin-text-caption, 0.75rem);
+  font-weight: 650;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.hb-badge::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentcolor;
+  content: "";
+}
+.hb-badge[data-tone="done"] {
+  background: var(--admin-success-soft);
+  color: var(--admin-success);
+}
+.hb-approve {
+  white-space: nowrap;
+}
+.hb-approve[data-done] {
+  background: var(--admin-success-soft);
+  box-shadow: none;
+  color: var(--admin-success);
+  cursor: default;
+}
+.hb-approve[data-done]:hover:not(:disabled) {
+  background: var(--admin-success-soft);
+}
+.hb-approve-icon {
+  width: 16px;
+  height: 16px;
+  stroke-width: 3;
+}
+
+/* The ask bar */
+.hb-ask {
+  --ask-x: var(--admin-space-4);
+  --ask-top: var(--admin-space-3);
+  position: relative;
+  padding: var(--ask-top) var(--ask-x) var(--ask-x);
+}
+/* The answer takes the question's place inside the bar, so the canvas runs straight into the bar
+   with no band of its own. */
+.hb-answer {
+  position: absolute;
+  top: var(--ask-top);
+  right: calc(var(--ask-x) + 7px + 34px + 8px);
+  left: calc(var(--ask-x) + 16px + 18px + 10px - 6px);
+  display: flex;
+  align-items: center;
+  height: 48px;
+  pointer-events: none;
+}
+.hb-bubble {
+  max-width: 100%;
+  padding: 6px 12px;
+  overflow: hidden;
+  border-radius: var(--admin-radius-pill);
+  background: var(--admin-accent-soft);
+  color: var(--admin-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(6px);
+}
+.hb-bubble[data-show] {
+  opacity: 1;
+  transform: none;
+}
+.hb-ask:has(.hb-bubble[data-show]) .hb-ask-text {
+  visibility: hidden;
+}
+.hb-askbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 7px 0 16px;
+  border: 0;
+  border-radius: var(--admin-radius-pill);
+  background: var(--admin-surface);
+  box-shadow: var(--admin-shadow-border);
+  color: var(--admin-muted);
+  font: 500 0.9375rem/1.2 var(--admin-font);
+  text-align: left;
+  cursor: pointer;
+}
+.hb-askbar:focus-visible {
+  outline: 2px solid var(--admin-accent);
+  outline-offset: 2px;
+}
+.hb-ask-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--admin-ink);
+}
+.hb-ask-text {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.hb-typed {
+  overflow: hidden;
+  color: var(--admin-ink);
+  text-overflow: ellipsis;
+}
+.hb-caret {
+  width: 1.5px;
+  height: 1.15em;
+  margin-left: 1px;
+  flex: none;
+  background: var(--admin-ink);
+}
+.hb-ask-go {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 2px;
+  background: var(--admin-action);
+  color: var(--admin-action-ink);
+}
+.hb-ask-go-icon {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.5;
+}
+
+/* Under reduced motion the frame is still: no rings, flashes or pulses. */
+@media (prefers-reduced-motion: reduce) {
+  .hb-ring,
+  .hb-flash,
+  .hb-hit {
+    display: none;
+  }
+}
+
+/* Whatever the board's width: four counters only where they fit on one row (640px and up),
+   otherwise the active one and the one after it (Grow wraps round to Acquire). Tabs lose their
+   icons before their labels can touch. */
+@container hb (max-width: 639px) {
+  .hb-top {
+    gap: var(--admin-space-2);
+    padding: var(--admin-space-3);
+  }
+  .hb-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hb-stats[data-phase="acquire"] .hb-stat:not([data-stat="acquire"], [data-stat="execute"]),
+  .hb-stats[data-phase="execute"] .hb-stat:not([data-stat="execute"], [data-stat="manage"]),
+  .hb-stats[data-phase="manage"] .hb-stat:not([data-stat="manage"], [data-stat="grow"]),
+  .hb-stats[data-phase="grow"] .hb-stat:not([data-stat="grow"], [data-stat="acquire"]) {
+    display: none;
+  }
+  .hb-ask {
+    --ask-x: var(--admin-space-3);
+    --ask-top: var(--admin-space-2);
+  }
+}
+@container hb (max-width: 419px) {
+  .hb-tab-icon {
+    display: none;
+  }
+  /* Four labels on one line each: a two-line "Do the work" reads as broken. */
+  .hb-tab {
+    padding-inline: 2px;
+    font-size: 0.78rem;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+}
+
+/* The showcase board (820px and up): the landscape layout. The scene is wider than tall (the
+   canvas is about 1200x590), the connectors are drawn for it, and every node and card takes its
+   landscape place. The approval dock is inset, a calm bar centred under the scene. */
+@container hb (min-width: 820px) {
+  .hb-scene {
+    --u: calc(100cqw / var(--lw));
+    aspect-ratio: var(--lw) / var(--lh);
+  }
+  .hb-svg--tall {
+    display: none;
+  }
+  .hb-svg--landscape {
+    display: block;
+  }
+  .hb-node {
+    --x: var(--lx);
+    --y: var(--ly);
+    --d: var(--size-land);
+  }
+  .hb-event {
+    --x: var(--lx);
+    --y: var(--ly);
+    --ax: var(--lax);
+  }
+  .hb-top {
+    padding: var(--admin-space-5) var(--admin-space-6) var(--admin-space-4);
+  }
+  .hb-dock {
+    padding-inline: var(--admin-space-6);
+  }
+  .hb-approval-body {
+    max-width: 46rem;
+    margin-inline: auto;
+  }
+  .hb-ask {
+    --ask-x: var(--admin-space-6);
+    width: 100%;
+    max-width: calc(46rem + 2 * var(--ask-x));
+    margin-inline: auto;
+  }
+}
+/* From 1000px the counters and the tabs share one row, which keeps the board short enough for its
+   top to show on a laptop screen. */
+@container hb (min-width: 1000px) {
+  .hb-top {
+    grid-template-columns: minmax(0, 1fr) 25rem;
+    align-items: center;
+    gap: var(--admin-space-6);
+  }
+}
+
+/* A phone: the whole board, drawn tall (board-layout.ts, "narrow"). The two properties across the
+   top, Messages and the company in a column, the four phases in a two-by-two grid with a connector
+   each, and one lane for the event card between Messages and the grid. The phase in focus keeps its
+   ring and its glowing connector; the other three are dimmed but still named and still pulsing. */
+@media (max-width: 640px) {
+  .hb {
+    --hb-dim: 0.74;
+  }
+  .hb-scene {
+    --u: calc(100cqw / var(--nw));
+    aspect-ratio: var(--nw) / var(--nh);
+  }
+  .hb-svg--tall {
+    display: none;
+  }
+  .hb-svg--narrow {
+    display: block;
+  }
+  .hb-line {
+    stroke-width: 1.8px;
+  }
+  .hb-line--halo {
+    stroke-width: 12px;
+  }
+  .hb-line--on {
+    stroke-width: 2.4px;
+  }
+  .hb-dot--glow {
+    stroke-width: 20px;
+  }
+  .hb-dot--core {
+    stroke-width: 8px;
+  }
+  .hb-fly--glow {
+    stroke-width: 30px;
+  }
+  .hb-fly--core {
+    stroke-width: 12px;
+  }
+  .hb-node {
+    --x: var(--nx);
+    --y: var(--ny);
+    --d: var(--size-narrow);
+  }
+  .hb-node[data-kind="phase"] {
+    --o: var(--on, 2);
+  }
+  .hb-node[data-kind="phase"] .hb-icon {
+    width: 22px;
+    height: 22px;
+  }
+  .hb-event {
+    --x: var(--nx);
+    --y: var(--ny);
+    --ax: var(--nax);
+  }
+  /* A card keeps its width limit (the lane is drawn for it) and never outgrows a very narrow board. */
+  .hb-event .hb-card-body {
+    max-width: min(13.25rem, calc(100cqw - 24px));
+  }
+  .hb-tip {
+    display: none;
+  }
+  /* The dock on a phone: the badge on its own line, then the title and value with Approve at the
+     right. */
+  .hb-dock {
+    --dock-h: 112px;
+  }
+  .hb-approval-body {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px var(--admin-space-3);
+    padding: var(--admin-space-2) var(--admin-space-2) var(--admin-space-2) var(--admin-space-3);
+  }
+  .hb-badge {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .hb-approve {
+    min-height: 44px;
+  }
+}
+@media (pointer: coarse) {
+  .hb-approve {
+    min-height: 44px;
+  }
+}
+
+/* Motion: for people who have not asked for less. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrance: the board card itself rises (.landing-hero .hb, with the hero's timeline). Inside it,
+     the connectors draw (--tl-lines), then the nodes pop from the centre out (--tl-nodes), then the
+     counters roll up from zero and the tab pill slides into place (--tl-counters); last, the first
+     event card and the approval dock arrive (--tl-card, --tl-dock). The loop begins after the last
+     of them (LOOP_BEGIN_MS). Parts that can mount later (a new digit) never replay it: it stops
+     once the loop has started. */
+  .hb-line {
+    animation: hb-draw 700ms var(--hb-ease) calc(var(--tl-lines) + var(--ld, 0ms)) backwards;
+  }
+  .hb-node .hb-body {
+    animation: hb-pop 600ms var(--ease-rise)
+      calc(var(--tl-nodes) + var(--o, 0) * var(--tl-node-step)) backwards;
+  }
+  .hb-node[data-kind="company"] .hb-body {
+    animation:
+      hb-pop 600ms var(--ease-rise) var(--tl-nodes) backwards,
+      hb-breathe 8s ease-in-out calc(var(--tl-nodes) + 900ms) infinite;
+  }
+  .hb-event[data-life="static"] .hb-card-body {
+    animation: hb-pop 600ms var(--ease-rise) var(--tl-card) backwards;
+  }
+
+  /* The loop. */
+  .hb-conn > .hb-dot {
+    animation: hb-pulse var(--pt, 5.5s) linear var(--pd, 0s) infinite;
+  }
+  .hb-conn .hb-fast .hb-dot {
+    animation: hb-pulse 3s linear infinite;
+  }
+  .hb-fly {
+    animation: hb-fly 700ms cubic-bezier(0.5, 0, 0.3, 1) 440ms both;
+  }
+  .hb-ring {
+    animation: hb-ring 2.4s ease-out infinite;
+  }
+  .hb-flash {
+    animation: hb-flash 800ms ease-out both;
+  }
+  .hb-hit {
+    animation: hb-hit 900ms ease-out both;
+  }
+  .hb-chip {
+    animation: hb-chip 2600ms var(--hb-ease) both;
+  }
+  .hb-event[data-life="live"] .hb-card-body {
+    animation: hb-card-life 4800ms var(--hb-ease) both;
+  }
+  .hb-event[data-life="leave"] .hb-card-body {
+    animation: hb-card-leave 4800ms var(--hb-ease) both;
+  }
+  .hb-approval .hb-card-body {
+    animation: hb-approval-in 420ms var(--hb-ease) backwards;
+  }
+  .hb-approval[data-first] .hb-card-body {
+    animation: hb-approval-in 600ms var(--ease-rise) var(--tl-dock) backwards;
+  }
+  .hb:not([data-started]) .hb-strip {
+    animation: hb-roll 900ms cubic-bezier(0.2, 0.8, 0.2, 1)
+      calc(var(--tl-counters) + var(--k, 0) * 25ms) backwards;
+  }
+  .hb-slide {
+    animation: hb-tab-in 600ms var(--ease-rise) var(--tl-counters) backwards;
+  }
+  .hb-progress-fill {
+    animation: hb-progress var(--dwell, 9000ms) linear both;
+  }
+  .hb-caret {
+    animation: hb-blink 1s steps(2, start) infinite;
+  }
+
+  /* Transitions: the tab pill, the dimming, the active ring, the counters, the answer. */
+  .hb-slide {
+    transition: transform 420ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .hb-tab {
+    transition:
+      color 200ms var(--ease-rise),
+      background-color 200ms var(--ease-rise);
+  }
+  .hb-stat::before {
+    transition: opacity 320ms ease;
+  }
+  .hb-strip {
+    transition: transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .hb-line--halo,
+  .hb-line--on,
+  .hb-sel {
+    transition: opacity 400ms ease;
+  }
+  .hb-node[data-kind="phase"] .hb-body {
+    transition:
+      opacity 420ms var(--hb-ease),
+      transform 420ms var(--hb-ease),
+      box-shadow 240ms var(--ease-rise);
+  }
+  .hb-node[data-kind="company"] .hb-body {
+    transition: box-shadow 220ms var(--ease-rise);
+  }
+  .hb-node[data-kind="pill"] .hb-body {
+    transition:
+      transform 220ms var(--ease-rise),
+      box-shadow 220ms var(--ease-rise);
+  }
+  .hb-lift {
+    transition: transform 220ms var(--ease-rise);
+  }
+  .hb-card-body {
+    transition: box-shadow 220ms var(--ease-rise);
+  }
+  .hb-tip {
+    transform: translate(-50%, 4px);
+    transition:
+      opacity 180ms var(--ease-rise),
+      transform 220ms var(--ease-rise);
+  }
+  .hb-ask-go,
+  .hb-ask-go-icon {
+    transition: transform 220ms var(--ease-rise);
+  }
+  .hb-askbar {
+    transition: box-shadow 200ms var(--ease-rise);
+  }
+  .hb-dot--glow {
+    transition: stroke-opacity 220ms var(--ease-rise);
+  }
+  .hb-node[data-kind="phase"]:not([data-active]) .hb-body {
+    opacity: var(--hb-dim);
+  }
+  .hb-node[data-kind="phase"][data-active] .hb-body {
+    transform: scale(1.07);
+  }
+  .hb-conn {
+    transition: opacity 400ms ease;
+  }
+  .hb-bubble {
+    transition:
+      opacity 240ms ease,
+      transform 240ms var(--hb-ease);
+  }
+  .hb-approve:active:not([data-done]) {
+    transform: scale(0.97);
+  }
+}
+/* Dimming for the nodes not in focus, where motion is reduced: a still frame still shows the focus. */
+@media (prefers-reduced-motion: reduce) {
+  .hb-node[data-kind="phase"]:not([data-active]) .hb-body {
+    opacity: var(--hb-dim);
+  }
+}
+
+@keyframes hb-roll {
+  from {
+    transform: translateY(0);
+  }
+}
+@keyframes hb-tab-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--i, 0) * 100% - 18px)) scaleX(0.7);
+  }
+}
+@keyframes hb-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes hb-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes hb-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.012);
+  }
+}
+@keyframes hb-pulse {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  68% {
+    opacity: 1;
+  }
+  78% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+@keyframes hb-fly {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+@keyframes hb-ring {
+  from {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+@keyframes hb-flash {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes hb-hit {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+@keyframes hb-chip {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.8);
+  }
+  10%,
+  80% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+/* An event card fades in and out in place (a few pixels of scale, no travel), so it never crosses
+   a node on its way. It is fully opaque in between. */
+@keyframes hb-card-life {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  8.4%,
+  91.7% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+@keyframes hb-card-leave {
+  0%,
+  91.7% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+/* The next decision slides into the dock. Its result stays until the phase changes. */
+@keyframes hb-approval-in {
+  from {
+    transform: translateY(calc(100% + var(--admin-space-3)));
+  }
+}
+@keyframes hb-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes hb-blink {
+  to {
+    opacity: 0;
+  }
+}
+
+
+/* Hover and focus. Hovers belong to a mouse or trackpad: every pointer rule sits under
+   (hover: hover) and (pointer: fine), so a touch screen never shows one (a tap on a phase circle
+   simply selects it). Movement is transform only, 180 to 240ms on --ease-rise, and only for people
+   who have not asked for less; under reduced motion a hover changes a colour or a shadow and
+   nothing moves. A phase circle's keyboard focus mirrors its hover (its label, its connector). */
+
+/* A circle in focus: its connector lights and its label shows. */
+.hb-decor:has(.hb-node[data-node="acquire"]:has(.hb-phase:focus-visible)) .hb-conn[data-key="acquire"] :is(.hb-line--halo, .hb-line--on),
+.hb-decor:has(.hb-node[data-node="execute"]:has(.hb-phase:focus-visible)) .hb-conn[data-key="execute"] :is(.hb-line--halo, .hb-line--on),
+.hb-decor:has(.hb-node[data-node="manage"]:has(.hb-phase:focus-visible)) .hb-conn[data-key="manage"] :is(.hb-line--halo, .hb-line--on),
+.hb-decor:has(.hb-node[data-node="grow"]:has(.hb-phase:focus-visible)) .hb-conn[data-key="grow"] :is(.hb-line--halo, .hb-line--on) {
+  opacity: 1;
+}
+.hb-decor:has(.hb-node[data-node="acquire"]:has(.hb-phase:focus-visible)) .hb-conn[data-key="acquire"] .hb-dot--glow,
+.hb-decor:has(.hb-node[data-node="execute"]:has(.hb-phase:focus-visible)) .hb-conn[data-key="execute"] .hb-dot--glow,
+.hb-decor:has(.hb-node[data-node="manage"]:has(.hb-phase:focus-visible)) .hb-conn[data-key="manage"] .hb-dot--glow,
+.hb-decor:has(.hb-node[data-node="grow"]:has(.hb-phase:focus-visible)) .hb-conn[data-key="grow"] .hb-dot--glow {
+  stroke-opacity: 0.6;
+}
+.hb-node[data-kind="phase"]:has(.hb-phase:focus-visible) .hb-body {
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--admin-ink) 42%, transparent),
+    0 0 0 8px var(--admin-accent-soft),
+    0 14px 30px -12px color-mix(in srgb, var(--admin-ink) 32%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hb-node[data-kind="phase"]:has(.hb-phase:focus-visible) .hb-tip {
+    transform: translate(-50%, 0);
+  }
+  .hb-askbar:focus-visible .hb-ask-go-icon {
+    transform: translateY(-2px);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* Phase circles: a ring glow, the circle comes to full strength, its label shows above it and
+     its connector to the company lights with the pulse brighter. */
+  .hb-phase:hover {
+    box-shadow:
+      0 0 0 1.5px color-mix(in srgb, var(--admin-ink) 42%, transparent),
+      0 0 0 8px var(--admin-accent-soft),
+      0 14px 30px -12px color-mix(in srgb, var(--admin-ink) 32%, transparent);
+  }
+  .hb-node[data-kind="phase"]:not([data-active]) .hb-phase:hover {
+    opacity: 1;
+  }
+  .hb-node[data-kind="phase"]:has(.hb-phase:hover) {
+    z-index: 6;
+  }
+  .hb-node[data-kind="phase"]:has(.hb-phase:hover) .hb-tip {
+    opacity: 1;
+  }
+  .hb-decor:has(.hb-node[data-node="acquire"]:hover) .hb-conn[data-key="acquire"] :is(.hb-line--halo, .hb-line--on),
+  .hb-decor:has(.hb-node[data-node="execute"]:hover) .hb-conn[data-key="execute"] :is(.hb-line--halo, .hb-line--on),
+  .hb-decor:has(.hb-node[data-node="manage"]:hover) .hb-conn[data-key="manage"] :is(.hb-line--halo, .hb-line--on),
+  .hb-decor:has(.hb-node[data-node="grow"]:hover) .hb-conn[data-key="grow"] :is(.hb-line--halo, .hb-line--on),
+  .hb-decor:has(.hb-node[data-node="elm"]:hover) .hb-conn[data-key="elm"] :is(.hb-line--halo, .hb-line--on),
+  .hb-decor:has(.hb-node[data-node="lake"]:hover) .hb-conn[data-key="lake"] :is(.hb-line--halo, .hb-line--on),
+  .hb-decor:has(.hb-node[data-node="talk"]:hover) .hb-conn[data-key="talk"] :is(.hb-line--halo, .hb-line--on) {
+    opacity: 1;
+  }
+  .hb-decor:has(.hb-node[data-node="acquire"]:hover) .hb-conn[data-key="acquire"] .hb-dot--glow,
+  .hb-decor:has(.hb-node[data-node="execute"]:hover) .hb-conn[data-key="execute"] .hb-dot--glow,
+  .hb-decor:has(.hb-node[data-node="manage"]:hover) .hb-conn[data-key="manage"] .hb-dot--glow,
+  .hb-decor:has(.hb-node[data-node="grow"]:hover) .hb-conn[data-key="grow"] .hb-dot--glow,
+  .hb-decor:has(.hb-node[data-node="elm"]:hover) .hb-conn[data-key="elm"] .hb-dot--glow,
+  .hb-decor:has(.hb-node[data-node="lake"]:hover) .hb-conn[data-key="lake"] .hb-dot--glow,
+  .hb-decor:has(.hb-node[data-node="talk"]:hover) .hb-conn[data-key="talk"] .hb-dot--glow {
+    stroke-opacity: 0.6;
+  }
+
+  /* Property pills and Messages: the border darkens and the pill lifts (its line lights above). */
+  .hb-node[data-kind="pill"]:hover .hb-body {
+    box-shadow:
+      0 0 0 1.5px color-mix(in srgb, var(--admin-ink) 44%, transparent),
+      0 12px 26px -12px color-mix(in srgb, var(--admin-ink) 34%, transparent);
+  }
+
+  /* The company: the ring firms up (and, with motion, ripples outward). */
+  .hb-node[data-kind="company"] .hb-body:hover {
+    box-shadow:
+      0 0 0 2.5px var(--admin-ink),
+      0 0 0 9px var(--admin-accent-soft),
+      var(--hb-lift);
+  }
+
+  /* The counters, the tabs, the event cards and the ask bar. */
+  .hb-stat:not([data-active]):hover::before {
+    opacity: 0.6;
+  }
+  .hb-stat:hover dt {
+    color: var(--admin-ink);
+  }
+  .hb-tab:hover:not([aria-selected="true"]) {
+    background: color-mix(in srgb, var(--admin-ink) 7%, transparent);
+    color: var(--admin-ink);
+  }
+  .hb-event:hover .hb-card-body {
+    box-shadow: var(--admin-shadow-hover);
+    animation-play-state: paused;
+  }
+  .hb-askbar:hover {
+    box-shadow:
+      0 0 0 1.5px color-mix(in srgb, var(--admin-accent) 52%, transparent),
+      0 10px 22px -14px color-mix(in srgb, var(--admin-ink) 32%, transparent);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hb-node[data-kind="phase"]:not([data-active]) .hb-phase:hover {
+    transform: scale(1.05);
+  }
+  .hb-node[data-kind="phase"][data-active] .hb-phase:hover {
+    transform: scale(1.09);
+  }
+  .hb-node[data-kind="phase"] .hb-phase:hover {
+    transition:
+      opacity 220ms var(--ease-rise),
+      transform 220ms var(--ease-rise),
+      box-shadow 220ms var(--ease-rise);
+  }
+  .hb-node[data-kind="phase"]:has(.hb-phase:hover) .hb-tip {
+    transform: translate(-50%, 0);
+  }
+  .hb-node[data-kind="pill"]:hover .hb-body {
+    transform: translateY(-2px);
+  }
+  .hb-event:hover .hb-lift {
+    transform: translateY(-3px);
+  }
+  .hb-stat:hover::before {
+    transition-duration: 200ms;
+  }
+  .hb-stat dt {
+    transition: color 200ms var(--ease-rise);
+  }
+  .hb-askbar:hover .hb-ask-go-icon {
+    transform: translateY(-2px);
+  }
+  .hb-askbar:hover .hb-ask-go {
+    transform: scale(1.06);
+  }
+
+  /* The company's ripple: two soft rings leave it in turn while the pointer is over it. */
+  .hb-node[data-kind="company"] .hb-body::before,
+  .hb-node[data-kind="company"] .hb-body::after {
+    position: absolute;
+    inset: 0;
+    border-radius: 2px;
+    box-shadow: 0 0 0 2px var(--admin-accent);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+  }
+  .hb-node[data-kind="company"] .hb-body:hover::before {
+    animation: hb-ripple 1800ms var(--ease-rise) infinite;
+  }
+  .hb-node[data-kind="company"] .hb-body:hover::after {
+    animation: hb-ripple 1800ms var(--ease-rise) 900ms infinite;
+  }
+
+  /* Depth: the canvas content (not the approval dock) drifts up to 6px against the cursor. A
+     wrapper moves, so nothing is laid out again, and the pointer's hit area moves with what it
+     draws. BoardCanvas writes --par-x and --par-y (-1 to 1) while a mouse is over the stage. */
+  .hb-stage {
+    --par-x: 0;
+    --par-y: 0;
+  }
+  .hb-decor {
+    transform: translate(calc(var(--par-x) * -6px), calc(var(--par-y) * -6px));
+    transition: transform 700ms var(--ease-rise);
+  }
+}
+@keyframes hb-ripple {
+  from {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+/* Buttons on the page lift a pixel on hover; the hero's own buttons press instead (see .lh-cta). */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hd-home .hd-button--primary:not(.lh-cta):hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+  .hd-home .hd-button--primary:not(.lh-cta):active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Footer */
+.landing-footer {
+  padding-block: var(--admin-space-6) calc(var(--admin-space-6) + env(safe-area-inset-bottom));
+  box-shadow: 0 -1px 0 var(--admin-rule);
+}
+.landing-footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--admin-space-4);
+}
+.landing-legal {
+  margin: 0;
+  color: var(--admin-muted);
+}
+.landing-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--admin-space-4);
+}
+/* On a phone every footer link is a 44px target, the same as the theme toggle beside them. */
+@media (max-width: 899px) {
+  .landing-footer-links {
+    gap: 0;
+  }
+  .landing-footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--admin-space-3);
+    text-underline-offset: 5px;
+  }
+}
+
+/* Account creation (SelfServeFrame): the page's own header and footer around one centred card. The
+   portal's form is drawn with the staff tokens here, so it follows Paper and Dark with the rest of
+   the public site. The footer rests at the bottom when the card is short. */
+.landing-auth {
+  display: flex;
+  flex-direction: column;
+}
+.landing-auth > main {
+  flex: 1 1 auto;
+}
+.landing-auth-main {
+  --sheet-x: 50%;
+  --sheet-y: 40%;
+  display: grid;
+  place-items: center;
+  padding-block: clamp(24px, 6vw, 72px);
+  padding-inline: max(var(--admin-page-gutter), env(safe-area-inset-left));
+}
+.hd-home .landing-auth-card {
+  --portal-bg: var(--admin-canvas);
+  --portal-surface: var(--admin-surface);
+  --portal-ink: var(--admin-ink);
+  --portal-accent: var(--admin-accent);
+  --portal-accent-ink: var(--admin-action-ink);
+  --portal-action-ink: var(--admin-action-ink);
+  --portal-line: var(--admin-border);
+  --portal-hairline: var(--admin-rule);
+  --portal-muted: var(--admin-muted);
+  --portal-well: var(--admin-surface-subtle);
+  --portal-elev: var(--admin-card-raised-shadow);
+  --portal-control-height: 44px;
+  width: 100%;
+  max-width: 28rem;
+  color: var(--portal-ink);
+}
+.hd-home .landing-auth-card .portal-title {
+  font-family: var(--admin-title-font);
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.25rem);
+  font-weight: var(--admin-title-weight);
+  letter-spacing: var(--admin-title-tracking);
+  line-height: 1.12;
+}
+
+/* Privacy and Terms: a reading column that starts under the logo (the header's own container) and
+   sets its body at 17px. Every text block (the lede, the section headings, the paragraphs and the
+   lists) has the same 30rem measure, and a list's text starts at the paragraph edge with its
+   markers hanging in the gutter. */
+.landing-legal-doc > .landing-inner {
+  gap: var(--admin-space-6);
+}
+.landing-legal-doc > .landing-inner > * {
+  max-width: 50rem;
+}
+.landing-legal-doc .landing-lede,
+.landing-legal-heading,
+.landing-legal-section p,
+.landing-legal-section ul {
+  max-width: 30rem;
+}
+.landing-legal-section {
+  display: grid;
+  gap: var(--admin-space-3);
+}
+.landing-legal-section p,
+.landing-legal-section ul {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.landing-legal-section ul {
+  padding-left: 0;
+  list-style-position: outside;
+  display: grid;
+  gap: var(--admin-space-2);
+}
+.landing-legal-heading {
+  margin: 0;
+  color: var(--admin-ink);
+  font-family: var(--admin-title-font);
+  font-weight: var(--admin-title-weight);
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+
+/* ============================================================================================
+   The phone (up to 899px, touch first): the hero above the fold, the board answering a tap and a
+   swipe, and the page's one scroll-driven rise. Desktop is untouched. Transform and opacity only.
+   ============================================================================================ */
+
+/* The hero: headline, sentence and buttons in the first screen, the board's top just under them. */
+@media (max-width: 899px) {
+  .landing-hero {
+    padding-top: 28px;
+    padding-bottom: 40px;
+  }
+  .lh-sub {
+    margin-top: 14px;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+  }
+  .lh-actions {
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .hd-home .lh-cta {
+    min-height: 52px;
+  }
+  .hd-home .lh-cta.hd-button--secondary {
+    min-height: 48px;
+  }
+  .landing-hero-visual {
+    margin-top: 28px;
+  }
+  /* A swipe across the canvas moves to the next stage; the page still scrolls up and down. */
+  .hb-canvas {
+    touch-action: pan-y;
+  }
+}
+
+/* The board card scales up and lifts as it scrolls into view. Browsers with scroll-driven animation
+   do it in CSS; the rest read --lift (0 to 1) from LandingEffects. */
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  .landing-hero-visual {
+    transform-origin: 50% 0;
+  }
+  .landing-hero-visual[data-lift-io] {
+    transform: translateY(calc((1 - var(--lift, 1)) * 18px)) scale(calc(0.96 + var(--lift, 1) * 0.04));
+    transition: transform 200ms linear;
+  }
+  /* The headline's highlight sweeps once on a phone; the slow repeat is for a screen with a cursor. */
+  .lh-title {
+    animation: lh-sheen 1400ms ease-in-out var(--tl-sheen) both;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+    .landing-hero-visual {
+      animation: lh-lift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@keyframes lh-lift {
+  from {
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    transform: none;
+  }
+}
+/* A loop stops while its section is off screen. */
+.landing-hero[data-live="false"] .lh-title {
+  animation-play-state: paused;
+}
+
+/* The board on a finger: a tapped stage shows its name over the circle and answers at once. There is
+   no hover on a touch screen, so the stage in focus keeps its label. */
+@media (hover: none) and (max-width: 899px) {
+  .hb-node[data-kind="phase"][data-active] .hb-tip {
+    opacity: 1;
+  }
+  .hb-node[data-kind="phase"] .hb-phase:active {
+    box-shadow:
+      0 0 0 1.5px color-mix(in srgb, var(--admin-ink) 42%, transparent),
+      0 0 0 8px var(--admin-accent-soft);
+  }
+  .hb-tab:active:not([aria-selected="true"]) {
+    background: color-mix(in srgb, var(--admin-ink) 7%, transparent);
+    color: var(--admin-ink);
+  }
+  .hb-askbar:active {
+    box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--admin-accent) 52%, transparent);
+  }
+  .hd-home .lh-cta.hd-button--secondary:active:not(:disabled) {
+    background: color-mix(in srgb, var(--admin-ink) 5%, var(--admin-surface));
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--admin-ink) 42%, transparent);
+  }
+}
+@media (hover: none) and (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  .hb-node[data-kind="phase"][data-active] .hb-tip {
+    transform: translate(-50%, 0);
+  }
+  .hb-node[data-kind="phase"] .hb-phase:active {
+    transform: scale(0.94);
+  }
+  .hb-askbar:active .hb-ask-go {
+    transform: scale(0.92);
+  }
+}
+
+/* Every block below the hero rises into view, 70ms apart on a phone. With scroll-driven animation
+   it follows the scroll (each block starts a little later than the one before it); everywhere else
+   the same rise plays once from an IntersectionObserver (LandingEffects). The founder's words, the
+   pinned story and the step cards have their own motion and are left out. */
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  .hd-home {
+    --reveal-step: 70ms;
+  }
+  .landing-js [data-reveal]:not([data-revealed]) {
+    transform: translateY(24px);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+    html.landing-js
+      .hd-home
+      [data-reveal]:not(.fb-figure, .ps-panel, .ps-step [data-reveal], .gs-step [data-reveal]) {
+      opacity: 1;
+      transform: none;
+      transition: none;
+      animation: ph-rise var(--ease-rise) both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--reveal-i, 0) * 14px) entry calc(110px + var(--reveal-i, 0) * 14px);
+    }
+  }
+}
+@keyframes ph-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* The home page below the hero (docs/DESIGN-SYSTEM.md): the before and after, the phase story, the
+   approval stack, the three steps, the founder band, the questions and the closing block. Colours are
+   the --admin-* tokens only, so Paper and Dark both follow the one theme switch. No stripes on card
+   edges, no glass, no blobs. Motion is transform and opacity only; every picture rests in its
+   finished state, so each reads with no script and under reduced motion. A picture plays its story
+   from a "before" state only while the page script has marked it (data-inview="false", or the
+   unrevealed data-reveal), and only for people who have not asked for less motion. */
+
+/* Shared: bands, headings, rhythm */
+/* One spacing scale for every band: --sec-pad above and below a band, --sec-gap from a heading to
+   what it introduces, and --sec-pad-ink for the two dark bands (the founder and the close), which
+   share one value on purpose. --h2-size is every section headline, the close included. */
+.ls {
+  --sec-pad: clamp(72px, 9vw, 128px);
+  --sec-pad-ink: clamp(88px, 11vw, 160px);
+  --sec-gap: clamp(40px, 6vw, 72px);
+  --h2-size: clamp(2.125rem, 1rem + 4.2vw, 4rem);
+  position: relative;
+  overflow-x: clip;
+  padding-block: var(--sec-pad);
+}
+.ls--subtle {
+  background: var(--admin-surface-subtle);
+}
+/* The dark bands stay dark in both themes: the page's ink in Paper, and in Dark a tone clearly
+   darker than the page (the canvas with 30% black), with a hairline above and below, never the
+   inverted near-white. */
+.ls--ink {
+  --band: var(--admin-action);
+  --band-ink: var(--admin-action-ink);
+  background: var(--band);
+  color: var(--band-ink);
+}
+[data-theme="dark"] .ls--ink {
+  --band: color-mix(in srgb, var(--admin-canvas) 70%, black);
+  --band-ink: var(--admin-ink);
+  box-shadow:
+    0 -1px 0 var(--admin-rule),
+    0 1px 0 var(--admin-rule);
+}
+.ls-stack {
+  display: grid;
+  gap: var(--sec-gap);
+}
+.ls-h2 {
+  max-width: 14em;
+  margin: 0;
+  color: var(--admin-ink);
+  font-family: var(--admin-title-font);
+  font-size: var(--h2-size);
+  font-weight: var(--admin-title-weight);
+  letter-spacing: var(--admin-title-tracking);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.ls-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 1. Before and after ------------------------------------------------------------------------ */
+.ls-ba {
+  padding-top: clamp(32px, 4vw, 56px);
+}
+/* Two equal panels, side by side from 900px and stacked below it, with a small arrow between them.
+   Both are drawn in full with no script; the motion further down only decorates them. */
+.ba-compare {
+  --ba-foot: calc(44px + var(--admin-space-3));
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--admin-space-5);
+}
+@media (min-width: 900px) {
+  .ba-compare {
+    grid-template-columns: minmax(0, 1fr) 10rem minmax(0, 1fr);
+  }
+}
+.ba-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-space-3);
+  min-width: 0;
+  margin: 0;
+}
+.ba-panel {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--admin-space-4);
+  padding: var(--admin-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--admin-radius-container);
+}
+@media (min-width: 640px) {
+  .ba-panel {
+    padding: var(--admin-space-6);
+  }
+}
+/* Today: a muted, dotted, dashed-edged panel, so it reads as untidy. */
+.ba-panel--today {
+  border-style: dashed;
+  border-color: var(--admin-border);
+  background-color: var(--admin-surface-subtle);
+  background-image: radial-gradient(var(--admin-canvas-dot) 1px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+/* With MLIVM: the clean card. */
+.ba-panel--after {
+  background: var(--admin-surface);
+  box-shadow: var(--admin-card-raised-shadow);
+}
+.ba-tag {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 2px;
+  background: var(--admin-surface);
+  box-shadow: var(--admin-shadow-border);
+  color: var(--admin-muted);
+  font-size: var(--admin-text-label);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.ba-tag--after {
+  background: var(--admin-action);
+  box-shadow: none;
+  color: var(--admin-action-ink);
+}
+
+/* Today: seven tools, tilted and off their places. */
+.ba-pile {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 24px 14px;
+  min-height: 14rem;
+  margin: 0;
+  padding: var(--admin-space-2) 0;
+  list-style: none;
+}
+.ba-piece {
+  display: block;
+  transform: translate(calc(var(--x, 0) * 1px), calc(var(--y, 0) * 1px)) rotate(calc(var(--r, 0) * 1deg));
+}
+.ba-drift {
+  display: block;
+}
+.ba-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--admin-space-2);
+  min-height: 40px;
+  padding: 0 var(--admin-space-3);
+  border-radius: 2px;
+  background: var(--admin-surface);
+  box-shadow: var(--admin-shadow);
+  color: var(--admin-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ba-chip-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--admin-muted);
+}
+/* A pair in the spotlight (the tour's turn, or a hover, focus or tap): the chip takes an accent ring
+   (an overlay that only fades) and its icon turns accent. Colour alone, so it reads with no motion. */
+.ba-chip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 2px var(--admin-accent);
+  opacity: 0;
+  pointer-events: none;
+}
+.ba-chip[data-lit]::after {
+  opacity: 1;
+}
+.ba-chip[data-lit] .ba-chip-icon,
+.ba-row[data-lit] .ba-row-icon {
+  color: var(--admin-accent);
+}
+.ba-chip:focus-visible,
+.ba-row:focus-visible {
+  outline: 2px solid var(--admin-action);
+  outline-offset: 2px;
+}
+/* A keyboard-focused chip shows the one focus ring, not a second ring beside it. */
+.ba-chip:focus-visible::after {
+  opacity: 0;
+}
+
+/* With MLIVM: one property, seven tidy rows. */
+.ba-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--admin-space-3);
+  min-height: 44px;
+}
+.ba-card-title {
+  color: var(--admin-ink);
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+.ba-card-detail {
+  color: var(--admin-muted);
+  font-weight: 400;
+}
+.ba-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 4px 12px;
+  border-radius: 2px;
+  background: var(--admin-success-soft);
+  color: var(--admin-success);
+  font-size: var(--admin-text-label);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.ba-badge-icon {
+  width: 14px;
+  height: 14px;
+}
+.ba-rows {
+  display: grid;
+  gap: var(--admin-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ba-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--admin-space-3);
+  min-height: 44px;
+  padding: 6px var(--admin-space-3);
+  border-radius: var(--admin-control-radius);
+  background: var(--admin-surface-subtle);
+  isolation: isolate;
+}
+.ba-flash {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--admin-success-soft);
+  opacity: 0;
+  pointer-events: none;
+}
+.ba-row[data-landed] .ba-flash {
+  opacity: 1;
+}
+.ba-row-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 3px;
+  background: var(--admin-surface);
+  box-shadow: var(--admin-shadow-border);
+  color: var(--admin-muted);
+}
+.ba-row-glyph {
+  width: 16px;
+  height: 16px;
+}
+.ba-row-label {
+  min-width: 0;
+  color: var(--admin-ink);
+  font-size: var(--admin-text-body);
+  font-weight: 600;
+}
+.ba-ok {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-left: auto;
+  border-radius: 2px;
+  background: var(--admin-success-soft);
+  color: var(--admin-success);
+}
+.ba-ok-icon {
+  width: 13px;
+  height: 13px;
+}
+
+/* Captions under the panels. */
+.ba-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--admin-space-3);
+  min-height: 44px;
+  margin: 0;
+}
+.ba-caption-text {
+  color: var(--admin-ink);
+  font-size: var(--admin-text-body);
+  font-weight: 600;
+}
+/* The arrow between the panels: right on desktop, down when stacked. Under it, one short line that
+   names the pair in the spotlight; at rest it says "Each tool finds its place." The line is drawn
+   from every pair's words stacked in one cell, so the box never changes size as they crossfade. */
+.ba-link {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--admin-space-2);
+}
+@media (min-width: 900px) {
+  .ba-link {
+    grid-template-rows: 1fr auto 1fr;
+    align-content: stretch;
+    gap: var(--admin-space-3);
+    padding-bottom: var(--ba-foot);
+  }
+}
+.ba-link-icon {
+  box-sizing: content-box;
+  width: 18px;
+  height: 18px;
+  padding: 11px;
+  border-radius: 2px;
+  background: var(--admin-surface);
+  box-shadow: var(--admin-shadow-border);
+  color: var(--admin-muted);
+  transform: rotate(90deg);
+}
+@media (min-width: 900px) {
+  .ba-link-icon {
+    grid-row: 2;
+    transform: none;
+  }
+}
+.ba-link-line {
+  display: grid;
+  max-width: 100%;
+  margin: 0;
+  color: var(--admin-ink);
+  font-size: var(--admin-text-label);
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+@media (min-width: 900px) {
+  .ba-link-line {
+    grid-row: 3;
+    align-self: start;
+  }
+}
+.ba-say {
+  grid-area: 1 / 1;
+  opacity: 0;
+}
+.ba-say[data-on] {
+  opacity: 1;
+}
+.ba-say-icon {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin: 0 6px;
+  vertical-align: -2px;
+  color: var(--admin-accent);
+}
+/* The travelling dot: an accent dot with a soft glow, parked at the top left of the compare box and
+   moved by transform alone. Only the side-by-side layout draws it (stacked, the panels are too far
+   apart); the script never sends it under reduced motion. */
+.ba-dot {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 999px;
+  background: var(--admin-accent);
+  box-shadow: 0 0 0 5px var(--admin-accent-soft), 0 0 14px 2px var(--admin-accent-soft);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (min-width: 900px) {
+  .ba-dot {
+    display: block;
+  }
+}
+.ba-dot[data-on] {
+  opacity: 1;
+}
+
+/* The three points: one structure, one row from 1100px (the longest title is one line there),
+   a stack of the same cards below it. */
+.ba-points {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--admin-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 1100px) {
+  .ba-points {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--admin-space-6);
+  }
+}
+.ba-point {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  align-items: start;
+  column-gap: var(--admin-space-4);
+  padding: var(--admin-space-6);
+  border-radius: var(--admin-radius-surface);
+  background: var(--admin-surface);
+  box-shadow: var(--admin-card-raised-shadow);
+  container-type: inline-size;
+}
+@media (min-width: 1100px) {
+  .ba-point {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+  }
+}
+.ba-point-icon {
+  display: grid;
+  grid-row: 1 / span 2;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--admin-control-radius);
+  background: var(--admin-accent-soft);
+  color: var(--admin-accent);
+}
+@media (min-width: 1100px) {
+  .ba-point-icon {
+    grid-row: auto;
+  }
+}
+.ba-point-glyph {
+  width: 22px;
+  height: 22px;
+}
+.ba-point-title {
+  grid-column: 2;
+  margin: 0;
+  color: var(--admin-ink);
+  font-family: var(--admin-font);
+  font-size: clamp(1.0625rem, 5.8cqi, 1.3125rem);
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.ba-point-text {
+  grid-column: 2;
+  margin: var(--admin-space-1) 0 0;
+  color: var(--admin-muted);
+  font-size: var(--admin-text-body);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+@media (min-width: 1100px) {
+  .ba-point-title {
+    grid-column: 1;
+    margin-top: var(--admin-space-4);
+  }
+  .ba-point-text {
+    grid-column: 1;
+  }
+}
+
+/* The mapping tour's motion (the script decides which pair is lit; see BeforeAfter.tsx). The tools
+   drift a few pixels, only while the section is on screen (data-live). A lit chip lifts and its ring
+   fades in, the dot's glow fades in and out, the row's tint fades in and its check pops, and the
+   words under the arrow crossfade. Transform and opacity only. Under reduced motion none of this is
+   animated: the same states show at once, as colour. */
+@media (prefers-reduced-motion: no-preference) {
+  .ba-drift {
+    animation: ba-drift calc(8s + var(--i, 0) * 0.3s) ease-in-out calc(var(--i, 0) * -1.3s) infinite
+      alternate;
+    animation-play-state: paused;
+  }
+  .ba-piece:nth-child(even) .ba-drift {
+    animation-direction: alternate-reverse;
+  }
+  .ba-compare[data-live="true"] .ba-drift {
+    animation-play-state: running;
+  }
+  .ba-chip {
+    transition: transform 260ms var(--ease-rise);
+  }
+  .ba-chip::after {
+    transition: opacity 200ms ease-out;
+  }
+  .ba-chip[data-lit] {
+    transform: translateY(-3px) scale(1.04);
+  }
+  .ba-dot {
+    transition: opacity 200ms ease-out;
+  }
+  .ba-flash {
+    transition: opacity 280ms ease-out;
+  }
+  .ba-row[data-landed] .ba-ok {
+    animation: ba-pop 520ms ease-out;
+  }
+  .ba-say {
+    transition: opacity 320ms ease-in-out;
+  }
+}
+@keyframes ba-drift {
+  from {
+    transform: translate(-3px, -2px);
+  }
+  to {
+    transform: translate(3px, 3px);
+  }
+}
+@keyframes ba-pop {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(0.55);
+  }
+  65% {
+    transform: scale(1.2);
+  }
+}
+
+/* 2. The phase story ---------------------------------------------------------------------------- */
+.ps-layout {
+  display: grid;
+}
+.ps-steps {
+  display: grid;
+  gap: var(--admin-space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ps-step {
+  position: relative;
+  display: grid;
+  gap: var(--admin-space-6);
+  min-width: 0;
+}
+.ps-step-name {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-space-3);
+  margin: 0;
+  color: var(--admin-ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.ps-step-num {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 2px;
+  background: var(--admin-action);
+  color: var(--admin-action-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.ps-outcome {
+  max-width: 13em;
+  margin: var(--admin-space-3) 0 0;
+  color: var(--admin-ink);
+  font-family: var(--admin-title-font);
+  font-size: clamp(1.75rem, 1.1rem + 2.4vw, 2.75rem);
+  font-weight: var(--admin-title-weight);
+  letter-spacing: var(--admin-title-tracking);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.ps-card,
+.ps-panel {
+  display: grid;
+  gap: var(--admin-space-4);
+  padding: var(--admin-space-5);
+  border-radius: var(--admin-radius-container);
+  background: var(--admin-surface);
+  box-shadow: var(--admin-card-raised-shadow);
+}
+.ps-sticky {
+  display: none;
+}
+
+/* The place, its rows and its number: drawn by the sticky panel and by each phone card. */
+.ps-place-title,
+.ps-place-detail,
+.ps-metric p {
+  margin: 0;
+}
+.ps-place-title {
+  color: var(--admin-ink);
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+.ps-place-detail {
+  color: var(--admin-muted);
+}
+.ps-rows {
+  display: grid;
+  gap: var(--admin-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ps-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--admin-space-3);
+  align-items: center;
+  padding: var(--admin-space-3);
+  border-radius: 3px;
+  background: var(--admin-surface-subtle);
+}
+.ps-row-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 2px;
+  background: var(--admin-accent-soft);
+  color: var(--admin-accent);
+}
+.ps-row-glyph {
+  width: 18px;
+  height: 18px;
+}
+.ps-row-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.ps-row-title {
+  color: var(--admin-ink);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.ps-row-detail {
+  color: var(--admin-muted);
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+.ps-row-badge {
+  padding: 3px 10px;
+  border-radius: 2px;
+  background: var(--admin-success-soft);
+  color: var(--admin-success);
+  font-size: var(--admin-text-caption);
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.ps-metric {
+  display: grid;
+  gap: var(--admin-space-2);
+  padding: var(--admin-space-4);
+  border-radius: 3px;
+  background: var(--admin-surface-subtle);
+}
+/* In the panel the number's box takes whatever height the tallest phase leaves, so no phase
+   ends short of the others. */
+.ps-pane .ps-metric {
+  align-content: center;
+}
+.ps-metric-label,
+.ps-metric-caption {
+  color: var(--admin-muted);
+  font-size: var(--admin-text-label);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.ps-metric-caption {
+  font-weight: 500;
+}
+.ps-metric-value {
+  color: var(--admin-ink);
+  font-family: var(--admin-title-font);
+  font-size: 2.25rem;
+  font-weight: var(--admin-title-weight);
+  letter-spacing: var(--admin-title-tracking);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.ps-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--admin-border);
+}
+.ps-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--admin-action);
+  transform: scaleX(var(--fill, 1));
+  transform-origin: left;
+}
+.ps-spark {
+  position: relative;
+  height: 6.5rem;
+  overflow: hidden;
+}
+.ps-pane .ps-metric:has(.ps-spark) {
+  align-content: stretch;
+  grid-template-rows: auto auto minmax(6.5rem, 1fr) auto;
+}
+.ps-pane .ps-spark {
+  height: auto;
+}
+.ps-spark-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ps-spark-line {
+  stroke: var(--admin-action);
+  vector-effect: non-scaling-stroke;
+}
+/* The end of the line, placed in the box's own percentages so stretching never makes it oval. */
+.ps-spark-dot {
+  position: absolute;
+  top: 14.3%;
+  right: 2%;
+  width: 10px;
+  height: 10px;
+  margin: -5px -5px 0 0;
+  border-radius: 999px;
+  background: var(--admin-accent);
+}
+.ps-spark-cover {
+  position: absolute;
+  inset: 0;
+  background: var(--admin-surface-subtle);
+  transform: scaleX(0);
+  transform-origin: right;
+}
+/* The two ends of the line, named. */
+.ps-metric .ps-spark-axis {
+  display: flex;
+  justify-content: space-between;
+  color: var(--admin-muted);
+  font-size: var(--admin-text-caption);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* Use only the parts you need. */
+.ps-parts {
+  display: grid;
+  gap: 4px;
+  padding-top: var(--admin-space-6);
+  box-shadow: 0 -1px 0 var(--admin-border);
+}
+.ps-parts-title {
+  margin: 0;
+  color: var(--admin-ink);
+  font-family: var(--admin-title-font);
+  font-size: clamp(1.5rem, 1rem + 1.6vw, 2.125rem);
+  font-weight: var(--admin-title-weight);
+  letter-spacing: var(--admin-title-tracking);
+  line-height: 1.15;
+}
+.ps-parts-line {
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: 1.125rem;
+}
+
+/* With script on a wide screen the steps scroll past a sticky panel; the phone cards stay in the
+   page for screen readers. Without script every step keeps its own card. */
+@media (min-width: 1000px) {
+  .landing-js .ps-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+    gap: var(--admin-space-12);
+    align-items: start;
+  }
+  .landing-js .ps-steps {
+    gap: 0;
+  }
+  /* Each step is one short beat of scroll: tall enough that the panel stays pinned through all four
+     and the step in focus is always the one crossing the middle, no taller. */
+  .landing-js .ps-step {
+    align-content: center;
+    min-height: min(52dvh, 26rem);
+  }
+  .landing-js .ps-step-name {
+    opacity: 0.65;
+  }
+  .landing-js .ps-outcome {
+    opacity: 0.5;
+  }
+  .landing-js .ps-step[data-active="true"] .ps-step-name,
+  .landing-js .ps-step[data-active="true"] .ps-outcome {
+    opacity: 1;
+  }
+  .landing-js .ps-inline {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  /* The panel is about 30rem tall, so its middle is the middle of the screen, where the step in
+     focus sits: the step's text and the panel line up. */
+  .landing-js .ps-sticky {
+    position: sticky;
+    top: max(88px, calc(50dvh - 15rem));
+    display: block;
+  }
+}
+
+@media (min-width: 1000px) {
+  .ls-story .ls-stack {
+    gap: clamp(24px, 3vw, 40px);
+  }
+}
+
+/* The sticky panel: four nodes on a rail, then the phase in focus. */
+.ps-panel {
+  gap: var(--admin-space-5);
+  padding: var(--admin-space-6);
+}
+.ps-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.ps-rail {
+  position: absolute;
+  top: 21px;
+  right: 12.5%;
+  left: 12.5%;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--admin-border);
+}
+.ps-rail-fill {
+  display: block;
+  height: 100%;
+  background: var(--admin-action);
+  transform-origin: left;
+}
+.ps-node-wrap {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--admin-space-2);
+}
+.ps-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 2px;
+  background: var(--admin-surface);
+  box-shadow: var(--admin-shadow-border);
+}
+.ps-node > * {
+  grid-area: 1 / 1;
+}
+.ps-node-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--admin-action);
+  opacity: 0;
+}
+/* The ring around the node in focus. */
+.ps-node::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 2px var(--admin-action);
+  opacity: 0;
+  transform: scale(0.8);
+}
+.ps-node-icon {
+  position: relative;
+  width: 20px;
+  height: 20px;
+}
+.ps-node-icon--off {
+  color: var(--admin-muted);
+}
+.ps-node-icon--on {
+  color: var(--admin-action-ink);
+  opacity: 0;
+}
+.ps-node-label {
+  color: var(--admin-muted);
+  font-size: var(--admin-text-label);
+  font-weight: 600;
+  opacity: 0.7;
+}
+.ps-node-wrap[data-active="true"] .ps-node {
+  transform: scale(1.08);
+}
+.ps-node-wrap[data-active="true"] .ps-node::after {
+  opacity: 1;
+  transform: none;
+}
+.ps-node-wrap[data-active="true"] .ps-node-fill,
+.ps-node-wrap[data-past="true"] .ps-node-fill {
+  opacity: 1;
+}
+.ps-node-wrap[data-active="true"] .ps-node-icon--on,
+.ps-node-wrap[data-past="true"] .ps-node-icon--on {
+  opacity: 1;
+}
+.ps-node-wrap[data-active="true"] .ps-node-icon--off,
+.ps-node-wrap[data-past="true"] .ps-node-icon--off {
+  opacity: 0;
+}
+.ps-node-wrap[data-active="true"] .ps-node-label {
+  color: var(--admin-ink);
+  opacity: 1;
+}
+.ps-panes {
+  display: grid;
+}
+.ps-pane {
+  display: grid;
+  grid-area: 1 / 1;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: var(--admin-space-4);
+  visibility: hidden;
+  opacity: 0;
+}
+.ps-pane[data-active="true"] {
+  visibility: visible;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ps-rail-fill {
+    transition: transform 600ms var(--ease-rise);
+  }
+  .ps-node,
+  .ps-node::after {
+    transition:
+      transform 420ms cubic-bezier(0.3, 1.4, 0.5, 1),
+      opacity 300ms var(--ease-rise);
+  }
+  .ps-node-fill,
+  .ps-node-icon,
+  .ps-node-label {
+    transition: opacity 300ms var(--ease-rise);
+  }
+  .ps-pane {
+    transform: translateY(10px);
+    transition:
+      opacity 260ms var(--ease-rise),
+      transform 260ms var(--ease-rise),
+      visibility 0s linear 260ms;
+  }
+  .ps-pane[data-active="true"] {
+    transform: none;
+    transition-delay: 100ms, 100ms, 0s;
+  }
+  .ps-pane[data-active="true"] .ps-place {
+    animation: ps-rise 420ms var(--ease-rise) 120ms both;
+  }
+  .ps-pane[data-active="true"] .ps-row {
+    animation: ps-slide 480ms var(--ease-rise) calc(200ms + var(--i, 0) * 120ms) both;
+  }
+  .ps-pane[data-active="true"] .ps-metric {
+    animation: ps-rise 480ms var(--ease-rise) 560ms both;
+  }
+  .ps-pane[data-active="true"] .ps-bar-fill {
+    animation: ps-fill 900ms var(--ease-rise) 700ms both;
+  }
+  .ps-pane[data-active="true"] .ps-spark-cover {
+    animation: ps-wipe 1000ms ease-out 700ms both;
+  }
+  /* A phone card draws its bar and line as it scrolls into view. */
+  .ps-inline .ps-bar-fill,
+  .ps-inline .ps-spark-cover {
+    transition: transform 900ms var(--ease-rise) 450ms;
+  }
+  .landing-js .ps-inline:not([data-revealed]) .ps-bar-fill {
+    transform: scaleX(0);
+  }
+  .landing-js .ps-inline:not([data-revealed]) .ps-spark-cover {
+    transform: none;
+  }
+}
+@keyframes ps-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes ps-slide {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+@keyframes ps-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes ps-wipe {
+  from {
+    transform: none;
+  }
+}
+
+/* 3. The approval stack --------------------------------------------------------------------------- */
+.ap-layout {
+  display: grid;
+  gap: var(--sec-gap);
+  align-items: center;
+}
+/* On a phone the heading, the stack and then the tally: the first card and its button sit within
+   the first screen. (The copy column dissolves into the layout so the counter can follow the stack.) */
+@media (max-width: 959px) {
+  .ap-copy {
+    display: contents;
+  }
+  .ap-counter {
+    order: 2;
+    margin-top: 0;
+  }
+}
+@media (min-width: 960px) {
+  .ap-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+    gap: 80px;
+  }
+}
+.ap-copy {
+  display: grid;
+  gap: var(--admin-space-5);
+  justify-items: start;
+}
+.ap-counter {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-space-5);
+  margin-top: var(--admin-space-3);
+  padding: var(--admin-space-5) var(--admin-space-6);
+  border-radius: var(--admin-radius-container);
+  background: var(--admin-surface-subtle);
+}
+.ap-counter-number {
+  min-width: 1ch;
+  margin: 0;
+  color: var(--admin-ink);
+  font-family: var(--admin-title-font);
+  font-size: clamp(3rem, 2rem + 4vw, 4rem);
+  font-weight: var(--admin-title-weight);
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+.ap-counter-text {
+  display: grid;
+  gap: var(--admin-space-2);
+}
+.ap-counter-label {
+  margin: 0;
+  color: var(--admin-ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.ap-pips {
+  display: flex;
+  gap: var(--admin-space-2);
+  margin: 0;
+}
+.ap-pip {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--admin-border);
+}
+.ap-pip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--admin-success);
+  transform: scale(0);
+}
+.ap-pip[data-on="true"]::after {
+  transform: none;
+}
+
+.ap-stage {
+  min-width: 0;
+}
+/* The cards share one grid cell, so the stack is exactly as tall as its tallest card (plus the
+   room the two cards waiting behind it peek out into). */
+.ap-stack {
+  position: relative;
+  display: grid;
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+  padding-bottom: 48px;
+}
+.ap-card {
+  position: relative;
+  grid-area: 1 / 1;
+  z-index: calc(10 - var(--depth, 0));
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-space-4);
+  padding: var(--admin-space-5);
+  border-radius: var(--admin-radius-container);
+  background: var(--admin-surface);
+  box-shadow: var(--admin-card-raised-shadow);
+  transform: translateY(calc(var(--depth, 0) * 18px)) scale(calc(1 - var(--depth, 0) * 0.05));
+  transform-origin: 50% 100%;
+}
+@media (min-width: 480px) {
+  .ap-card {
+    padding: var(--admin-space-6);
+  }
+}
+/* Approved: off to the right. */
+.ap-card[data-pos^="-"] {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(120%, -24px) rotate(12deg);
+}
+.ap-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-space-4);
+}
+.ap-card-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 3px;
+  background: var(--admin-accent-soft);
+  color: var(--admin-accent);
+}
+.ap-card-glyph {
+  width: 24px;
+  height: 24px;
+}
+.ap-card-title {
+  min-width: 0;
+}
+.ap-card-title h3,
+.ap-card-title p {
+  margin: 0;
+}
+.ap-card-title h3 {
+  color: var(--admin-ink);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.ap-card-title p {
+  color: var(--admin-muted);
+  font-size: 0.9375rem;
+}
+.ap-draft {
+  display: grid;
+  gap: 4px;
+  padding: var(--admin-space-4);
+  border-radius: 3px;
+  background: var(--admin-surface-subtle);
+}
+.ap-draft p {
+  margin: 0;
+}
+.ap-draft-label {
+  color: var(--admin-muted);
+  font-size: var(--admin-text-label);
+  font-weight: 600;
+}
+.ap-draft-text {
+  color: var(--admin-ink);
+}
+.ap-approve {
+  --admin-control-height: 56px;
+  position: relative;
+  width: 100%;
+  margin-top: var(--admin-space-2);
+  overflow: hidden;
+  font-size: 1.125rem;
+}
+.ap-approve-stack {
+  display: grid;
+  place-items: center;
+}
+.ap-approve-stack > * {
+  grid-area: 1 / 1;
+}
+.ap-approve-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--admin-success-soft);
+  opacity: 0;
+}
+.ap-approve-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--admin-space-2);
+}
+.ap-approve-label--done {
+  color: var(--admin-success);
+  opacity: 0;
+}
+.ap-approve-check {
+  width: 20px;
+  height: 20px;
+}
+.ap-approve[data-done="true"] .ap-approve-fill,
+.ap-approve[data-done="true"] .ap-approve-label--done {
+  opacity: 1;
+}
+/* Approved: the button itself becomes a light surface (never a tint over the dark pill), so the
+   success label keeps its contrast, hovered or not. */
+.hd-home .ap-approve[data-done="true"],
+.hd-home .ap-approve[data-done="true"]:hover:not(:disabled) {
+  background: var(--admin-surface);
+  box-shadow: inset 0 0 0 1px var(--admin-border);
+  transform: none;
+}
+.ap-approve[data-done="true"] .ap-approve-label--idle {
+  opacity: 0;
+}
+
+.ap-empty {
+  grid-area: 1 / 1;
+  z-index: 1;
+  display: grid;
+  gap: var(--admin-space-2);
+  place-content: center;
+  justify-items: center;
+  border-radius: var(--admin-radius-container);
+  background: var(--admin-surface-subtle);
+  box-shadow: var(--admin-card-flat-shadow);
+  opacity: 0;
+  pointer-events: none;
+  text-align: center;
+}
+.ap-stack[data-empty="true"] .ap-empty {
+  opacity: 1;
+}
+.ap-empty p {
+  margin: 0;
+}
+.ap-empty-check {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--admin-space-2);
+  border-radius: 2px;
+  background: var(--admin-success-soft);
+  color: var(--admin-success);
+}
+.ap-empty-glyph {
+  width: 30px;
+  height: 30px;
+}
+.ap-empty-title {
+  color: var(--admin-ink);
+  font-family: var(--admin-title-font);
+  font-size: 1.5rem;
+  font-weight: var(--admin-title-weight);
+  letter-spacing: var(--admin-title-tracking);
+}
+.ap-empty-detail {
+  color: var(--admin-muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ap-card {
+    transition:
+      transform 520ms var(--ease-rise) calc(var(--depth, 0) * 80ms),
+      opacity 320ms var(--ease-rise) calc(var(--depth, 0) * 80ms);
+  }
+  .ap-card[data-pos^="-"] {
+    transition-delay: 0ms;
+  }
+  .ap-card[data-approving="true"] {
+    animation: ap-pop 420ms var(--ease-rise);
+  }
+  .ap-approve-fill,
+  .ap-approve-label {
+    transition: opacity 200ms var(--ease-rise);
+  }
+  .ap-approve {
+    transition:
+      background-color 200ms var(--ease-rise),
+      box-shadow 200ms var(--ease-rise),
+      transform var(--admin-motion-fast) var(--admin-motion-ease);
+  }
+  .ap-approve[data-done="true"] .ap-approve-check {
+    animation: ap-pop-in 360ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  }
+  .ap-stage[data-auto] .ap-approve {
+    animation: ap-press 260ms var(--ease-rise) both;
+  }
+  .ap-counter-number[data-bump] {
+    animation: ap-bump 520ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  }
+  .ap-pip::after {
+    transition: transform 320ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .ap-empty {
+    transform: scale(0.96);
+    transition:
+      opacity 320ms var(--ease-rise),
+      transform 320ms var(--ease-rise);
+  }
+  .ap-stack[data-empty="true"] .ap-empty {
+    transform: none;
+    transition-delay: 380ms;
+  }
+  .ap-stack[data-empty="true"] .ap-empty-check {
+    animation: ap-pop-in 440ms cubic-bezier(0.3, 1.6, 0.5, 1) 520ms both;
+  }
+}
+@keyframes ap-pop {
+  40% {
+    transform: scale(1.025);
+  }
+}
+@keyframes ap-press {
+  45% {
+    transform: scale(0.94);
+  }
+}
+@keyframes ap-bump {
+  from {
+    transform: translateY(-14px) scale(1.2);
+  }
+}
+@keyframes ap-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+/* 4. How it works ------------------------------------------------------------------------------- */
+.gs-intro {
+  display: grid;
+  gap: var(--admin-space-4);
+}
+.gs-lead {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--admin-muted);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.gs-steps {
+  display: grid;
+  gap: var(--admin-space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gs-step {
+  min-width: 0;
+}
+.gs-step [data-reveal] {
+  --reveal-i: calc(var(--k, 0) + var(--c, 0) * var(--gs-col, 0));
+}
+/* Each step is four blocks in one column: the number, the title, the line and the picture. The
+   gaps are margins (20px under the number, 8px under the title, 24px under the line), so they are
+   the same stacked and side by side. */
+.gs-inview {
+  display: grid;
+  align-content: start;
+}
+.gs-head {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--admin-space-5);
+}
+.gs-title {
+  margin: 0 0 var(--admin-space-2);
+  color: var(--admin-ink);
+  font-family: var(--admin-title-font);
+  font-size: 1.5rem;
+  font-weight: var(--admin-title-weight);
+  letter-spacing: var(--admin-title-tracking);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.gs-line {
+  max-width: 34ch;
+  margin: 0 0 var(--admin-space-6);
+  color: var(--admin-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.gs-vis {
+  display: grid;
+  max-width: 28rem;
+}
+.gs-num {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 2px;
+  background: var(--admin-action);
+  color: var(--admin-action-ink);
+  font-family: var(--admin-title-font);
+  font-size: 1.25rem;
+  font-weight: var(--admin-title-weight);
+  line-height: 1;
+}
+.gs-link {
+  display: none;
+}
+.gs-link-fill {
+  display: block;
+  height: 100%;
+  background: var(--admin-action);
+  transform-origin: left;
+}
+/* Side by side the three steps share four rows (number, title, line, picture), so the titles,
+   the lines and the pictures line up whatever a title or a line wraps to, and the pictures are
+   one height (the last row takes what is left). */
+@media (min-width: 1100px) {
+  .gs-steps {
+    --gs-col: 2;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: var(--admin-space-8);
+    row-gap: 0;
+  }
+  .gs-step,
+  .gs-inview {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+  }
+  .gs-vis {
+    max-width: none;
+  }
+  .gs-num {
+    width: 48px;
+    height: 48px;
+    font-size: 1.375rem;
+  }
+  /* The connector runs from one number to the next. */
+  .gs-link {
+    display: block;
+    flex: 1;
+    height: 2px;
+    margin: 0 calc(-1 * var(--admin-space-8)) 0 var(--admin-space-3);
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--admin-border);
+  }
+  .gs-step:last-child .gs-link {
+    visibility: hidden;
+  }
+}
+
+/* The picture card, shared by the three steps. Stacked, the cards share one minimum height. */
+.gs-card {
+  display: grid;
+  gap: var(--admin-space-3);
+  align-content: space-between;
+  min-height: 17rem;
+  padding: var(--admin-space-5);
+  border-radius: var(--admin-radius-container);
+  background: var(--admin-surface);
+  box-shadow: var(--admin-card-raised-shadow);
+}
+@media (min-width: 1100px) {
+  .gs-card {
+    min-height: 0;
+  }
+}
+.gs-card p {
+  margin: 0;
+}
+
+/* Step 1: a spreadsheet of three rows becomes three property cards. At rest both show: the rows a
+   little dimmer than the cards they became. */
+.gs-sheet {
+  display: grid;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--admin-surface);
+  box-shadow: var(--admin-shadow-border);
+}
+.gs-card p.gs-sheet-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.6fr) minmax(0, 0.9fr);
+  gap: var(--admin-space-2);
+  padding: 6px var(--admin-space-3);
+  color: var(--admin-ink);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.gs-sheet-row > span:nth-child(n + 2) {
+  text-align: right;
+}
+.gs-sheet-row + .gs-sheet-row {
+  box-shadow: 0 -1px 0 var(--admin-border);
+}
+.gs-card p.gs-sheet-row--head {
+  background: var(--admin-surface-subtle);
+  color: var(--admin-muted);
+  font-weight: 600;
+}
+.gs-sheet-row:not(.gs-sheet-row--head) {
+  opacity: 0.72;
+}
+.gs-down {
+  display: grid;
+  place-items: center;
+  color: var(--admin-muted);
+}
+.gs-down-icon {
+  width: 16px;
+  height: 16px;
+}
+.gs-props {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--admin-space-2);
+}
+.gs-prop {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--admin-space-3) 10px;
+  border-radius: 3px;
+  background: var(--admin-surface-subtle);
+}
+.gs-prop-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 4px;
+  border-radius: 2px;
+  background: var(--admin-surface);
+  box-shadow: var(--admin-shadow-border);
+  color: var(--admin-accent);
+}
+.gs-prop-glyph {
+  width: 15px;
+  height: 15px;
+}
+.gs-prop-name {
+  color: var(--admin-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.gs-prop-detail {
+  color: var(--admin-muted);
+  font-size: var(--admin-text-caption);
+  line-height: 1.3;
+}
+
+/* Step 2: one property, its four parts filled in and checked off. */
+.gs-organized {
+  align-content: center;
+}
+.gs-org-head {
+  display: flex;
+  align-items: center;
+  gap: var(--admin-space-3);
+}
+.gs-org-head .gs-prop-icon {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 0;
+}
+.gs-org-name {
+  color: var(--admin-ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.gs-org-detail {
+  margin-left: auto;
+  color: var(--admin-muted);
+  font-size: var(--admin-text-label);
+}
+.gs-org-rows {
+  display: grid;
+  gap: 6px;
+}
+.gs-org-row {
+  display: grid;
+  grid-template-columns: 4.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--admin-space-3);
+  min-height: 40px;
+  padding: 4px var(--admin-space-3);
+  border-radius: 3px;
+  background: var(--admin-surface-subtle);
+}
+.gs-org-label {
+  color: var(--admin-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.gs-org-text {
+  min-width: 0;
+  color: var(--admin-muted);
+  font-size: 0.8125rem;
+}
+.gs-org-check {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 2px;
+  background: var(--admin-success-soft);
+  color: var(--admin-success);
+}
+.gs-org-check-icon {
+  width: 13px;
+  height: 13px;
+}
+
+/* Step 3: three follow-ups, each sent after one tap. At rest every one reads "Sent". */
+.gs-follow {
+  align-content: center;
+  gap: var(--admin-space-2);
+}
+.gs-out {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--admin-space-3);
+  padding: var(--admin-space-2) var(--admin-space-3);
+  border-radius: 3px;
+  background: var(--admin-surface-subtle);
+}
+.gs-out-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 2px;
+  background: var(--admin-accent-soft);
+  color: var(--admin-accent);
+}
+.gs-out-glyph {
+  width: 16px;
+  height: 16px;
+}
+.gs-out-text {
+  display: grid;
+  min-width: 0;
+}
+.gs-out-title {
+  color: var(--admin-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.gs-out-detail {
+  color: var(--admin-muted);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+.gs-out-end {
+  display: grid;
+  justify-items: end;
+}
+.gs-out-end > * {
+  grid-area: 1 / 1;
+}
+.gs-out-ok {
+  padding: 4px var(--admin-space-3);
+  border-radius: 2px;
+  background: var(--admin-action);
+  color: var(--admin-action-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  opacity: 0;
+}
+.gs-out-sent {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 2px;
+  background: var(--admin-success-soft);
+  color: var(--admin-success);
+  font-size: var(--admin-text-caption);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.gs-out-sent-icon {
+  width: 12px;
+  height: 12px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gs-link-fill {
+    transition: transform 900ms var(--ease-rise) 500ms;
+  }
+  .gs-inview[data-inview="false"] .gs-link-fill {
+    transform: scaleX(0);
+    transition: none;
+  }
+  /* Step 1: the rows dim and the three cards drop out of them, one after another. */
+  .gs-sheet-row:not(.gs-sheet-row--head) {
+    transition: opacity 400ms var(--ease-rise) calc(500ms + var(--n, 0) * 240ms);
+  }
+  .gs-prop {
+    transition:
+      opacity 460ms var(--ease-rise) calc(600ms + var(--n, 0) * 240ms),
+      transform 460ms var(--ease-rise) calc(600ms + var(--n, 0) * 240ms);
+  }
+  .gs-down {
+    transition: opacity 360ms var(--ease-rise) 400ms;
+  }
+  .gs-inview[data-inview="false"] .gs-sheet-row:not(.gs-sheet-row--head) {
+    opacity: 1;
+    transition: none;
+  }
+  .gs-inview[data-inview="false"] .gs-prop {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.96);
+    transition: none;
+  }
+  .gs-inview[data-inview="false"] .gs-down {
+    opacity: 0;
+    transition: none;
+  }
+  /* Step 2: the four rows fill in under the property, and each one checks. */
+  .gs-org-row {
+    transition:
+      opacity 420ms var(--ease-rise) calc(500ms + var(--n, 0) * 280ms),
+      transform 420ms var(--ease-rise) calc(500ms + var(--n, 0) * 280ms);
+  }
+  .gs-org-check {
+    transition: transform 380ms cubic-bezier(0.3, 1.6, 0.5, 1) calc(760ms + var(--n, 0) * 280ms);
+  }
+  .gs-inview[data-inview="false"] .gs-org-row {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: none;
+  }
+  .gs-inview[data-inview="false"] .gs-org-check {
+    transform: scale(0);
+    transition: none;
+  }
+  /* Step 3: the items arrive one by one; each shows OK, is pressed, and turns into Sent. */
+  .gs-out {
+    transition:
+      opacity 400ms var(--ease-rise) calc(300ms + var(--n, 0) * 900ms),
+      transform 400ms var(--ease-rise) calc(300ms + var(--n, 0) * 900ms);
+  }
+  .gs-out-sent {
+    transition:
+      opacity 260ms var(--ease-rise) calc(1250ms + var(--n, 0) * 900ms),
+      transform 260ms var(--ease-rise) calc(1250ms + var(--n, 0) * 900ms);
+  }
+  .gs-inview[data-inview="false"] .gs-out {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: none;
+  }
+  .gs-inview[data-inview="false"] .gs-out-sent {
+    opacity: 0;
+    transform: scale(0.85);
+    transition: none;
+  }
+  .gs-inview[data-inview="true"] .gs-out-ok {
+    animation: gs-ok 1100ms var(--ease-rise) calc(700ms + var(--n, 0) * 900ms) both;
+  }
+}
+@keyframes gs-ok {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  20% {
+    opacity: 1;
+    transform: none;
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* 5. Founder band ---------------------------------------------------------------------------------- */
+.fb {
+  padding-block: var(--sec-pad-ink);
+}
+.fb-inner {
+  display: grid;
+}
+/* The portrait stands beside the words; the byline sits under them, level with the portrait's foot. */
+.fb-figure {
+  display: grid;
+  grid-template-areas:
+    "photo quote"
+    "photo byline";
+  grid-template-columns: minmax(220px, 340px) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  column-gap: clamp(40px, 6vw, 96px);
+  row-gap: var(--admin-space-8);
+  margin: 0;
+}
+.fb-portrait {
+  grid-area: photo;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--band-ink) 8%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--band-ink) 14%, transparent),
+    0 32px 64px -32px rgb(0 0 0 / 0.55);
+}
+.fb-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+.fb-quote {
+  grid-area: quote;
+  align-self: center;
+  margin: 0;
+}
+/* The founder speaks in the interface face at a light weight, set large: a voice, not a headline. */
+.fb-quote p {
+  max-width: 22em;
+  margin: 0;
+  color: var(--band-ink);
+  font-family: var(--admin-font);
+  font-size: clamp(1.75rem, 1rem + 2.2vw, 2.75rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.fb-word {
+  display: inline-block;
+}
+.fb-byline {
+  grid-area: byline;
+  display: flex;
+  align-items: center;
+  gap: var(--admin-space-5);
+  padding-top: var(--admin-space-6);
+  border-top: 1px solid color-mix(in srgb, var(--band-ink) 16%, transparent);
+}
+.fb-byline-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.fb-name {
+  color: var(--band-ink);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.fb-place {
+  color: color-mix(in srgb, var(--band-ink) 72%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fb-word {
+    transition:
+      opacity 560ms var(--ease-rise) calc(var(--w, 0) * 30ms + 150ms),
+      transform 560ms var(--ease-rise) calc(var(--w, 0) * 30ms + 150ms);
+  }
+  .landing-js .fb-figure:not([data-revealed]) .fb-word {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+  .landing-js .fb-figure:not([data-revealed]) .fb-byline {
+    opacity: 0;
+  }
+  .fb-byline {
+    transition: opacity 600ms var(--ease-rise) 1400ms;
+  }
+  .fb-portrait {
+    transition:
+      opacity 700ms var(--ease-rise),
+      transform 900ms var(--ease-rise);
+  }
+  .landing-js .fb-figure:not([data-revealed]) .fb-portrait {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+/* 6. Questions ----------------------------------------------------------------------------------------- */
+.qa-layout {
+  display: grid;
+  gap: var(--admin-space-8);
+  align-items: start;
+}
+.qa-heading {
+  display: grid;
+  gap: var(--admin-space-4);
+}
+@media (min-width: 900px) {
+  .qa-layout {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 80px;
+  }
+  .qa-heading {
+    position: sticky;
+    top: 112px;
+  }
+}
+.qa-list {
+  display: grid;
+}
+.qa-item {
+  box-shadow: 0 -1px 0 var(--admin-border);
+}
+.qa-item:last-child {
+  box-shadow:
+    0 -1px 0 var(--admin-border),
+    0 1px 0 var(--admin-border);
+}
+.qa-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--admin-space-4);
+  min-height: 72px;
+  padding-block: var(--admin-space-4);
+  color: var(--admin-ink);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  list-style: none;
+  cursor: pointer;
+}
+.qa-item summary::-webkit-details-marker {
+  display: none;
+}
+.qa-item summary:focus-visible {
+  outline: 2px solid var(--admin-action);
+  outline-offset: 2px;
+  border-radius: var(--admin-control-radius);
+}
+.qa-plus {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 2px;
+  background: var(--admin-surface-subtle);
+  color: var(--admin-ink);
+}
+.qa-plus-icon {
+  width: 20px;
+  height: 20px;
+}
+.qa-item[open] .qa-plus-icon {
+  transform: rotate(45deg);
+}
+.qa-answer {
+  max-width: 40rem;
+  margin: 0;
+  padding: 0 var(--admin-space-12) var(--admin-space-6) 0;
+  color: var(--admin-muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .qa-plus-icon {
+    transition: transform 320ms cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  @media (hover: hover) {
+    .qa-item summary:hover .qa-plus {
+      transform: scale(1.08);
+    }
+    .qa-plus {
+      transition: transform var(--admin-motion-fast) var(--admin-motion-ease);
+    }
+  }
+  /* From 900px the answer eases open and closed where the browser can animate a details element
+     (elsewhere it opens at once); on a phone QuestionItem animates it. */
+  @media (min-width: 900px) {
+    .qa-item {
+      interpolate-size: allow-keywords;
+    }
+    .qa-item::details-content {
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        block-size 320ms var(--ease-rise),
+        opacity 320ms var(--ease-rise),
+        content-visibility 320ms allow-discrete;
+    }
+    .qa-item[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+}
+
+/* 7. Closing block ---------------------------------------------------------------------------------------- */
+.hd-cta {
+  padding-block: var(--sec-pad-ink);
+  overflow: clip;
+  isolation: isolate;
+}
+.cta-motif {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, #000 0%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, #000 0%, transparent 100%);
+}
+.cta-dots {
+  position: absolute;
+  inset: -48px;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--band-ink) 55%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: 24px 24px;
+  opacity: 0.4;
+}
+.cta-line {
+  position: absolute;
+  top: var(--top, 0%);
+  display: none;
+  width: var(--len, 20%);
+  height: 1px;
+  background: color-mix(in srgb, var(--band-ink) 24%, transparent);
+  container-type: inline-size;
+}
+.cta-line[data-side="left"] {
+  left: 0;
+}
+.cta-line[data-side="right"] {
+  right: 0;
+}
+.cta-line::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid color-mix(in srgb, var(--band-ink) 40%, transparent);
+  border-radius: 3px;
+}
+.cta-line[data-side="left"]::after {
+  right: 0;
+}
+.cta-line[data-side="right"]::after {
+  left: 0;
+}
+.cta-pulse {
+  position: absolute;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--band-ink);
+  opacity: 0;
+}
+.cta-line[data-side="left"] .cta-pulse {
+  left: 0;
+}
+.cta-line[data-side="right"] .cta-pulse {
+  right: 0;
+}
+@media (min-width: 760px) {
+  .cta-line {
+    display: block;
+  }
+}
+.cta-inner {
+  display: grid;
+  gap: var(--admin-space-8);
+  justify-items: center;
+  text-align: center;
+}
+.cta-title {
+  max-width: 12em;
+  margin: 0;
+  color: var(--band-ink);
+  font-family: var(--admin-title-font);
+  font-size: var(--h2-size);
+  font-weight: var(--admin-title-weight);
+  letter-spacing: var(--admin-title-tracking);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.hd-home .cta-button {
+  --admin-control-height: 64px;
+  gap: var(--admin-space-3);
+  padding-inline: var(--admin-space-10);
+  background: var(--band-ink);
+  box-shadow: none;
+  color: var(--band);
+  font-size: 1.25rem;
+}
+.hd-home .cta-button:hover {
+  background: color-mix(in srgb, var(--band-ink) 88%, var(--band));
+  color: var(--band);
+}
+.hd-home .cta-button:focus-visible {
+  outline-color: var(--band-ink);
+}
+.cta-arrow {
+  width: 22px;
+  height: 22px;
+}
+@media (max-width: 479px) {
+  .hd-home .cta-button {
+    width: 100%;
+    max-width: 22rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cta-dots {
+    animation: cta-drift 9s linear infinite;
+  }
+  .cta-line[data-side="left"] .cta-pulse {
+    animation: cta-travel var(--dur, 8s) linear var(--delay, 0s) infinite;
+  }
+  .cta-line[data-side="right"] .cta-pulse {
+    animation: cta-travel-back var(--dur, 8s) linear var(--delay, 0s) infinite;
+  }
+  .cta-arrow {
+    transition: transform var(--admin-motion-fast) var(--admin-motion-ease);
+  }
+  .hd-home .cta-button:hover .cta-arrow {
+    transform: translateX(5px);
+  }
+  .hd-home .cta-button:active {
+    transform: scale(0.98);
+  }
+}
+@keyframes cta-drift {
+  to {
+    transform: translate(24px, 24px);
+  }
+}
+@keyframes cta-travel {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  10%,
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100cqw);
+  }
+}
+@keyframes cta-travel-back {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  10%,
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-100cqw);
+  }
+}
+
+/* Hover lift on the story's cards, for a mouse only. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .gs-card,
+  .ps-card {
+    transition:
+      box-shadow var(--admin-motion-fast) var(--admin-motion-ease),
+      transform var(--admin-motion-fast) var(--admin-motion-ease);
+  }
+  .gs-card:hover {
+    box-shadow: var(--admin-shadow-hover);
+    transform: translateY(-4px);
+  }
+}
+
+/* ============================================================================================
+   The phone (up to 899px, touch first). The same sections, built for a thumb: shorter bands, one
+   card for the before and after, a pinned panel for the story, a swipe for each approval, a row of
+   step cards, and motion that follows the scroll. Desktop is untouched: everything here sits under
+   max-width: 899px (or an attribute only the phone's script sets). Transform and opacity only;
+   the one exception is the height of a question as it opens.
+   ============================================================================================ */
+
+/* Rhythm: 64px above and below a band (72px for the two dark ones), 28px from a heading to what
+   it introduces, 48px between related blocks. */
+@media (max-width: 899px) {
+  .ls {
+    --sec-pad: 64px;
+    --sec-pad-ink: 72px;
+    --sec-gap: 28px;
+    --h2-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.25rem);
+  }
+  .ls-h2 {
+    line-height: 1.08;
+  }
+  .ls-ba {
+    padding-top: 24px;
+  }
+}
+
+/* 1. Before and after: one card, two sides ------------------------------------------------------ */
+.ba-compare[data-phone="true"] {
+  --ba-k: 1.6;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  gap: var(--admin-space-3);
+  padding: var(--admin-space-3);
+  border-radius: var(--admin-radius-container);
+  background: var(--admin-surface);
+  box-shadow: var(--admin-card-raised-shadow);
+  isolation: isolate;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+/* Today is dotted and dashed, untidy; the new way is the clean card. The dots only fade. */
+.ba-compare[data-phone="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px dashed var(--admin-border);
+  border-radius: inherit;
+  background-color: var(--admin-surface-subtle);
+  background-image: radial-gradient(var(--admin-canvas-dot) 1px, transparent 1.5px);
+  background-size: 16px 16px;
+  pointer-events: none;
+}
+.ba-compare[data-phone="true"][data-mode="after"]::before {
+  opacity: 0;
+}
+.ba-compare[data-phone="true"] .ba-switch {
+  display: flex;
+  grid-row: 1;
+  width: 100%;
+}
+.ba-compare[data-phone="true"] .ba-switch > button {
+  flex: 1 1 0;
+}
+/* The two sides share one cell and stay the same height, so flipping never moves the page. */
+.ba-compare[data-phone="true"] .ba-col {
+  grid-area: 2 / 1;
+  gap: 0;
+  pointer-events: none;
+}
+.ba-compare[data-phone="true"] .ba-panel {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.ba-compare[data-phone="true"] :is(.ba-tag, .ba-caption, .ba-link-icon, .ba-dot) {
+  display: none;
+}
+.ba-compare[data-phone="true"] .ba-link {
+  grid-area: 3 / 1;
+  grid-template-rows: auto;
+  padding: 0;
+}
+.ba-compare[data-phone="true"] .ba-link-line {
+  min-height: 2.7em;
+  align-content: center;
+}
+
+/* Today: seven chips scattered over the card, two to a row. */
+.ba-compare[data-phone="true"] .ba-pile {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  place-items: center;
+  gap: 0;
+  min-height: 0;
+  padding: 0;
+}
+.ba-compare[data-phone="true"] .ba-piece {
+  transform: translate(calc(var(--x, 0) * var(--ba-k) * 1px), calc(var(--y, 0) * var(--ba-k) * 1px))
+    rotate(calc(var(--r, 0) * 1deg));
+}
+.ba-compare[data-phone="true"] .ba-piece:last-child {
+  grid-column: 1 / -1;
+}
+.ba-compare[data-phone="true"] .ba-chip {
+  min-height: 44px;
+  pointer-events: auto;
+}
+.ba-compare[data-phone="true"][data-mode="after"] .ba-piece {
+  visibility: hidden;
+}
+
+/* With the new way: one property, seven rows. A row is hidden until its chip has landed on it. */
+.ba-compare[data-phone="true"] .ba-rows {
+  gap: 6px;
+}
+.ba-compare[data-phone="true"] .ba-row {
+  min-height: 44px;
+  pointer-events: auto;
+  opacity: 0;
+  visibility: hidden;
+}
+.ba-compare[data-phone="true"] .ba-row[data-in="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+.ba-compare[data-phone="true"] .ba-card-head {
+  min-height: 44px;
+  opacity: 0;
+  visibility: hidden;
+}
+.ba-compare[data-phone="true"][data-mode="after"] .ba-card-head {
+  opacity: 1;
+  visibility: visible;
+}
+.ba-compare[data-phone="true"] .ba-ok {
+  transform: scale(0);
+}
+.ba-compare[data-phone="true"] .ba-row[data-in="true"] .ba-ok {
+  transform: none;
+}
+.ba-compare[data-phone="true"] .ba-row:active {
+  background: color-mix(in srgb, var(--admin-ink) 7%, var(--admin-surface-subtle));
+}
+
+/* The three points are one calm column of small cards. */
+@media (max-width: 899px) {
+  .ba-points {
+    gap: var(--admin-space-2);
+    margin-top: var(--admin-space-5);
+  }
+  .ba-point {
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: var(--admin-space-3);
+    padding: var(--admin-space-3) var(--admin-space-4);
+  }
+  .ba-point-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .ba-point-glyph {
+    width: 20px;
+    height: 20px;
+  }
+  .ba-point-text {
+    margin-top: 2px;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ba-compare[data-phone="true"]::before {
+    transition: opacity 320ms var(--ease-rise);
+  }
+  .ba-compare[data-phone="true"] .ba-row {
+    transition:
+      opacity 220ms var(--ease-rise),
+      transform 160ms var(--ease-rise),
+      visibility 0s linear 220ms;
+  }
+  .ba-compare[data-phone="true"] .ba-row[data-in="true"] {
+    transition:
+      opacity 300ms var(--ease-rise),
+      transform 160ms var(--ease-rise);
+  }
+  .ba-compare[data-phone="true"] .ba-card-head {
+    transition:
+      opacity 280ms var(--ease-rise),
+      visibility 0s linear 280ms;
+  }
+  .ba-compare[data-phone="true"][data-mode="after"] .ba-card-head {
+    transition: opacity 280ms var(--ease-rise);
+  }
+  .ba-compare[data-phone="true"] .ba-ok {
+    transition: transform 160ms var(--ease-rise);
+  }
+  .ba-compare[data-phone="true"] .ba-row[data-in="true"] .ba-ok {
+    transition: transform 420ms cubic-bezier(0.3, 1.6, 0.5, 1) 120ms;
+  }
+  /* A finger on a chip or a row answers at once. */
+  .ba-compare[data-phone="true"] .ba-chip:active {
+    transform: scale(0.95);
+  }
+  .ba-compare[data-phone="true"] .ba-row:active {
+    transform: scale(0.985);
+  }
+}
+
+/* 2. The phase story: a panel pinned under the header, the steps scrolling beneath it ---------- */
+@media (max-width: 899px) {
+  .ps-steps {
+    gap: var(--admin-space-8);
+  }
+  .ps-step {
+    gap: var(--admin-space-4);
+  }
+  .ps-outcome {
+    max-width: 14em;
+    margin-top: var(--admin-space-2);
+    font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2rem);
+    line-height: 1.12;
+  }
+  .ps-card,
+  .ps-panel {
+    gap: var(--admin-space-3);
+    padding: var(--admin-space-4);
+  }
+  .ps-parts {
+    padding-top: var(--admin-space-5);
+  }
+  .ps-parts-title {
+    font-size: 1.375rem;
+  }
+  .ps-parts-line {
+    font-size: 1rem;
+  }
+
+  /* With script the panel is pinned under the header. overflow-x: clip (on .ls) keeps
+     position: sticky working in iOS Safari; nothing above it clips or scrolls. */
+  /* A flex column, not a grid: a sticky box sticks within its containing block, and a grid item's
+     is only its own row. */
+  .landing-js .ps-layout {
+    display: flex;
+    flex-direction: column;
+  }
+  .landing-js .ps-steps {
+    min-width: 0;
+    gap: 0;
+  }
+  .landing-js .ps-step {
+    align-content: center;
+    /* About as tall as the room under the pinned panel, so the step's words and the panel change
+       together as the next one arrives. */
+    min-height: max(260px, 42vh);
+    min-height: max(260px, 42svh);
+    gap: var(--admin-space-2);
+  }
+  .landing-js .ps-step-name,
+  .landing-js .ps-outcome {
+    opacity: 0.4;
+  }
+  .landing-js .ps-step[data-active="true"] .ps-step-name,
+  .landing-js .ps-step[data-active="true"] .ps-outcome {
+    opacity: 1;
+  }
+  .landing-js .ps-inline {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .landing-js .ps-sticky {
+    position: sticky;
+    top: calc(var(--landing-header-h) + env(safe-area-inset-top));
+    z-index: 4;
+    display: block;
+    order: -1;
+    padding-block: var(--admin-space-2) var(--admin-space-3);
+    background: var(--admin-surface-subtle);
+  }
+  /* Steps slide out from under the panel's edge instead of being cut by it. */
+  .landing-js .ps-sticky::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -16px;
+    left: 0;
+    height: 16px;
+    background: linear-gradient(var(--admin-surface-subtle), transparent);
+    pointer-events: none;
+  }
+
+  /* The compact panel: four small nodes, then the phase in focus on as few lines as it can. */
+  .landing-js .ps-panel {
+    gap: 10px;
+    padding: var(--admin-space-3);
+  }
+  .landing-js .ps-rail {
+    top: 17px;
+  }
+  .landing-js .ps-node {
+    width: 36px;
+    height: 36px;
+  }
+  .landing-js .ps-node-icon {
+    width: 18px;
+    height: 18px;
+  }
+  .landing-js .ps-node-wrap {
+    gap: 4px;
+  }
+  .landing-js .ps-node-label {
+    font-size: var(--admin-text-caption);
+  }
+  .landing-js .ps-pane {
+    gap: var(--admin-space-2);
+    grid-template-rows: auto auto auto;
+  }
+  .landing-js .ps-place {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--admin-space-2);
+  }
+  .landing-js .ps-place-title {
+    font-size: 1rem;
+  }
+  .landing-js .ps-place-detail {
+    font-size: 0.875rem;
+  }
+  .landing-js .ps-rows {
+    gap: 6px;
+  }
+  .landing-js .ps-row {
+    gap: 10px;
+    padding: 6px 10px;
+    border-radius: 3px;
+  }
+  .landing-js .ps-row-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .landing-js .ps-row-glyph {
+    width: 15px;
+    height: 15px;
+  }
+  .landing-js .ps-row-title {
+    font-size: 0.9375rem;
+  }
+  .landing-js .ps-row-detail {
+    font-size: 0.8125rem;
+  }
+  .landing-js .ps-pane .ps-metric,
+  .landing-js .ps-pane .ps-metric:has(.ps-spark) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: none;
+    align-content: center;
+    align-items: center;
+    gap: 4px var(--admin-space-3);
+    padding: 10px var(--admin-space-3);
+  }
+  .landing-js .ps-pane .ps-metric > * {
+    grid-column: 1 / -1;
+  }
+  .landing-js .ps-pane .ps-metric > .ps-metric-label {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .landing-js .ps-pane .ps-metric > .ps-metric-value {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 1.5rem;
+  }
+  .landing-js .ps-pane .ps-spark {
+    height: 2.5rem;
+  }
+  .landing-js .ps-pane .ps-metric-caption {
+    display: none;
+  }
+}
+/* A short phone gives the steps more of the screen: the panel keeps only what changes. */
+@media (max-width: 899px) and (max-height: 700px) {
+  .landing-js .ps-place,
+  .landing-js .ps-row-detail {
+    display: none;
+  }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  .landing-js .ps-step-name,
+  .landing-js .ps-outcome {
+    transform: translateY(6px);
+    transition:
+      opacity 320ms var(--ease-rise),
+      transform 320ms var(--ease-rise);
+  }
+  .landing-js .ps-step[data-active="true"] .ps-step-name,
+  .landing-js .ps-step[data-active="true"] .ps-outcome {
+    transform: none;
+  }
+  /* The panel crossfades and slides: the phase before leaves to the left, the next arrives from
+     the right. */
+  .ps-pane {
+    transform: translateX(14px);
+  }
+  .ps-pane[data-pos="before"] {
+    transform: translateX(-14px);
+  }
+}
+
+/* 3. The approval stack: the top card is a swipe ------------------------------------------------ */
+.ap-swipe {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: var(--admin-success-soft);
+  opacity: calc(var(--swipe, 0) * 0.94);
+  pointer-events: none;
+}
+.ap-swipe-check {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 2px;
+  background: var(--admin-surface);
+  color: var(--admin-success);
+  transform: scale(calc(0.5 + var(--swipe, 0) * 0.5));
+}
+.ap-swipe-glyph {
+  width: 30px;
+  height: 30px;
+}
+.ap-hint {
+  position: absolute;
+  top: 44%;
+  left: 22%;
+  z-index: 12;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 2px;
+  background: var(--admin-surface);
+  box-shadow: var(--admin-card-raised-shadow);
+  color: var(--admin-ink);
+  opacity: 0;
+  pointer-events: none;
+}
+.ap-hint-glyph {
+  width: 22px;
+  height: 22px;
+}
+@media (max-width: 899px) {
+  .ap-layout {
+    gap: var(--admin-space-5);
+  }
+  .ap-stack {
+    padding-bottom: 36px;
+  }
+  .ap-card {
+    gap: var(--admin-space-3);
+    padding: var(--admin-space-4);
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .ap-card[data-pos="0"] {
+    touch-action: pan-y;
+  }
+  .ap-card[data-dragging] {
+    cursor: grabbing;
+    will-change: transform;
+  }
+  .ap-card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 3px;
+  }
+  .ap-card-glyph {
+    width: 20px;
+    height: 20px;
+  }
+  .ap-card-title h3 {
+    font-size: 1.0625rem;
+  }
+  .ap-draft {
+    padding: var(--admin-space-3);
+  }
+  .ap-approve {
+    --admin-control-height: 52px;
+    margin-top: 0;
+    font-size: 1.0625rem;
+  }
+  .ap-counter {
+    gap: var(--admin-space-4);
+    padding: var(--admin-space-3) var(--admin-space-5);
+  }
+  .ap-counter-number {
+    font-size: 2.5rem;
+  }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  /* The hint: a hand slides across the top card twice, and the card leans after it. Once. */
+  .ap-stage[data-hint="true"] .ap-hint {
+    animation: ap-hand 2400ms var(--ease-rise) both;
+  }
+  .ap-stage[data-hint="true"] .ap-card[data-pos="0"]:not([data-dragging]) {
+    animation: ap-lean 2400ms var(--ease-rise) both;
+  }
+}
+@keyframes ap-hand {
+  0% {
+    opacity: 0;
+    transform: translateX(0) scale(0.9);
+  }
+  10% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  32% {
+    opacity: 1;
+    transform: translateX(120px) scale(1);
+  }
+  44% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  66% {
+    opacity: 1;
+    transform: translateX(120px) scale(1);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translateX(120px) scale(0.9);
+  }
+}
+@keyframes ap-lean {
+  0%,
+  10%,
+  44%,
+  100% {
+    transform: none;
+  }
+  32%,
+  66% {
+    transform: translateX(34px) rotate(2deg);
+  }
+}
+
+/* 4. How it works: a row of step cards you swipe --------------------------------------------------- */
+.gs-dots {
+  display: none;
+}
+@media (max-width: 899px) {
+  .gs-intro {
+    gap: var(--admin-space-2);
+  }
+  .gs-lead {
+    font-size: 1rem;
+  }
+  .gs-carousel {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .gs-steps {
+    --gs-edge-l: max(var(--admin-page-gutter), env(safe-area-inset-left));
+    --gs-edge-r: max(var(--admin-page-gutter), env(safe-area-inset-right));
+    position: relative;
+    display: flex;
+    gap: var(--admin-space-3);
+    margin-block: -4px -8px;
+    margin-inline: calc(-1 * var(--gs-edge-l)) calc(-1 * var(--gs-edge-r));
+    padding-block: 4px 20px;
+    padding-inline: var(--gs-edge-l) var(--gs-edge-r);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--gs-edge-l);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .gs-steps::-webkit-scrollbar {
+    display: none;
+  }
+  .gs-step {
+    flex: 0 0 min(85vw, 22rem);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .gs-head {
+    margin-bottom: var(--admin-space-3);
+  }
+  .gs-num {
+    width: 36px;
+    height: 36px;
+    font-size: 1.125rem;
+  }
+  .gs-title {
+    font-size: 1.375rem;
+  }
+  .gs-line {
+    max-width: none;
+    margin-bottom: var(--admin-space-4);
+    font-size: 0.9375rem;
+  }
+  .gs-vis {
+    max-width: none;
+  }
+  .gs-card {
+    min-height: 15.5rem;
+    padding: var(--admin-space-4);
+  }
+  .gs-dots {
+    display: flex;
+    justify-content: center;
+  }
+  .gs-dot {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    cursor: pointer;
+  }
+  .gs-dot:focus-visible {
+    outline: 2px solid var(--admin-action);
+    outline-offset: -4px;
+  }
+  .gs-dot-mark {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--admin-border);
+  }
+  .gs-dot[aria-current="step"] .gs-dot-mark {
+    background: var(--admin-action);
+    transform: scaleX(3);
+  }
+  .gs-dot:active .gs-dot-mark {
+    background: var(--admin-muted);
+  }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  .gs-dot-mark {
+    transition:
+      transform 320ms var(--ease-rise),
+      background-color 200ms var(--ease-rise);
+  }
+  /* Inside the row, a card's words are simply there: only its picture plays, when it arrives. */
+  .landing-js .gs-step [data-reveal]:not([data-revealed]) {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 5. Founder: the quote lights up word by word as it scrolls in ------------------------------------ */
+@media (max-width: 899px) {
+  .fb-figure {
+    gap: var(--admin-space-6);
+  }
+  .fb-quote p {
+    font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2rem);
+    line-height: 1.22;
+  }
+  /* The portrait drops into the byline as a round photo beside the name. */
+  .fb-figure {
+    grid-template-areas:
+      "quote quote"
+      "photo byline";
+    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: var(--admin-space-4);
+    align-items: center;
+  }
+  .fb-portrait {
+    width: 64px;
+    aspect-ratio: 1;
+    border-radius: 999px;
+  }
+  /* Closer in, so the face fills the circle rather than the shirt. */
+  .fb-portrait img {
+    object-position: 50% 0%;
+    transform: scale(1.6);
+    transform-origin: 50% 22%;
+  }
+  .fb-byline {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .fb-name {
+    font-size: 1.125rem;
+  }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  .fb-word {
+    transition-delay: calc(var(--w, 0) * 30ms + 400ms);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+    .fb-figure {
+      view-timeline: --fb block;
+    }
+    html.landing-js .hd-home .fb-figure[data-reveal]:not([data-revealed]) {
+      opacity: 1;
+      transform: none;
+    }
+    html.landing-js .hd-home .fb-figure .fb-word {
+      opacity: 1;
+      transform: none;
+      transition: none;
+      animation: fb-word-in linear both;
+      animation-timeline: --fb;
+      animation-range: cover calc(var(--w, 0) * 0.7%) cover calc(var(--w, 0) * 0.7% + 9%);
+    }
+    html.landing-js .hd-home .fb-figure .fb-byline,
+    html.landing-js .hd-home .fb-figure .fb-portrait {
+      opacity: 1;
+      transition: none;
+      animation: fb-word-in linear both;
+      animation-timeline: --fb;
+      animation-range: cover 30% cover 40%;
+    }
+  }
+}
+@keyframes fb-word-in {
+  from {
+    opacity: 0.14;
+    transform: translateY(0.4em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 6. Questions ------------------------------------------------------------------------------------- */
+@media (max-width: 899px) {
+  .qa-layout {
+    gap: var(--admin-space-5);
+  }
+  .qa-item summary {
+    min-height: 60px;
+    padding-block: var(--admin-space-3);
+    font-size: 1.0625rem;
+  }
+  .qa-answer {
+    padding: 0 0 var(--admin-space-5);
+    font-size: 1rem;
+  }
+  .qa-item summary:active {
+    background: color-mix(in srgb, var(--admin-ink) 5%, transparent);
+  }
+  .qa-item summary:active .qa-plus {
+    background: color-mix(in srgb, var(--admin-ink) 12%, var(--admin-surface-subtle));
+  }
+}
+
+/* 7. Closing block: one gentle ring round the button, once, as it comes into view -------------- */
+.hd-cta[data-live="false"] :is(.cta-dots, .cta-pulse) {
+  animation-play-state: paused;
+}
+@media (max-width: 899px) {
+  .cta-inner {
+    gap: var(--admin-space-6);
+  }
+  .hd-home .cta-button {
+    --admin-control-height: 56px;
+    position: relative;
+    width: 100%;
+    max-width: 22rem;
+    padding-inline: var(--admin-space-6);
+    font-size: 1.125rem;
+  }
+  .hd-home .cta-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 0 2px var(--band-ink);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .hd-home .cta-button:active {
+    background: color-mix(in srgb, var(--band-ink) 86%, var(--band));
+  }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  .hd-cta [data-revealed] .cta-button::after {
+    animation: cta-ring 1500ms var(--ease-rise) 600ms 1 both;
+  }
+}
+@keyframes cta-ring {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08, 1.55);
+  }
+}
+
+/* Touch has no hover: a finger on a card answers with the same lift a pointer gets. */
+@media (hover: none) {
+  .gs-card:active,
+  .ba-point:active {
+    box-shadow: var(--admin-shadow-hover);
+  }
+}
+
+/* Accelerate's site header is fixed over the page, so the hero starts below it. */
+.hd-home .landing-hero {
+  padding-top: calc(64px + 32px);
+}
+@media (min-width: 900px) {
+  .hd-home .landing-hero {
+    padding-top: calc(64px + 64px);
+  }
+}
+
+/* ── The Command Center skin ──────────────────────────────────────────────────────────────────────
+   The motion above is the archived engine's; the look below is Accelerate's own instrument (the
+   Accelerate mode of the Command Center and the demo page): square geometry, hairline rules, an ink
+   window bar, mono uppercase labels, a pulse of large numerals, rows that need a person carry an
+   ink rail, and the one accent (gold) marks only what the system did. */
+.hd-home {
+  --hd-mono: var(--font-mono-face), ui-monospace, monospace;
+}
+.hb {
+  /* Inside the board, finished work is the accent: the system acted. */
+  --admin-success: var(--admin-accent);
+  --admin-success-soft: var(--admin-accent-soft);
+  --hb-lift: 0 10px 24px -16px color-mix(in srgb, var(--admin-ink) 28%, transparent);
+  box-shadow:
+    0 0 0 1px var(--admin-border),
+    0 30px 60px -30px color-mix(in srgb, var(--admin-ink) 22%, transparent);
+}
+.hb-bar,
+.hb-stat dt,
+.hb-tab,
+.hb-pill-label,
+.hb-badge,
+.hb-chip,
+.hb-node[data-kind="company"] .hb-label {
+  font-family: var(--hd-mono);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* The window bar: ■ COMMAND CENTER on the left, an outlined tag on the right. */
+.hb-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--admin-space-3);
+  min-height: 44px;
+  padding: 0 var(--admin-space-4);
+  border-bottom: 1px solid var(--admin-rule);
+  color: var(--admin-muted);
+  font-size: 11px;
+  line-height: 1;
+}
+.hb-bar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--admin-ink);
+}
+.hb-bar-mark {
+  width: 8px;
+  height: 8px;
+  background: var(--admin-ink);
+}
+.hb-bar-tag {
+  padding: 5px 8px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--admin-border);
+}
+
+/* The pulse: four cells split by hairlines, a mono label over a large numeral. The phase in focus
+   carries a gold tick along its top edge. */
+.hb-top {
+  gap: 0;
+  padding: 0;
+}
+.hb-stats {
+  gap: 0;
+  border-bottom: 1px solid var(--admin-rule);
+}
+.hb-stat {
+  padding: 16px var(--admin-space-4) 18px;
+  border-radius: 0;
+}
+.hb-stat + .hb-stat {
+  box-shadow: inset 1px 0 0 var(--admin-rule);
+}
+.hb-stat::before {
+  inset: 0 0 auto;
+  height: 2px;
+  border-radius: 0;
+  background: var(--admin-accent);
+}
+.hb-stat dt {
+  font-size: 11px;
+  line-height: 1.3;
+}
+.hb-stat dd {
+  margin-top: 10px;
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* The tabs: numbered cells on one hairline row, like the demo page's steps. The active cell is a
+   quiet fill with an ink rule under it, and its timer runs along that rule in gold. */
+.hb-tabs {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border-bottom: 1px solid var(--admin-rule);
+}
+.hb-slide {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 25%;
+  border-radius: 0;
+  background: var(--admin-surface-subtle);
+  box-shadow: inset 0 -2px 0 var(--admin-ink);
+}
+.hb-progress {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 0;
+  background: transparent;
+}
+.hb-progress-fill {
+  background: var(--admin-accent);
+}
+.hb-tab {
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 var(--admin-space-4);
+  border-radius: 0;
+  color: var(--admin-muted);
+  font-size: 11px;
+}
+.hb-tab + .hb-tab {
+  box-shadow: inset 1px 0 0 var(--admin-rule);
+}
+.hb-tab[aria-selected="true"] {
+  color: var(--admin-ink);
+}
+.hb-tab-icon {
+  display: none;
+}
+.hb-tab-num {
+  color: color-mix(in srgb, var(--admin-muted) 72%, transparent);
+}
+
+/* Nodes: square tiles on hairlines. The business is the ink tile with the Accelerate mark. */
+.hb-body {
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 1px var(--admin-border),
+    var(--hb-lift);
+}
+.hb-node[data-kind="company"] .hb-body {
+  gap: 12px;
+  background: var(--admin-action);
+  color: var(--admin-action-ink);
+  box-shadow:
+    0 0 0 1px var(--admin-action),
+    0 18px 40px -18px color-mix(in srgb, var(--admin-ink) 45%, transparent);
+}
+.hb-icon--company {
+  width: 44px;
+  height: 22px;
+  fill: var(--admin-action-ink);
+}
+.hb-node[data-kind="company"] .hb-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+.hb-node[data-kind="pill"] .hb-body {
+  gap: 8px;
+  padding: 8px 11px 8px 10px;
+  border-radius: 2px;
+}
+.hb-pill-label {
+  font-size: 11px;
+}
+.hb-sel {
+  box-shadow:
+    0 0 0 1.5px var(--admin-ink),
+    0 0 0 6px var(--admin-accent-soft);
+}
+.hb-chip {
+  padding: 3px 7px 3px 5px;
+  border-radius: 2px;
+  background: var(--admin-accent);
+  color: var(--admin-surface);
+  font-size: 10.5px;
+}
+
+/* Event cards: an entry in the activity stream, on a hairline card. */
+.hb-card-body {
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 1px var(--admin-border),
+    0 14px 30px -18px color-mix(in srgb, var(--admin-ink) 32%, transparent);
+}
+.hb-card-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 2px;
+}
+
+/* The approval: a Today row. An ink rail while it waits on a person (hollow mark), a gold rail and a
+   filled mark once the system has done it. */
+.hb-approval-body {
+  padding-left: calc(var(--admin-space-4) + 2px);
+  border-radius: 0;
+  background: var(--admin-surface);
+  box-shadow:
+    inset 2px 0 0 var(--admin-ink),
+    0 0 0 1px var(--admin-rule);
+}
+.hb-approval:not([data-state="ask"]) .hb-approval-body {
+  box-shadow:
+    inset 2px 0 0 var(--admin-accent),
+    0 0 0 1px var(--admin-rule);
+}
+.hb-badge {
+  gap: 8px;
+  padding: 0;
+  background: none;
+  color: var(--admin-muted);
+  font-size: 11px;
+}
+.hb-badge::before {
+  width: 8px;
+  height: 8px;
+  background: none;
+  box-shadow: inset 0 0 0 1.5px currentcolor;
+}
+.hb-badge[data-tone="done"] {
+  background: none;
+  color: var(--admin-accent);
+}
+.hb-badge[data-tone="done"]::before {
+  background: currentcolor;
+  box-shadow: none;
+}
+.hb-approve-icon {
+  stroke-width: 2.25;
+}
+
+/* The ask bar: the Command Center's Ask AI field. */
+.hb-askbar,
+.hb-bubble {
+  border-radius: 2px;
+}
+
+/* Narrow boards: the numbers step aside so four labels stay on one line. */
+@container hb (max-width: 639px) {
+  .hb-stat dd {
+    font-size: 1.5rem;
+  }
+  .hb-tab {
+    justify-content: center;
+    padding-inline: 4px;
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .hb-tab-num {
+    display: none;
+  }
+}
+
+/* The sections speak the same instrument: finished work is gold, small labels and badges use the
+   mono label face, step numbers are numbered cells, and every waiting card carries the ink rail. */
+.hd-home {
+  --admin-success: var(--admin-accent);
+  --admin-success-soft: var(--admin-accent-soft);
+}
+:is(
+    .ba-tag,
+    .ba-badge,
+    .ps-row-badge,
+    .ps-metric-label,
+    .ps-step-name,
+    .gs-out-sent,
+    .gs-org-label,
+    .ap-counter-label,
+    .ap-draft-label,
+    .ap-approve-label--done,
+    .ba-caption-text
+  ) {
+  font-family: var(--hd-mono);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 11px;
+}
+:is(.ba-badge, .ps-row-badge, .gs-out-sent) {
+  font-size: 10.5px;
+}
+:is(.ps-step-num, .gs-num) {
+  font-family: var(--hd-mono);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.ap-card {
+  box-shadow:
+    inset 2px 0 0 var(--admin-ink),
+    0 0 0 1px var(--admin-border),
+    0 24px 50px -28px color-mix(in srgb, var(--admin-ink) 30%, transparent);
+}
+:is(.ba-panel, .ps-panel, .gs-card, .ba-point, .ap-counter) {
+  box-shadow:
+    0 0 0 1px var(--admin-border),
+    0 24px 50px -30px color-mix(in srgb, var(--admin-ink) 22%, transparent);
+}
+/* Numerals line up across the pulse even when one label runs to two lines. */
+.hb-stat {
+  display: flex;
+  flex-direction: column;
+}
+.hb-stat dd {
+  margin-top: auto;
+  padding-top: 10px;
+}
+/* After dark the business stays an ink tile, outlined, so it never glares. */
+:is([data-theme="dark"], [data-theme="operator"]) .hd-home .hb-node[data-kind="company"] .hb-body {
+  background: #0c0c0b;
+  color: var(--admin-ink);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--admin-ink) 38%, transparent),
+    0 18px 40px -18px rgba(0, 0, 0, 0.7);
+}
+:is([data-theme="dark"], [data-theme="operator"]) .hd-home .hb-icon--company {
+  fill: var(--admin-ink);
+}
+
+/* Phone polish. The phase tiles are narrow on a phone, so their labels step down a little and keep
+   clear of the tile's edge; the before/after switch meets the 44px tap target. */
+@container hb (max-width: 419px) {
+  .hb-node[data-kind="phase"] .hb-label {
+    font-size: 0.6875rem;
+    letter-spacing: -0.02em;
+  }
+}
+.ba-compare[data-phone="true"] .ba-switch > button {
+  min-height: 44px;
+}

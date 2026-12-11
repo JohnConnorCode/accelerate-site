@@ -1,0 +1,893 @@
+/* The Command Center skin for public pages: the homepage's look as a kit any
+   marketing page can wear. Wrap a page in .ccs-skin and compose CcHero, LiveWindow and the classes
+   below. Gold marks only what the system did; ink is everything else; geometry is square (2-4px);
+   labels are mono capitals. Every motion is transform or opacity, and everything is visible without
+   script and under reduced motion.
+   brand-system: allow (public Command Center skin, gold accent exploration with the draft homepage) */
+
+.ccs-skin {
+  --ccs-ink: var(--ink);
+  --ccs-muted: var(--mid);
+  --ccs-soft: var(--soft);
+  --ccs-canvas: var(--paper);
+  --ccs-surface: #ffffff;
+  --ccs-subtle: #f2f2ee;
+  --ccs-accent: #9a6f14;
+  --ccs-accent-fill: #c9a03f;
+  --ccs-accent-soft: color-mix(in srgb, #c9a03f 16%, transparent);
+  --ccs-border: color-mix(in srgb, var(--ccs-ink) 13%, transparent);
+  --ccs-hairline: color-mix(in srgb, var(--ccs-ink) 8%, transparent);
+  --ccs-dot: color-mix(in srgb, var(--ccs-ink) 20%, transparent);
+  --ccs-mono: var(--font-mono-face), ui-monospace, monospace;
+  --ccs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ccs-shadow: 0 0 0 1px color-mix(in srgb, var(--ccs-ink) 9%, transparent),
+    0 24px 60px -28px color-mix(in srgb, var(--ccs-ink) 22%, transparent);
+  /* The site's signal (orange) becomes the gold accent inside the skin, so every existing
+     "the system acted" dot, rule and glyph on the page follows. */
+  --signal: var(--ccs-accent-fill);
+  --signal-ink: var(--ccs-accent);
+  --signal-soft: var(--ccs-accent-soft);
+  background: var(--ccs-canvas);
+  color: var(--ccs-ink);
+}
+:is([data-theme="dark"], [data-theme="operator"]) .ccs-skin {
+  --ccs-ink: #ecebe6;
+  --ccs-muted: #a8a8a4;
+  --ccs-soft: #9a9a97;
+  --ccs-canvas: var(--ink);
+  --ccs-surface: #161615;
+  --ccs-subtle: #1f1f1d;
+  --ccs-accent: #e2b65a;
+  --ccs-accent-fill: #e2b65a;
+  --ccs-accent-soft: color-mix(in srgb, #e2b65a 16%, transparent);
+  --ccs-shadow: 0 0 0 1px color-mix(in srgb, var(--ccs-ink) 10%, transparent),
+    0 24px 60px -28px rgba(0, 0, 0, 0.7);
+}
+
+/* The sheen's numbers, registered so they animate. Same names as the draft homepage's. */
+@property --sheen-x {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: -16%;
+}
+@property --sheen-a {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+@property --sheen-px {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+@property --sheen-pa {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* ─── Labels, numbers, buttons ─── */
+.ccs-label {
+  margin: 0;
+  color: var(--ccs-muted);
+  font: 500 11px/1.4 var(--ccs-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ccs-label--accent {
+  color: var(--ccs-accent);
+}
+.ccs-num {
+  color: var(--ccs-soft);
+  font: 500 11px/1 var(--ccs-mono);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+.ccs-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--ccs-border);
+  color: var(--ccs-muted);
+  font: 500 10.5px/1 var(--ccs-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ccs-tag--done {
+  background: var(--ccs-accent-soft);
+  box-shadow: none;
+  color: var(--ccs-accent);
+}
+.ccs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 2px;
+  font: 600 1rem/1.2 var(--body);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--ccs-ease),
+    box-shadow 150ms var(--ccs-ease),
+    transform 150ms var(--ccs-ease);
+}
+.ccs-btn--primary {
+  background: var(--ccs-ink);
+  color: var(--ccs-canvas);
+}
+.ccs-btn--primary:hover {
+  background: color-mix(in srgb, var(--ccs-ink) 86%, var(--ccs-canvas));
+}
+.ccs-btn--secondary {
+  background: var(--ccs-surface);
+  color: var(--ccs-ink);
+  box-shadow: inset 0 0 0 1px var(--ccs-border);
+}
+.ccs-btn--secondary:hover {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ccs-ink) 30%, transparent);
+}
+.ccs-btn:focus-visible {
+  outline: 2px solid var(--ccs-ink);
+  outline-offset: 2px;
+}
+.ccs-btn:active {
+  transform: scale(0.97);
+}
+.ccs-btn svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  transition: transform 220ms var(--ccs-ease);
+}
+.ccs-btn:hover svg {
+  transform: translateX(3px);
+}
+
+/* ─── Layout: sections, headings, cards, cell grids ─── */
+.ccs-inner {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--gut, 24px);
+}
+.ccs-section {
+  padding-block: clamp(72px, 10vw, 128px);
+  border-top: 1px solid var(--ccs-hairline);
+}
+.ccs-section-head {
+  display: grid;
+  gap: 16px;
+  max-width: 720px;
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+.ccs-section-head--center {
+  justify-items: center;
+  margin-inline: auto;
+  text-align: center;
+}
+.ccs-h2 {
+  margin: 0;
+  color: var(--ccs-ink);
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: var(--type-section);
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.ccs-h3 {
+  margin: 0;
+  color: var(--ccs-ink);
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: var(--type-title);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.ccs-lead {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--ccs-muted);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.ccs-card {
+  position: relative;
+  border-radius: 3px;
+  background: var(--ccs-surface);
+  box-shadow: 0 0 0 1px var(--ccs-hairline);
+  transition:
+    box-shadow 200ms var(--ccs-ease),
+    transform 200ms var(--ccs-ease);
+}
+a.ccs-card:hover,
+.ccs-card--hover:hover {
+  box-shadow:
+    0 0 0 1px var(--ccs-border),
+    0 18px 40px -24px color-mix(in srgb, var(--ccs-ink) 30%, transparent);
+  transform: translateY(-2px);
+}
+/* A card the system is acting on: the ink rail of a Today row, gold once it is done. */
+.ccs-card--rail {
+  box-shadow:
+    inset 2px 0 0 var(--ccs-ink),
+    0 0 0 1px var(--ccs-hairline);
+}
+.ccs-card--done {
+  box-shadow:
+    inset 2px 0 0 var(--ccs-accent-fill),
+    0 0 0 1px var(--ccs-hairline);
+}
+/* Cells split by hairlines, like the pulse strip: put .ccs-cell children in a .ccs-cells grid. */
+.ccs-cells {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--ccs-hairline);
+  box-shadow: 0 0 0 1px var(--ccs-hairline);
+}
+.ccs-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px 24px;
+  background: var(--ccs-surface);
+}
+.ccs-cell::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 2px;
+  background: var(--ccs-accent-fill);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 500ms var(--ccs-ease);
+}
+.ccs-cell:hover::before,
+.ccs-cell[data-active]::before {
+  transform: scaleX(1);
+}
+.ccs-stat {
+  color: var(--ccs-ink);
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+/* The marks of the activity stream: hollow is a person or waiting, filled gold is the system. */
+.ccs-mark {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--ccs-soft);
+}
+.ccs-mark--done {
+  background: var(--ccs-accent-fill);
+  box-shadow: none;
+}
+
+/* ─── The hero: blueprint sheet, centred headline with the sheen, sentence, two buttons ─── */
+.ccs-hero {
+  --tl-title: 80ms;
+  --tl-title-step: 120ms;
+  --tl-sub: 520ms;
+  --tl-actions: 680ms;
+  --tl-visual: 820ms;
+  --tl-sheen: 2300ms;
+  --ccs-sheen: var(--ccs-accent);
+  position: relative;
+  isolation: isolate;
+  /* The site header is fixed over the page, so the hero starts below it. */
+  padding-block: calc(var(--site-header-h, 64px) + var(--safe-top, 0px) + clamp(40px, 6vw, 72px))
+    clamp(64px, 9vw, 112px);
+}
+.ccs-hero::before,
+.ccs-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 85% 90% at 50% 30%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse 85% 90% at 50% 30%, #000 0%, transparent 72%);
+}
+.ccs-hero::before {
+  background-image: radial-gradient(var(--ccs-dot) 1px, transparent 1.5px);
+  background-size: 24px 24px;
+  opacity: 0.35;
+}
+.ccs-hero::after {
+  background: radial-gradient(
+    ellipse 60% 45% at 50% 18%,
+    color-mix(in srgb, #c9a03f 9%, transparent),
+    transparent 70%
+  );
+}
+.ccs-hero-copy {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  min-width: 0;
+  max-width: 1040px;
+  margin-inline: auto;
+  text-align: center;
+  container: ccs-hero-copy / inline-size;
+}
+.ccs-hero--split .ccs-hero-grid {
+  display: grid;
+  gap: 48px;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .ccs-hero--split .ccs-hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+  }
+  .ccs-hero--split .ccs-hero-copy {
+    justify-items: start;
+    text-align: left;
+  }
+  .ccs-hero--split .ccs-title {
+    justify-items: start;
+  }
+  .ccs-hero--split .ccs-actions {
+    justify-content: flex-start;
+  }
+}
+.ccs-hero-eyebrow {
+  margin-bottom: 24px;
+}
+.ccs-title {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+  color: var(--ccs-ink);
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 2.5rem;
+  /* brand-system: allow (a page hero's one display headline, as on the draft homepage) */
+  font-size: min(clamp(2.25rem, 5.6vw, 5rem), calc(100cqw / var(--ccs-title-fit, 12)));
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+.ccs-title-line {
+  position: relative;
+  display: block;
+  margin-block: -0.08em -0.16em;
+  padding-block: 0.08em 0.16em;
+  width: max-content;
+  max-width: 100%;
+  overflow: hidden;
+}
+.ccs-title-in {
+  display: inline-block;
+  margin-block: -0.12em;
+  padding-block: 0.12em;
+}
+.ccs-sub {
+  max-width: 50ch;
+  margin: 24px 0 0;
+  color: var(--ccs-muted);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+@media (min-width: 640px) {
+  .ccs-sub {
+    font-size: 1.25rem;
+  }
+}
+.ccs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  margin-top: 36px;
+}
+@media (max-width: 639px) {
+  .ccs-hero {
+    padding-bottom: 56px;
+  }
+  /* On a phone a long line may wrap inside its mask; balance keeps the two halves even. */
+  .ccs-title {
+    font-size: clamp(2.125rem, 10vw, 2.75rem);
+    line-height: 1.02;
+  }
+  .ccs-title-line {
+    width: auto;
+  }
+  .ccs-title-in {
+    text-wrap: balance;
+  }
+  .ccs-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .ccs-actions .ccs-btn {
+    width: 100%;
+  }
+}
+.ccs-hero-visual {
+  width: 100%;
+  min-width: 0;
+  max-width: 1040px;
+  margin: 56px auto 0;
+}
+.ccs-hero--split .ccs-hero-visual {
+  margin-top: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .ccs-title-in {
+      -webkit-text-fill-color: transparent;
+      background-image:
+        linear-gradient(
+          104deg,
+          transparent calc(var(--sheen-px) - 15%),
+          color-mix(in srgb, var(--ccs-sheen) calc(var(--sheen-pa) * 45%), transparent)
+            calc(var(--sheen-px) - 7%),
+          color-mix(in srgb, var(--ccs-sheen) calc(var(--sheen-pa) * 100%), transparent)
+            var(--sheen-px),
+          color-mix(in srgb, var(--ccs-sheen) calc(var(--sheen-pa) * 45%), transparent)
+            calc(var(--sheen-px) + 7%),
+          transparent calc(var(--sheen-px) + 15%)
+        ),
+        linear-gradient(
+          104deg,
+          transparent calc(var(--sheen-x) - 15%),
+          color-mix(in srgb, var(--ccs-sheen) calc(var(--sheen-a) * 45%), transparent)
+            calc(var(--sheen-x) - 7%),
+          color-mix(in srgb, var(--ccs-sheen) calc(var(--sheen-a) * 100%), transparent)
+            var(--sheen-x),
+          color-mix(in srgb, var(--ccs-sheen) calc(var(--sheen-a) * 45%), transparent)
+            calc(var(--sheen-x) + 7%),
+          transparent calc(var(--sheen-x) + 15%)
+        ),
+        linear-gradient(var(--ccs-ink), var(--ccs-ink));
+      background-repeat: no-repeat;
+      background-position: 50% 0;
+      background-size: 100cqw 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+  }
+  .ccs-title {
+    animation:
+      ccs-sheen 1400ms ease-in-out var(--tl-sheen) both,
+      ccs-sheen-loop 9000ms ease-in-out calc(var(--tl-sheen) + 9000ms) infinite;
+  }
+  .ccs-title-in {
+    animation: ccs-line 900ms var(--ccs-ease)
+      calc(var(--tl-title) + var(--i, 0) * var(--tl-title-step)) backwards;
+  }
+  .ccs-hero-eyebrow {
+    animation: ccs-fade 600ms ease 0ms backwards;
+  }
+  .ccs-sub,
+  .ccs-actions,
+  .ccs-hero-visual {
+    animation: ccs-rise 800ms var(--ccs-ease) var(--t) backwards;
+  }
+  .ccs-sub {
+    --t: var(--tl-sub);
+    --rise: 12px;
+  }
+  .ccs-actions {
+    --t: var(--tl-actions);
+    --rise: 14px;
+  }
+  .ccs-hero-visual {
+    --t: var(--tl-visual);
+    --rise: 24px;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ccs-title {
+    --sheen-px: 50%;
+    transition:
+      --sheen-px 420ms var(--ccs-ease),
+      --sheen-pa 420ms ease;
+  }
+  .ccs-title[data-follow] {
+    --sheen-pa: 1;
+  }
+}
+@media (forced-colors: active) {
+  .ccs-title-in {
+    -webkit-text-fill-color: currentcolor;
+    background: none;
+  }
+}
+@keyframes ccs-sheen {
+  from {
+    --sheen-x: -16%;
+  }
+  to {
+    --sheen-x: 116%;
+  }
+}
+@keyframes ccs-sheen-loop {
+  0% {
+    --sheen-x: -16%;
+    --sheen-a: 0.5;
+  }
+  24%,
+  100% {
+    --sheen-x: 116%;
+    --sheen-a: 0.5;
+  }
+}
+@keyframes ccs-line {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes ccs-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ccs-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 16px));
+  }
+}
+
+/* Scroll reveal: CcReveal sets data-shown when the block enters. Visible without script. */
+@media (prefers-reduced-motion: no-preference) {
+  .ccs-reveal[data-armed]:not([data-shown]) {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  .ccs-reveal[data-armed] {
+    transition:
+      opacity 700ms var(--ccs-ease) var(--d, 0ms),
+      transform 800ms var(--ccs-ease) var(--d, 0ms);
+  }
+}
+
+/* ─── LiveWindow: a Command Center window with a running activity stream ─── */
+.ccs-win {
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--ccs-surface);
+  box-shadow: var(--ccs-shadow);
+  text-align: left;
+}
+.ccs-win-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 44px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--ccs-hairline);
+}
+.ccs-win-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--ccs-ink);
+  font: 600 11px/1 var(--ccs-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ccs-win-title::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  background: var(--ccs-ink);
+}
+.ccs-win-tabs {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--ccs-hairline);
+}
+.ccs-win-tabs::-webkit-scrollbar {
+  display: none;
+}
+.ccs-win-tab {
+  position: relative;
+  display: inline-flex;
+  flex: 1 0 auto;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 16px;
+  border: 0;
+  border-right: 1px solid var(--ccs-hairline);
+  background: transparent;
+  color: var(--ccs-muted);
+  font: 500 11px/1 var(--ccs-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+.ccs-win-tab:last-child {
+  border-right: 0;
+}
+.ccs-win-tab:hover {
+  color: var(--ccs-ink);
+}
+.ccs-win-tab[aria-selected="true"] {
+  background: var(--ccs-subtle);
+  color: var(--ccs-ink);
+  box-shadow: inset 0 -2px 0 var(--ccs-ink);
+}
+.ccs-win-tab:focus-visible {
+  outline: 2px solid var(--ccs-ink);
+  outline-offset: -2px;
+}
+.ccs-win-tab .ccs-num {
+  color: inherit;
+  opacity: 0.6;
+}
+.ccs-win-timer {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2px;
+  background: var(--ccs-accent-fill);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+.ccs-win-body {
+  display: grid;
+  padding: 8px 0;
+  min-height: var(--ccs-win-min, 0);
+}
+.ccs-row {
+  display: grid;
+  grid-template-columns: 76px 12px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.ccs-row-label {
+  color: var(--ccs-soft);
+  font: 500 11px/1.3 var(--ccs-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ccs-row-text {
+  min-width: 0;
+  color: var(--ccs-muted);
+  transition: color 300ms ease;
+}
+.ccs-row[data-state="done"] .ccs-row-text,
+.ccs-row[data-state="working"] .ccs-row-text {
+  color: var(--ccs-ink);
+}
+.ccs-row .ccs-mark {
+  transition:
+    background-color 300ms ease,
+    box-shadow 300ms ease,
+    transform 300ms var(--ccs-ease);
+}
+.ccs-row[data-state="working"] .ccs-mark {
+  box-shadow: inset 0 0 0 1.5px var(--ccs-accent-fill);
+}
+.ccs-row[data-state="done"][data-by="system"] .ccs-mark {
+  background: var(--ccs-accent-fill);
+  box-shadow: none;
+}
+.ccs-row[data-state="done"][data-by="person"] .ccs-mark {
+  box-shadow: inset 0 0 0 1.5px var(--ccs-ink);
+}
+.ccs-row-meta {
+  color: var(--ccs-soft);
+  font: 500 10.5px/1 var(--ccs-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.ccs-row[data-state="done"] .ccs-row-meta {
+  opacity: 1;
+}
+.ccs-row[data-state="done"][data-by="system"] .ccs-row-meta {
+  color: var(--ccs-accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ccs-row[data-state="working"] .ccs-mark {
+    animation: ccs-pulse 1100ms ease-in-out infinite;
+  }
+  .ccs-row[data-state="done"] .ccs-mark {
+    animation: ccs-pop 360ms var(--ccs-ease);
+  }
+  .ccs-row[data-fresh] {
+    animation: ccs-row-in 500ms var(--ccs-ease);
+  }
+}
+@keyframes ccs-pulse {
+  50% {
+    transform: scale(1.35);
+  }
+}
+@keyframes ccs-pop {
+  40% {
+    transform: scale(1.5);
+  }
+}
+@keyframes ccs-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+/* The one approval: a Today row with the ink rail, a hollow mark and one button; gold once done. */
+.ccs-approve {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin: 8px 16px 8px;
+  padding: 14px 16px;
+  border-radius: 3px;
+  background: var(--ccs-subtle);
+  box-shadow: inset 2px 0 0 var(--ccs-ink);
+  transition: box-shadow 300ms ease;
+}
+.ccs-approve[data-done] {
+  box-shadow: inset 2px 0 0 var(--ccs-accent-fill);
+}
+.ccs-approve-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.ccs-approve-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ccs-muted);
+  font: 500 10.5px/1 var(--ccs-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ccs-approve[data-done] .ccs-approve-badge {
+  color: var(--ccs-accent);
+}
+.ccs-approve-title {
+  color: var(--ccs-ink);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.ccs-approve-detail {
+  color: var(--ccs-muted);
+  font-size: 0.875rem;
+}
+.ccs-approve-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--ccs-ink);
+  color: var(--ccs-canvas);
+  font: 600 0.875rem/1 var(--body);
+  cursor: pointer;
+  transition:
+    transform 150ms var(--ccs-ease),
+    background-color 150ms ease;
+}
+.ccs-approve-btn:hover {
+  background: color-mix(in srgb, var(--ccs-ink) 86%, var(--ccs-canvas));
+}
+.ccs-approve-btn:active {
+  transform: scale(0.96);
+}
+.ccs-approve-btn:focus-visible {
+  outline: 2px solid var(--ccs-ink);
+  outline-offset: 2px;
+}
+.ccs-approve-btn svg {
+  width: 15px;
+  height: 15px;
+}
+.ccs-approve-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  color: var(--ccs-accent);
+  font: 500 11px/1 var(--ccs-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ccs-win-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--ccs-hairline);
+}
+.ccs-win-foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ccs-soft);
+  font: 500 10.5px/1 var(--ccs-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+@media (max-width: 519px) {
+  .ccs-row {
+    grid-template-columns: 12px minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 10px 14px;
+    font-size: 0.875rem;
+  }
+  .ccs-row-label {
+    display: none;
+  }
+  .ccs-win-tab {
+    padding: 0 12px;
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+  }
+  .ccs-win-tab .ccs-num {
+    display: none;
+  }
+  .ccs-approve {
+    margin-inline: 12px;
+  }
+  .ccs-approve-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+/* An approval still waiting for its stream to finish reads as queued. */
+.ccs-approve {
+  transition:
+    opacity 400ms ease,
+    box-shadow 300ms ease;
+}
+.ccs-approve[data-waiting] {
+  opacity: 0.45;
+}
+/* Beside a visual the copy column is half as wide, so a split hero's headline fits a narrower
+   measure by default and stays large; a page's own titleFit still wins. */
+@media (min-width: 1024px) {
+  .ccs-hero--split .ccs-hero-copy:not([style]) {
+    --ccs-title-fit: 8.5;
+  }
+}

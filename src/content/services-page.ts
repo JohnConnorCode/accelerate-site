@@ -7,6 +7,7 @@
  */
 
 import type { ActivityEvent } from "./home-activity";
+import type { LiveScene } from "@/components/cc-skin/LiveWindow";
 
 export type ServiceProblem = { title: string; body: string };
 
@@ -171,4 +172,70 @@ export const serviceEngagementActivity = {
     { time: "Running", text: "Follow-ups and reminders sent under your rules", system: true },
     { time: "Review", text: "We tighten what works and choose the next system to add" },
   ] satisfies ActivityEvent[],
+};
+
+/** The live window in the services hero: one engagement, stage by stage. Everything is an example. */
+export const serviceLiveWindow = {
+  title: "One engagement",
+  tag: "Example",
+  label: "An example engagement, from the first session to a running system",
+  legend: { system: "The system", person: "You and your team" },
+  scenes: [
+    {
+      tab: "Session",
+      rows: [
+        { label: "Mon", text: "Thirty minutes on how the business runs", by: "person" },
+        { label: "Mon", text: "Inquiries, scheduling and invoicing mapped", by: "person", meta: "Mapped" },
+        { label: "Mon", text: "Six hours a week found in follow-ups", by: "system", meta: "Found" },
+      ],
+      approval: {
+        title: "Book the written plan review",
+        detail: "Thursday 10am · thirty minutes",
+        action: "Book review",
+        result: "Review booked",
+      },
+    },
+    {
+      tab: "Plan",
+      rows: [
+        { label: "First", text: "Inquiry replies in minutes", by: "system", meta: "Ready" },
+        { label: "Then", text: "Invoice reminders on time", by: "system", meta: "Ready" },
+        { label: "Later", text: "A weekly report on what changed", by: "system", meta: "Ready" },
+      ],
+      approval: {
+        title: "Approve the plan and the fixed price",
+        detail: "Three changes, in the order they pay back",
+        action: "Approve plan",
+        result: "Plan approved",
+      },
+    },
+    {
+      tab: "Build",
+      rows: [
+        { label: "Week 1", text: "Connected to your inbox, CRM and calendar", by: "system", meta: "Connected" },
+        { label: "Week 2", text: "Replies drafted in your voice", by: "system", meta: "Drafted" },
+        { label: "Week 2", text: "Your team trained on the new flow", by: "person", meta: "Trained" },
+      ],
+      approval: {
+        title: "Turn on inquiry replies",
+        detail: "Every draft waits for your OK at first",
+        action: "Go live",
+        result: "Inquiry replies live",
+      },
+    },
+    {
+      tab: "Run",
+      rows: [
+        { label: "9:02", text: "New inquiry answered in 2 minutes", by: "system", meta: "Sent" },
+        { label: "9:40", text: "Reminder sent for invoice #1038", by: "system", meta: "Sent" },
+        { label: "Fri", text: "Weekly review: what to tighten next", by: "person", meta: "Booked" },
+      ],
+      approval: {
+        title: "Add the next system: estimates",
+        detail: "Drafted from site-visit notes",
+        action: "Add estimates",
+        result: "Estimates added",
+      },
+    },
+  ] satisfies LiveScene[],
 };

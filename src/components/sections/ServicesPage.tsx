@@ -2,22 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Compass, Workflow, TrendingUp, BarChart3, Check } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
-import { HeroEntranceItem, PublicHeroEntrance } from "@/components/motion/PublicHeroEntrance";
-import {
-  Section,
-  Container,
-  Eyebrow,
-  Heading,
-  BookCallButton,
-  useReveal,
-  CallTerms,
-} from "@/components/v2/studio/primitives";
-import { RevealHeading } from "@/components/v2/studio/RevealHeading";
-import { HERO_HEADING } from "@/lib/type-recipes";
-import { ActivityStream } from "@/components/ui/ActivityStream";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { CcHero } from "@/components/cc-skin/CcHero";
+import { CcReveal } from "@/components/cc-skin/CcReveal";
+import { LiveWindow } from "@/components/cc-skin/LiveWindow";
+import "@/components/cc-skin/pages/services.css";
+import { trackConversion } from "@/lib/analytics";
 import { marketingPositioning } from "@/content/marketing-positioning";
 import { CATEGORY_META } from "@/content/command-center";
 import { workProjects } from "@/content/work";
@@ -31,18 +21,11 @@ import {
   scopingPromise,
   featuredServiceWorkSlugs,
   commandCenterFraming,
-  serviceEngagementActivity,
+  serviceLiveWindow,
 } from "@/content/services-page";
 
-const iconMap: Record<string, LucideIcon> = {
-  strategy: Compass,
-  build: Workflow,
-  execute: TrendingUp,
-  improve: BarChart3,
-};
-
 // Legacy catalog anchors the homepage modes route to: engagementModes hrefs
-// (#strategy, #automation, #sales, #reporting) land on these mode cards.
+// (#strategy, #automation, #sales, #reporting) land on these mode cells.
 const modeAnchors = ["strategy", "automation", "sales", "reporting"];
 
 const SECTIONS = [
@@ -56,278 +39,351 @@ const SECTIONS = [
 
 const STEPS = [
   {
-    n: "01",
     t: "The session",
     d: "Thirty minutes on how the business works, what the team wants to change, and where time or revenue is being lost.",
   },
   {
-    n: "02",
     t: "The recommendation",
     d: "A written view of where AI fits, the right type of solution, what should happen first, and why.",
   },
   {
-    n: "03",
     t: "The delivery",
     d: "We provide the agreed consulting, custom build, integrations, training, or managed execution against a clear scope.",
+    system: "System built",
   },
   {
-    n: "04",
     t: "The improvement",
     d: "When ongoing help makes sense, we operate the work, support the team, measure what changes, and keep improving it.",
+    system: "System runs",
   },
 ];
 
-function ProblemBand() {
-  const ref = useReveal<HTMLElement>();
+const num = (i: number) => String(i + 1).padStart(2, "0");
+
+function Head({ label, title, lead }: { label: string; title: string; lead?: string }) {
   return (
-    <section ref={ref} id="start" className="svc-band section-reveal scroll-mt-[126px]">
-      <Container width="wide">
-        <Eyebrow className="mb-6">where we start</Eyebrow>
-        <Heading size={2} as="h2" className="mb-4 max-w-3xl">
-          Where is the business losing time, revenue, or information?
-        </Heading>
-        <p className="mb-12 max-w-2xl text-base leading-relaxed text-white-muted">
-          Every engagement opens here. We look at the operation as it actually runs before anyone
-          talks about tools.
-        </p>
-        <div className="svc-problem-grid">
-          {problemRows.map((row) => (
-            <div key={row.title} className="svc-problem-row">
-              <h3 className="svc-problem-title">{row.title}</h3>
-              <p className="svc-problem-body">{row.body}</p>
-            </div>
-          ))}
-        </div>
-        <p className="svc-problem-closing">
+    <CcReveal className="ccs-section-head">
+      <p className="ccs-label">{label}</p>
+      <h2 className="ccs-h2">{title}</h2>
+      {lead && <p className="ccs-lead">{lead}</p>}
+    </CcReveal>
+  );
+}
+
+function ProblemBand() {
+  return (
+    <section id="start" className="ccs-section ccs-svc-section">
+      <div className="ccs-inner">
+        <Head
+          label="01 · Where we start"
+          title="Where is the business losing time or revenue?"
+          lead="Every engagement opens here. We look at the operation as it actually runs before anyone talks about tools."
+        />
+        <CcReveal>
+          <div className="ccs-cells ccs-svc-cells-4">
+            {problemRows.map((row, i) => (
+              <div key={row.title} className="ccs-cell ccs-svc-cell">
+                <span className="ccs-num">{num(i)}</span>
+                <h3 className="ccs-svc-cell-title">{row.title}</h3>
+                <p className="ccs-svc-cell-body">{row.body}</p>
+              </div>
+            ))}
+          </div>
+        </CcReveal>
+        <p className="ccs-svc-closing">
           Sometimes the right answer is one automation. Sometimes it is an AI coworker, an internal
           application, an integration, training for the team, or simply changing the process. We
           figure that out before we build.
         </p>
-      </Container>
+      </div>
     </section>
   );
 }
 
 function ModesBand() {
-  const ref = useReveal<HTMLElement>();
   return (
-    <section ref={ref} id="how" className="svc-band svc-band-warm section-reveal scroll-mt-[126px]">
-      <Container width="wide">
-        <Eyebrow className="mb-6">how we help</Eyebrow>
-        <Heading size={2} as="h2" className="mb-12 max-w-3xl">
-          Four ways we work with a business.
-        </Heading>
-        <div className="svc-mode-grid">
-          {marketingPositioning.engagementModes.map((mode, index) => {
-            const Icon = iconMap[mode.key];
-            return (
+    <section id="how" className="ccs-section ccs-svc-section">
+      <div className="ccs-inner">
+        <Head label="02 · How we help" title="Four ways we work with a business." />
+        <CcReveal>
+          <div className="ccs-cells ccs-svc-cells-4">
+            {marketingPositioning.engagementModes.map((mode, i) => (
               <Link
                 key={mode.key}
                 href={mode.href}
-                id={modeAnchors[index]}
+                id={modeAnchors[i]}
                 scroll={false}
-                data-cursor="link"
-                className="svc-mode-card"
+                className="ccs-cell ccs-svc-cell ccs-svc-mode ccs-svc-anchor"
               >
-                <span className="svc-mode-top">
-                  <span className="svc-mode-number">{String(index + 1).padStart(2, "0")}</span>
-                  {Icon && (
-                    <span className="svc-mode-icon">
-                      <Icon className="h-4 w-4" strokeWidth={1.8} />
-                    </span>
-                  )}
+                <span className="ccs-svc-cell-top">
+                  <span className="ccs-num">{num(i)}</span>
+                  <ArrowUpRight aria-hidden width={16} height={16} />
                 </span>
-                <span className="svc-mode-label">{mode.label}</span>
-                <span className="svc-mode-title">{mode.title}</span>
-                <span className="svc-mode-desc">{mode.description}</span>
-                <span className="svc-mode-example">{mode.example}</span>
+                <span className="ccs-label">{mode.label}</span>
+                <span className="ccs-svc-cell-title">{mode.title}</span>
+                <span className="ccs-svc-cell-body">{mode.description}</span>
+                <span className="ccs-svc-example">{mode.example}</span>
               </Link>
-            );
-          })}
-        </div>
-        <p className="svc-mode-capabilities">{buildCapabilities}</p>
-      </Container>
+            ))}
+          </div>
+        </CcReveal>
+        <p className="ccs-svc-capabilities">{buildCapabilities}</p>
+      </div>
     </section>
   );
 }
 
 function BuildBand() {
-  const ref = useReveal<HTMLElement>();
   return (
-    <section ref={ref} id="build" className="svc-band section-reveal scroll-mt-[126px]">
-      <Container width="wide">
-        <Eyebrow className="mb-6">what we build</Eyebrow>
-        <Heading size={2} as="h2" className="mb-4 max-w-3xl">
-          Systems people can picture.
-        </Heading>
-        <p className="mb-12 max-w-2xl text-base leading-relaxed text-white-muted">
-          Concrete examples of work we deliver. Most projects start with one of these, not all of
-          them at once.
-        </p>
-        <div className="svc-build-grid">
-          {buildGroups.map((group) => (
-            <div key={group.id} id={group.legacyAnchor} className="svc-build-group">
-              <h3 className="svc-build-title">{group.title}</h3>
-              <ul className="svc-build-list">
-                {group.items.map((item) => (
-                  <li key={item}>
-                    <Check aria-hidden className="h-4 w-4 shrink-0" strokeWidth={2.25} />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </Container>
+    <section id="build" className="ccs-section ccs-svc-section">
+      <div className="ccs-inner">
+        <Head
+          label="03 · What we build"
+          title="Systems people can picture."
+          lead="Concrete examples of work we deliver. Most projects start with one of these."
+        />
+        <CcReveal>
+          <div className="ccs-cells ccs-svc-build">
+            {buildGroups.map((group, i) => (
+              <div
+                key={group.id}
+                id={group.legacyAnchor}
+                className="ccs-cell ccs-svc-cell ccs-svc-anchor"
+              >
+                <span className="ccs-num">{num(i)}</span>
+                <h3 className="ccs-svc-cell-title">{group.title}</h3>
+                <ul className="ccs-svc-list">
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </CcReveal>
+      </div>
     </section>
   );
 }
 
 function PlatformBand() {
-  const ref = useReveal<HTMLElement>();
   return (
-    <section
-      ref={ref}
-      id="platform"
-      className="svc-band svc-band-tinted section-reveal scroll-mt-[126px]"
-    >
-      <Container width="wide">
-        <Eyebrow className="mb-6">when one workflow isn&apos;t enough</Eyebrow>
-        <Heading size={2} as="h2" className="mb-4 max-w-3xl">
-          Give the business an operating layer.
-        </Heading>
-        <p className="mb-5 max-w-2xl text-base leading-relaxed text-white-secondary">
-          {commandCenterFraming}
-        </p>
-        <p className="mb-12 max-w-2xl text-base leading-relaxed text-white-muted">
-          {marketingPositioning.commandCenter.description}
-        </p>
-        <div className="svc-cc-strip">
-          {CATEGORY_META.map((category) => (
-            <div key={category.id} className="svc-cc-step">
-              <span className="svc-cc-glyph" aria-hidden>
-                {category.glyph}
-              </span>
-              <span className="svc-cc-label">{category.label}</span>
-              <span className="svc-cc-blurb">{category.blurb}</span>
-            </div>
-          ))}
-        </div>
-        <div className="svc-cc-actions">
-          <Link href="/command-center" data-cursor="link" className="svc-text-link">
-            <span>Explore the Command Center</span>
-            <ArrowUpRight className="h-4 w-4" />
+    <section id="platform" className="ccs-section ccs-svc-section">
+      <div className="ccs-inner">
+        <Head
+          label="04 · When one workflow is not enough"
+          title="Give the business an operating layer."
+          lead={commandCenterFraming}
+        />
+        <CcReveal>
+          <div className="ccs-cells ccs-svc-cells-5">
+            {CATEGORY_META.map((category, i) => (
+              <div key={category.id} className="ccs-cell ccs-svc-cell">
+                <span className="ccs-svc-cell-top">
+                  <span className="ccs-num">{num(i)}</span>
+                  <span className="ccs-svc-glyph" aria-hidden>
+                    {category.glyph}
+                  </span>
+                </span>
+                <h3 className="ccs-svc-cell-title">{category.label}</h3>
+                <p className="ccs-svc-cell-body">{category.blurb}</p>
+              </div>
+            ))}
+          </div>
+        </CcReveal>
+        <p className="ccs-svc-closing">{marketingPositioning.commandCenter.description}</p>
+        <div className="ccs-svc-links">
+          <Link href="/command-center" className="ccs-btn ccs-btn--primary">
+            Explore the Command Center
+            <ArrowRight aria-hidden />
           </Link>
-          <Link href="/demo/command-center" data-cursor="link" className="svc-text-link">
-            <span>Try the live demo</span>
-            <ArrowUpRight className="h-4 w-4" />
+          <Link href="/demo/command-center" className="ccs-btn ccs-btn--secondary">
+            Try the live demo
+            <ArrowRight aria-hidden />
           </Link>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }
 
 function StackBand() {
-  const ref = useReveal<HTMLElement>();
   return (
-    <section ref={ref} id="stack" className="svc-band section-reveal scroll-mt-[126px]">
-      <Container width="wide">
-        <Eyebrow className="mb-6">built around your tools</Eyebrow>
-        <Heading size={2} as="h2" className="mb-4 max-w-3xl">
-          We connect the business before we replace anything.
-        </Heading>
-        <p className="mb-12 max-w-2xl text-base leading-relaxed text-white-muted">
-          Most of what a business needs already exists somewhere in its stack. The first job is to
-          make those systems pass information to each other.
-        </p>
-        <div className="svc-stack-grid">
-          {integrationGroups.map((group) => (
-            <div key={group.title} className="svc-stack-row">
-              <h3 className="svc-stack-title">{group.title}</h3>
-              <p className="svc-stack-body">{group.body}</p>
-            </div>
-          ))}
-        </div>
-        <p className="svc-problem-closing">{integrationClosing}</p>
-      </Container>
+    <section id="stack" className="ccs-section ccs-svc-section">
+      <div className="ccs-inner">
+        <Head
+          label="05 · Built around your tools"
+          title="We connect the business before we replace anything."
+          lead="Most of what a business needs already exists somewhere in its stack. The first job is to make those systems pass information to each other."
+        />
+        <CcReveal>
+          <div className="ccs-cells ccs-svc-cells-5">
+            {integrationGroups.map((group, i) => (
+              <div key={group.title} className="ccs-cell ccs-svc-cell">
+                <span className="ccs-num">{num(i)}</span>
+                <h3 className="ccs-svc-cell-title">{group.title}</h3>
+                <p className="ccs-svc-cell-body">{group.body}</p>
+              </div>
+            ))}
+          </div>
+        </CcReveal>
+        <p className="ccs-svc-closing">{integrationClosing}</p>
+      </div>
     </section>
   );
 }
 
 function WorkBand() {
-  const ref = useReveal<HTMLElement>();
   const featured = featuredServiceWorkSlugs
     .map((slug) => workProjects.find((project) => project.slug === slug))
     .filter((project) => project && project.visibility === "public");
   return (
-    <section
-      ref={ref}
-      id="work"
-      className="svc-band svc-band-warm section-reveal scroll-mt-[126px]"
-    >
-      <Container width="wide">
-        <Eyebrow className="mb-6">selected work</Eyebrow>
-        <Heading size={2} as="h2" className="mb-12 max-w-3xl">
-          Real systems, running in real businesses.
-        </Heading>
-        <div className="svc-work-grid">
-          {featured.map((project) => {
+    <section id="work" className="ccs-section ccs-svc-section">
+      <div className="ccs-inner">
+        <Head label="06 · Selected work" title="Real systems, running in real businesses." />
+        <div className="ccs-svc-work-grid">
+          {featured.map((project, i) => {
             if (!project) return null;
             return (
-              <Link
-                key={project.slug}
-                href={`/work/${project.slug}`}
-                data-cursor="link"
-                className="svc-work-card"
-              >
-                <span className="svc-work-category">{project.category}</span>
-                <span className="svc-work-name">{project.name}</span>
-                <span className="svc-work-headline">{project.cardHeadline}</span>
-                <span className="svc-work-desc">{project.cardDescription}</span>
-                {project.proof && project.showProofOnCard !== false && (
-                  <span className="svc-work-proof">{project.proof}</span>
-                )}
-                <span className="svc-work-link">
-                  <span>Read the case</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </span>
-              </Link>
+              <CcReveal key={project.slug} delay={i * 90}>
+                <Link href={`/work/${project.slug}`} className="ccs-card ccs-svc-work">
+                  <span className="ccs-label">{project.category}</span>
+                  <span className="ccs-svc-cell-title">{project.name}</span>
+                  <span className="ccs-svc-cell-body">{project.cardHeadline}</span>
+                  <span className="ccs-svc-cell-body">{project.cardDescription}</span>
+                  {project.proof && project.showProofOnCard !== false && (
+                    <span className="ccs-svc-work-proof">{project.proof}</span>
+                  )}
+                  <span className="ccs-svc-work-link">
+                    Read the case
+                    <ArrowUpRight aria-hidden />
+                  </span>
+                </Link>
+              </CcReveal>
             );
           })}
         </div>
-        <div className="mt-10">
-          <Link href="/work" data-cursor="link" className="svc-text-link">
-            <span>See all work</span>
-            <ArrowUpRight className="h-4 w-4" />
+        <div className="ccs-svc-links">
+          <Link href="/work" className="ccs-btn ccs-btn--secondary">
+            See all work
+            <ArrowRight aria-hidden />
           </Link>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }
 
 function ShapesBand() {
-  const ref = useReveal<HTMLElement>();
   return (
-    <section ref={ref} id="shapes" className="svc-band section-reveal scroll-mt-[126px]">
-      <Container width="wide">
-        <Eyebrow className="mb-6">engagement shapes</Eyebrow>
-        <Heading size={2} as="h2" className="mb-12 max-w-3xl">
-          How the work gets scoped.
-        </Heading>
-        <div className="svc-shape-grid">
-          {engagementShapes.map((shape, index) => (
-            <div key={shape.title} className="svc-shape-card">
-              <p className="svc-shape-number">{String(index + 1).padStart(2, "0")}</p>
-              <h3 className="svc-shape-title">{shape.title}</h3>
-              <p className="svc-shape-body">{shape.body}</p>
-            </div>
+    <section id="shapes" className="ccs-section ccs-svc-section">
+      <div className="ccs-inner">
+        <Head label="07 · Engagement shapes" title="How the work gets scoped." />
+        <CcReveal>
+          <div className="ccs-cells ccs-svc-cells-4">
+            {engagementShapes.map((shape, i) => (
+              <div key={shape.title} className="ccs-cell ccs-svc-cell">
+                <span className="ccs-num">{num(i)}</span>
+                <h3 className="ccs-svc-cell-title">{shape.title}</h3>
+                <p className="ccs-svc-cell-body">{shape.body}</p>
+              </div>
+            ))}
+          </div>
+        </CcReveal>
+        <p className="ccs-svc-closing">{scopingPromise}</p>
+      </div>
+    </section>
+  );
+}
+
+/** The four steps light up in turn as each reaches the reading line; the rail fills behind them.
+ * Without script every step is simply lit. */
+function ProcessBand() {
+  const listRef = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const items = Array.from(list.children) as HTMLElement[];
+    items.forEach((item) => item.removeAttribute("data-lit"));
+    list.style.setProperty("--fill", "0");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            (entry.target as HTMLElement).dataset.lit = "";
+            observer.unobserve(entry.target);
+          }
+        }
+        const lit = items.filter((item) => "lit" in item.dataset).length;
+        list.style.setProperty("--fill", String(lit <= 1 ? 0 : (lit - 1) / (items.length - 1)));
+      },
+      { rootMargin: "0px 0px -35% 0px" },
+    );
+    items.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <section id="process" className="ccs-section ccs-svc-section">
+      <div className="ccs-inner">
+        <Head label="08 · The process" title="How an engagement works." />
+        <ol ref={listRef} className="ccs-svc-steps" style={{ ["--fill" as string]: 1 }}>
+          {STEPS.map((s, i) => (
+            <li key={s.t} className="ccs-svc-step" data-lit="">
+              <span className="ccs-svc-step-node">{num(i)}</span>
+              <div className="ccs-svc-step-copy">
+                <div className="ccs-svc-step-title">
+                  <h3 className="ccs-h3">{s.t}</h3>
+                  {s.system && (
+                    <span className="ccs-tag ccs-tag--done">
+                      <span className="ccs-mark ccs-mark--done" aria-hidden />
+                      {s.system}
+                    </span>
+                  )}
+                </div>
+                <p className="ccs-svc-step-body">{s.d}</p>
+              </div>
+            </li>
           ))}
-        </div>
-        <p className="svc-shape-promise">{scopingPromise}</p>
-      </Container>
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function ClosingBand() {
+  return (
+    <section className="ccs-section">
+      <div className="ccs-inner">
+        <CcReveal className="ccs-svc-close">
+          <div className="ccs-section-head" style={{ marginBottom: 0 }}>
+            <p className="ccs-label">Start</p>
+            <h2 className="ccs-h2">Not sure what you need?</h2>
+          </div>
+          <div className="ccs-svc-close-copy">
+            <p className="ccs-lead">
+              That is the point of the first session. Thirty minutes with the engineers who would do
+              the work. You leave with a written recommendation. Yours to keep either way.
+            </p>
+            <Link
+              href="/contact"
+              className="ccs-btn ccs-btn--primary"
+              data-booking-cta="services_closing"
+              onClick={() => trackConversion("Strategy Call CTA Clicked", { location: "services_closing" })}
+            >
+              Book a free strategy session
+              <ArrowRight aria-hidden />
+            </Link>
+            <ul className="ccs-svc-terms">
+              {["Free", "30 min", "You keep the written plan", "You talk to John"].map((t) => (
+                <li key={t} className="ccs-label">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </CcReveal>
+      </div>
     </section>
   );
 }
@@ -336,12 +392,10 @@ function ServicesQuickNav() {
   const [activeId, setActiveId] = useState<string>(SECTIONS[0]!.id);
   const quickNavRef = useRef<HTMLDivElement>(null);
 
-  // Scrollspy tracks the reading line rather than a zero-height observer
-  // window. The old observer could miss a section entirely on short mobile
-  // viewports, leaving the rail stale while the reader continued down-page.
+  // Scrollspy tracks the reading line so the rail never goes stale on short phones.
   useEffect(() => {
     let frame = 0;
-    const updateActiveSection = () => {
+    const update = () => {
       frame = 0;
       const readingLine = Math.max(144, window.innerHeight * 0.38);
       let nextId = SECTIONS[0]!.id;
@@ -351,21 +405,20 @@ function ServicesQuickNav() {
       }
       setActiveId((current) => (current === nextId ? current : nextId));
     };
-    const scheduleUpdate = () => {
-      if (!frame) frame = requestAnimationFrame(updateActiveSection);
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
     };
-    scheduleUpdate();
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     return () => {
       if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
   }, []);
 
-  // Keep the selected item centered inside the rail. Scrolling the rail
-  // directly never changes the document's vertical scroll position.
+  // Keep the selected item centered inside the rail without moving the page.
   useEffect(() => {
     const rail = quickNavRef.current;
     const activeLink = rail?.querySelector<HTMLElement>(`[data-section-id="${activeId}"]`);
@@ -375,24 +428,22 @@ function ServicesQuickNav() {
   }, [activeId]);
 
   return (
-    <nav className="services-subnav sticky z-[80]" aria-label="Services page sections">
-      <div ref={quickNavRef} className="services-subnav-rail page-shell">
-        {SECTIONS.map((section) => {
-          const isActive = activeId === section.id;
-          return (
+    <nav className="ccs-svc-nav" aria-label="Services page sections">
+      <div className="ccs-inner">
+        <div ref={quickNavRef} className="ccs-svc-nav-rail">
+          {SECTIONS.map((section, i) => (
             <a
               key={section.id}
               href={`#${section.id}`}
-              data-cursor="link"
               data-section-id={section.id}
               onClick={() => setActiveId(section.id)}
-              aria-current={isActive ? "location" : undefined}
-              className={`services-subnav-link ${isActive ? "is-active" : ""}`}
+              aria-current={activeId === section.id ? "location" : undefined}
             >
+              <span className="ccs-num">{num(i)}</span>
               {section.label}
             </a>
-          );
-        })}
+          ))}
+        </div>
       </div>
     </nav>
   );
@@ -400,53 +451,20 @@ function ServicesQuickNav() {
 
 export function ServicesPageContent() {
   return (
-    <>
-      <PublicHeroEntrance className="page-offset-roomy relative flex min-h-[88vh] items-center overflow-hidden pb-20">
-        <Container width="wide">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-            <div className="min-w-0">
-              <HeroEntranceItem step={1}>
-                <Eyebrow className="mb-7">services</Eyebrow>
-              </HeroEntranceItem>
-              <HeroEntranceItem step={2}>
-                <RevealHeading
-                  as="h1"
-                  className={HERO_HEADING}
-                  lead="We find the right AI solution,"
-                  accent="then build or run it."
-                  entrance="parent"
-                />
-              </HeroEntranceItem>
-              <HeroEntranceItem step={3}>
-                <p className="mt-7 max-w-xl text-lg leading-relaxed text-white-secondary">
-                  Strategy, custom systems, managed execution, training, and optimization. The work
-                  starts with how your business actually operates.
-                </p>
-              </HeroEntranceItem>
-              <HeroEntranceItem step={4}>
-                <div className="mt-9 flex items-center gap-6">
-                  <BookCallButton location="services_hero" />
-                  <Link
-                    href="#build"
-                    data-cursor="link"
-                    className="text-sm font-medium text-white-secondary underline-offset-4 transition-colors hover:text-[var(--fg)] hover:underline"
-                  >
-                    See what we build
-                  </Link>
-                </div>
-              </HeroEntranceItem>
-            </div>
+    <div className="ccs-skin">
+      <CcHero
+        id="services-hero"
+        eyebrow="Services"
+        lines={["We find the right AI solution,", "then build or run it."]}
+        sub="Strategy, custom systems, managed execution, training and optimization. The work starts with how your business actually operates."
+        primary={{ label: "Book a free strategy session", href: "/contact", track: "services_hero" }}
+        secondary={{ label: "See what we build", href: "#build" }}
+        titleFit={13.5}
+      >
+        <LiveWindow {...serviceLiveWindow} minRows={3} />
+      </CcHero>
 
-            <HeroEntranceItem step={3} className="relative min-w-0">
-              <ActivityStream {...serviceEngagementActivity} />
-            </HeroEntranceItem>
-          </div>
-        </Container>
-      </PublicHeroEntrance>
-
-      {/* Sticky section quick-nav. */}
       <ServicesQuickNav />
-
       <ProblemBand />
       <ModesBand />
       <BuildBand />
@@ -454,58 +472,8 @@ export function ServicesPageContent() {
       <StackBand />
       <WorkBand />
       <ShapesBand />
-
-      {/* process timeline — master language: numbered nodes + connector */}
-      <Section width="wide" className="bg-[var(--bg-section-warm)]">
-        <Eyebrow className="mb-6">the process</Eyebrow>
-        <Heading size={2} as="h2" className="mb-12 max-w-3xl">
-          How an engagement works
-        </Heading>
-        <div className="relative mx-auto max-w-2xl">
-          <div
-            className="absolute bottom-12 left-[18px] top-3 w-px bg-[color-mix(in_srgb,var(--fg)_40%,transparent)]"
-            aria-hidden
-          />
-          {STEPS.map((s, i) => (
-            <AnimateOnScroll
-              key={s.n}
-              delay={i * 0.08}
-              as="div"
-              className="relative mb-8 flex items-start gap-6 last:mb-0"
-            >
-              <span className="relative z-10 grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[var(--rule)] bg-bg-base font-mono text-xs font-semibold text-[var(--fg)]">
-                {s.n}
-              </span>
-              <div className="pt-1">
-                <h3 className="font-display text-xl font-semibold text-heading sm:text-2xl">
-                  {s.t}
-                </h3>
-                <p className="mt-1.5 max-w-md text-sm leading-relaxed text-white-muted">{s.d}</p>
-              </div>
-            </AnimateOnScroll>
-          ))}
-        </div>
-      </Section>
-
-      {/* closing CTA */}
-      <Section width="wide" divide>
-        <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
-          <div>
-            <Eyebrow className="mb-7">start</Eyebrow>
-            <Heading size={1} as="h2">
-              Not sure what you need?
-            </Heading>
-          </div>
-          <div className="flex flex-col gap-7">
-            <p className="text-lg leading-relaxed text-white-secondary">
-              That is the point of the first session. Thirty minutes with the engineers who would do
-              the work. You leave with a written recommendation. Yours to keep either way.
-            </p>
-            <BookCallButton location="services_closing" />
-            <CallTerms />
-          </div>
-        </div>
-      </Section>
-    </>
+      <ProcessBand />
+      <ClosingBand />
+    </div>
   );
 }

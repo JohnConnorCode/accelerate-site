@@ -1,242 +1,180 @@
 "use client";
 
-import { ChicagoHeadquarters } from "@/components/sections/ChicagoHeadquarters";
-
 import Image from "next/image";
-import { Rocket, TrendingUp, Handshake } from "lucide-react";
-import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
-import { HeroEntranceItem, PublicHeroEntrance } from "@/components/motion/PublicHeroEntrance";
-import {
-  Section,
-  Container,
-  Eyebrow,
-  Heading,
-  BookCallButton,
-  CallTerms,
-} from "@/components/v2/studio/primitives";
-import { RevealHeading } from "@/components/v2/studio/RevealHeading";
-import { HERO_HEADING } from "@/lib/type-recipes";
+import Link from "next/link";
+import { ChicagoHeadquarters } from "@/components/sections/ChicagoHeadquarters";
+import { CompanyCta } from "@/components/sections/CompanyCta";
+import { CcHero } from "@/components/cc-skin/CcHero";
+import { LiveWindow } from "@/components/cc-skin/LiveWindow";
+import { CcReveal } from "@/components/cc-skin/CcReveal";
 import { TEAM_MEMBERS } from "@/content/team";
-import { TeamPreviewStrip } from "@/components/team/TeamCard";
+import { aboutLiveWindow } from "@/content/company-page";
+import "@/components/cc-skin/pages/company.css";
 
 const VALUES = [
   {
-    icon: Rocket,
     title: "Start with the right problem",
     description:
       "We learn the operation before recommending a tool, workflow, agent, training program, or integrated system.",
   },
   {
-    icon: TrendingUp,
     title: "Build for the real business",
     description:
       "The work fits the tools, language, approvals, and people already in place, with documentation the team can use.",
   },
   {
-    icon: Handshake,
     title: "Stay through execution",
     description:
       "We can train the team, run the agreed work, measure what changes, and improve the solution after launch.",
   },
 ];
 
-const NARRATIVE = [
-  {
-    label: "the resume",
-    body: (
-      <p>
-        Twelve years building software companies. Products past a hundred thousand users, a venture
-        round, and a marketplace that still runs.
-      </p>
-    ),
-  },
-  {
-    label: "the real story",
-    body: (
-      <>
-        <p>
-          But resumes don&apos;t tell you much. What matters is why Accelerate exists. I have seen
-          up close how much revenue small businesses lose to slow follow-up, missed inquiries, and
-          websites that look fine but bring in nothing. It is not a theoretical problem to me.
-        </p>
-        <p>
-          So I built the systems those businesses actually needed, and they worked. Then other
-          owners started asking, &ldquo;Can you set that up for me too?&rdquo;
-        </p>
-      </>
-    ),
-  },
-  {
-    label: "the approach",
-    body: (
-      <>
-        <p>
-          We&apos;re not trying to be the biggest agency. We take on a limited number of clients so
-          we can actually operate alongside each one. When your AI agent gives a wrong answer at 11
-          PM, we fix it by morning. When your pipeline dips, we dig into the data before you even
-          notice.
-        </p>
-        <p className="font-medium text-white-primary">
-          This isn&apos;t a set-it-and-forget-it shop. We&apos;re on the hook after launch, which is
-          the only part that is hard.
-        </p>
-      </>
-    ),
-  },
-];
-
-function FounderCard() {
-  return (
-    <div className="border border-[color-mix(in_srgb,var(--fg)_14%,transparent)] p-7 text-center">
-      <div className="relative mx-auto mb-5 h-44 w-44 overflow-hidden bg-[var(--bg-subtle)]">
-        <Image
-          src="/images/john.jpg"
-          alt="John Connor, Founder of Accelerate"
-          width={176}
-          height={176}
-          className="h-full w-full object-cover"
-        />
-      </div>
-      <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-heading">
-        John Connor
-      </h2>
-      <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.18em] text-white-muted">
-        Founder
-      </p>
-      <p className="mt-3 text-sm leading-relaxed text-white-muted">
-        Tech builder. Business owner. Operator.
-      </p>
-    </div>
-  );
-}
-
 export function AboutPageContent() {
+  const preview = TEAM_MEMBERS.slice(0, 4);
   return (
-    <>
-      {/* hero — portrait-led split: the founder's face is the signature visual,
-          unique to this page (every other page leads with the ops console). */}
-      <PublicHeroEntrance className="page-offset-roomy relative overflow-hidden pb-24">
-        <Container width="wide">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-            <div className="min-w-0">
-              <HeroEntranceItem step={1}>
-                <Eyebrow className="mb-7">about accelerate</Eyebrow>
-              </HeroEntranceItem>
-              <HeroEntranceItem step={2}>
-                <RevealHeading
-                  as="h1"
-                  className={HERO_HEADING}
-                  lead="AI that fits the way"
-                  accent="your business already works."
-                  entrance="parent"
-                />
-              </HeroEntranceItem>
-              <HeroEntranceItem step={3}>
-                <p className="mt-7 max-w-xl text-lg leading-relaxed text-white-secondary">
-                  We combine strategy, engineering, and hands-on execution. We help a team decide
-                  where AI belongs, build the right custom solution, and stay involved until it
-                  works in the real operation.
-                </p>
-              </HeroEntranceItem>
-            </div>
-            <HeroEntranceItem step={3} className="mx-auto w-full max-w-sm">
-              <FounderCard />
-            </HeroEntranceItem>
-          </div>
-        </Container>
-      </PublicHeroEntrance>
+    <div className="ccs-skin">
+      <CcHero
+        id="about-hero"
+        layout="split"
+        eyebrow="About Accelerate"
+        lines={["AI that fits the way", "your business works."]}
+        sub="We combine strategy, engineering, and hands-on execution. We help a team decide where AI belongs, build the right custom solution, and stay involved until it works."
+        primary={{ label: "Book a free strategy session", href: "/contact", track: "about_hero" }}
+        secondary={{ label: "Meet the team", href: "/team" }}
+      >
+        <LiveWindow {...aboutLiveWindow} minRows={3} />
+      </CcHero>
 
-      {/* origin story — a focused reading column (the face already lives above) */}
-      <Section width="text" divide>
-        <Eyebrow className="mb-8">the origin story</Eyebrow>
-        <div className="flex flex-col gap-12">
-          {NARRATIVE.map((seg, i) => (
-            <AnimateOnScroll key={seg.label} delay={i * 0.06}>
-              <div className="border-l border-[color-mix(in_srgb,var(--fg)_18%,transparent)] pl-6">
-                <p className="mb-3 font-mono text-[10.5px] uppercase tracking-[0.22em] text-white-muted">
-                  {seg.label}
+      <section className="ccs-section" aria-labelledby="about-story">
+        <div className="ccs-inner">
+          <div className="ccs-company-grid ccs-company-grid--story">
+            <CcReveal>
+              <div className="ccs-section-head">
+                <p className="ccs-label">
+                  <span className="ccs-num">01</span> The origin story
                 </p>
-                <div className="flex flex-col gap-4 text-base leading-relaxed text-white-secondary">
-                  {seg.body}
-                </div>
+                <h2 id="about-story" className="ccs-h2">
+                  Why Accelerate exists.
+                </h2>
               </div>
-            </AnimateOnScroll>
-          ))}
-        </div>
-      </Section>
-
-      {/* mission — single statement card */}
-      <Section width="text" divide>
-        <AnimateOnScroll>
-          <div className="border border-[color-mix(in_srgb,var(--fg)_14%,transparent)] p-8 text-center sm:p-12">
-            <Eyebrow className="mb-6 inline-block">our mission</Eyebrow>
-            <p className="font-display text-2xl leading-relaxed text-white-primary sm:text-3xl">
-              Useful AI starts with understanding the work. We find where time is being consumed or
-              revenue is being missed, then choose the smallest solution that can make a meaningful
-              difference.
-            </p>
-          </div>
-        </AnimateOnScroll>
-      </Section>
-
-      {/* values — no fabricated metrics, just the principles */}
-      <Section width="wide" divide>
-        <Eyebrow className="mb-6">what we stand for</Eyebrow>
-        <Heading size={2} as="h2" className="mb-12 max-w-3xl">
-          Three principles, every project.
-        </Heading>
-        <div className="grid gap-5 sm:grid-cols-3">
-          {VALUES.map((v, i) => {
-            const Icon = v.icon;
-            return (
-              <AnimateOnScroll
-                key={v.title}
-                delay={i * 0.08}
-                as="div"
-                className="flex h-full flex-col gap-4 border border-[color-mix(in_srgb,var(--fg)_14%,transparent)] p-6"
-              >
-                <span className="grid h-11 w-11 place-items-center border border-[color-mix(in_srgb,var(--fg)_14%,transparent)]">
-                  <Icon className="h-5 w-5" strokeWidth={1.75} />
-                </span>
-                <h3 className="font-display text-xl font-bold tracking-[-0.01em] text-heading">
-                  {v.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-white-secondary">{v.description}</p>
-              </AnimateOnScroll>
-            );
-          })}
-        </div>
-      </Section>
-
-      {/* team preview — full page lives at /team */}
-      <Section width="wide" divide>
-        <Eyebrow className="mb-6">the team</Eyebrow>
-        <Heading size={2} as="h2" className="mb-12 max-w-3xl">
-          Operators and advisors behind the work.
-        </Heading>
-        <TeamPreviewStrip members={TEAM_MEMBERS} />
-      </Section>
-
-      {/* closing — master style */}
-      <Section width="wide" divide>
-        <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
-          <div>
-            <Eyebrow className="mb-7">start</Eyebrow>
-            <Heading size={1} as="h2">
-              Let&apos;s see if we&apos;re a fit.
-            </Heading>
-          </div>
-          <div className="flex flex-col gap-7">
-            <p className="text-lg leading-relaxed text-white-secondary">
-              Thirty minutes about how the business works, what the team wants to change, and where
-              AI or automation may be useful.
-            </p>
-            <BookCallButton location="about" />
-            <CallTerms />
+              <div className="ccs-company-body">
+                <p>
+                  Small businesses lose revenue to slow follow-up, missed inquiries, and websites
+                  that look fine but bring in nothing. I have seen that up close, and it is a real
+                  problem.
+                </p>
+                <p>
+                  So I built the systems those businesses needed, and they worked. Then other
+                  owners started asking, &ldquo;Can you set that up for me too?&rdquo;
+                </p>
+                <p>
+                  We take on a limited number of clients so we can operate alongside each one. When
+                  your AI agent gives a wrong answer at 11 PM, we fix it by morning. When your
+                  pipeline dips, we dig into the data before you notice.
+                </p>
+                <p>
+                  <strong>We are on the hook after launch, which is the part that is hard.</strong>
+                </p>
+              </div>
+            </CcReveal>
+            <CcReveal delay={80}>
+              <div className="ccs-card ccs-company-pad ccs-company-person">
+                <div className="ccs-company-photo">
+                  <Image
+                    src="/images/john.jpg"
+                    alt="John Connor, Founder of Accelerate"
+                    width={220}
+                    height={220}
+                  />
+                </div>
+                <p className="ccs-label">Founder</p>
+                <h3 className="ccs-company-name">John Connor</h3>
+                <p className="ccs-company-text">Tech builder. Business owner. Operator.</p>
+              </div>
+            </CcReveal>
           </div>
         </div>
-      </Section>
+      </section>
+
+      <section className="ccs-section" aria-labelledby="about-mission">
+        <div className="ccs-inner">
+          <CcReveal>
+            <div className="ccs-card ccs-card--rail ccs-company-pad">
+              <p className="ccs-label">Our mission</p>
+              <h2 id="about-mission" className="ccs-h3" style={{ marginTop: 12, maxWidth: "36ch" }}>
+                Useful AI starts with understanding the work.
+              </h2>
+              <p className="ccs-lead" style={{ marginTop: 16 }}>
+                We find where time is being consumed or revenue is being missed, then choose the
+                smallest solution that can make a meaningful difference.
+              </p>
+            </div>
+          </CcReveal>
+        </div>
+      </section>
+
+      <section className="ccs-section" aria-labelledby="about-values">
+        <div className="ccs-inner">
+          <div className="ccs-section-head">
+            <p className="ccs-label">What we stand for</p>
+            <h2 id="about-values" className="ccs-h2">
+              Three principles, every project.
+            </h2>
+          </div>
+          <CcReveal>
+            <div className="ccs-cells">
+              {VALUES.map((v, i) => (
+                <div key={v.title} className="ccs-cell">
+                  <span className="ccs-num">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="ccs-h3">{v.title}</h3>
+                  <p className="ccs-company-text">{v.description}</p>
+                </div>
+              ))}
+            </div>
+          </CcReveal>
+        </div>
+      </section>
+
+      <section className="ccs-section" aria-labelledby="about-team">
+        <div className="ccs-inner">
+          <div className="ccs-section-head">
+            <p className="ccs-label">The team</p>
+            <h2 id="about-team" className="ccs-h2">
+              Operators and advisors behind the work.
+            </h2>
+          </div>
+          <div className="ccs-company-people ccs-company-people--4">
+            {preview.map((m, i) => (
+              <CcReveal key={m.slug} delay={i * 60}>
+                <Link
+                  href={`/team/${m.slug}`}
+                  className="ccs-card ccs-company-person-card"
+                  aria-label={`${m.name}, ${m.role}`}
+                >
+                  <span className="ccs-company-photo">
+                    <Image src={m.image} alt="" width={240} height={240} />
+                  </span>
+                  <span className="ccs-company-name" style={{ fontSize: "1.125rem" }}>
+                    {m.name}
+                  </span>
+                  <span className="ccs-label">{m.role}</span>
+                </Link>
+              </CcReveal>
+            ))}
+          </div>
+          <Link href="/team" className="ccs-company-link">
+            Meet the whole team
+          </Link>
+        </div>
+      </section>
+
+      <CompanyCta
+        label="Start"
+        heading="Let's see if we fit."
+        body="Thirty minutes about how the business works, what the team wants to change, and where AI or automation may be useful."
+        track="about"
+      />
       <ChicagoHeadquarters />
-    </>
+    </div>
   );
 }

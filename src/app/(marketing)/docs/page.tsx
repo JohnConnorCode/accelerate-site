@@ -8,7 +8,11 @@ import { RecipeCards } from "@/components/command-center/WorkflowRecipes";
 import { DocsFigure } from "@/components/docs/DocsFigure";
 import { DocsSectionIcon } from "@/components/docs/docs-section-icon";
 import { seoMetadata } from "@/lib/og";
+import { LiveWindow } from "@/components/cc-skin/LiveWindow";
+import { docsLiveWindow } from "@/content/company-page";
 import styles from "@/components/docs/docs.module.css";
+import "@/components/cc-skin/cc-skin.css";
+import "@/components/cc-skin/pages/company.css";
 
 export const metadata: Metadata = seoMetadata({
   title: "Documentation",
@@ -19,9 +23,9 @@ export const metadata: Metadata = seoMetadata({
 
 export default function DocsLandingPage() {
   return (
-    <div className={styles.landing}>
+    <div className={`ccs-skin ${styles.landing}`}>
       <header className={styles.landingHero}>
-        <p className="label">Documentation</p>
+        <p className="ccs-label">Documentation</p>
         <h1 className={styles.landingTitle}>
           Run customer operations.
           <br />
@@ -32,9 +36,12 @@ export default function DocsLandingPage() {
           Center. Learn a practical workflow, connect your business and adapt the platform with a
           coding agent.
         </p>
+        <div className="ccs-company-docs-window">
+          <LiveWindow {...docsLiveWindow} minRows={3} />
+        </div>
       </header>
       <div className={styles.pathGrid}>
-        <section className={styles.pathCard} aria-labelledby="run-business">
+        <section className={`${styles.pathCard} ccs-company-docs-card`} aria-labelledby="run-business">
           <p className="label">Business users</p>
           <h2 id="run-business" className="my-3 font-display text-2xl font-medium">
             Run your business
@@ -52,7 +59,7 @@ export default function DocsLandingPage() {
             </Link>
           </div>
         </section>
-        <section className={styles.pathCard} aria-labelledby="build-platform">
+        <section className={`${styles.pathCard} ccs-company-docs-card`} aria-labelledby="build-platform">
           <p className="label">Builders and agencies</p>
           <h2 id="build-platform" className="my-3 font-display text-2xl font-medium">
             Build business apps
