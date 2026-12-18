@@ -33,7 +33,16 @@ export function marketingSiteOrigin() {
   return process.env.MARKETING_SITE_ORIGIN?.replace(/\/$/, "") || undefined;
 }
 
-/** True when a pathname is one of the pages the marketing project serves. */
+/**
+ * True when a pathname is one of the pages the marketing project serves. Router prefetches can
+ * arrive rewritten to a page's prerendered segment file (`/services.segments/_tree.segment.rsc`,
+ * `/index.segments/...` for the home page) or its `.rsc` file, so those map back to the page.
+ */
 export function isMarketingPath(pathname: string) {
-  return patterns.some((pattern) => pattern.test(pathname));
+  const page =
+    pathname
+      .replace(/\.segments\/.*$/, "")
+      .replace(/\.rsc$/, "")
+      .replace(/^\/index$/, "/") || "/";
+  return patterns.some((pattern) => pattern.test(page));
 }
