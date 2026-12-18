@@ -9,6 +9,11 @@ export const commandCenterLiveWindow = {
   scenes: [
     {
       tab: "Today",
+      message: {
+        from: "Dana Reyes",
+        via: "Website form · 8:02 am",
+        text: "We had some shingles come off in the storm. Can someone take a look this week?",
+      },
       rows: [
         { label: "8:02", text: "Dana Reyes asked for a roof inspection", by: "system", meta: "Logged" },
         { label: "8:03", text: "Request qualified and a time proposed", by: "system", meta: "Ready" },
@@ -23,6 +28,11 @@ export const commandCenterLiveWindow = {
     },
     {
       tab: "Customers",
+      message: {
+        from: "Office",
+        via: "Note on Dana's record · 10:15 am",
+        text: "Dana opened the estimate twice but hasn't replied. Worth a nudge?",
+      },
       rows: [
         { label: "Note", text: "Dana Reyes opened the estimate twice", by: "system", meta: "Seen" },
         { label: "Task", text: "Follow-up drafted after three quiet days", by: "system", meta: "Drafted" },
@@ -37,6 +47,11 @@ export const commandCenterLiveWindow = {
     },
     {
       tab: "Billing",
+      message: {
+        from: "Luis Ortega",
+        via: "Text from the crew · 3:40 pm",
+        text: "Roof repair at 22 Elm is done. Photos are in the job.",
+      },
       rows: [
         { label: "Job", text: "Roof repair marked complete by the crew", by: "person", meta: "Done" },
         { label: "#1038", text: "Invoice prepared from the signed estimate", by: "system", meta: "Prepared" },
@@ -51,8 +66,12 @@ export const commandCenterLiveWindow = {
     },
     {
       tab: "Ask AI",
+      message: {
+        from: "You",
+        via: "Asked in Command Center · Friday 9:00 am",
+        text: "Which customers have gone quiet this week?",
+      },
       rows: [
-        { label: "Ask", text: "Which customers have gone quiet this week?", by: "person" },
         { label: "Found", text: "Four customers, each linked to its record", by: "system", meta: "Found" },
         { label: "Plan", text: "Four replies and four follow-up tasks proposed", by: "system", meta: "Proposed" },
       ],

@@ -1,17 +1,21 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { CapabilityCatalog } from "@/components/command-center/CapabilityCatalog";
-import { CommandCenterNav } from "@/components/command-center/CommandCenterNav";
-import { BusinessAreaCards } from "@/components/command-center/BusinessAreaCards";
-import { ClientLifecycle } from "@/components/command-center/ClientLifecycle";
-import { WorkflowShowcase } from "@/components/command-center/WorkflowShowcase";
-import { RecipeCards } from "@/components/command-center/WorkflowRecipes";
+import {
+  ArrowRight,
+  Code2,
+  FileText,
+  Megaphone,
+  MessagesSquare,
+  Receipt,
+  Sparkles,
+  Target,
+  Truck,
+  Github,
+  type LucideIcon,
+} from "lucide-react";
 import { ProductSlider } from "@/components/media/ProductSlider";
-import { ActivityStream } from "@/components/ui/ActivityStream";
-import { commandCenterActivity } from "@/content/home-activity";
 import { PRODUCT_SCREENSHOTS } from "@/content/product-screenshots";
-import { commandCenterPositioning } from "@/content/command-center-business";
-import { workflowRecipes } from "@/content/workflow-recipes";
+import { businessAreas, commandCenterPositioning } from "@/content/command-center-business";
+import type { BusinessAreaId } from "@/content/command-center-contract";
 import { productFaqs } from "@/content/command-center-faq";
 import { CcHero } from "@/components/cc-skin/CcHero";
 import { CcPrimaryLink } from "@/components/cc-skin/CcPrimaryLink";
@@ -20,25 +24,65 @@ import { LiveWindow } from "@/components/cc-skin/LiveWindow";
 import { commandCenterLiveWindow } from "@/content/command-center-live";
 import "@/components/cc-skin/pages/product.css";
 
-function Head({ label, title, lead, num }: { label?: string; title: string; lead?: string; num?: string }) {
+const areaIcons: Record<BusinessAreaId, LucideIcon> = {
+  "customer-context": MessagesSquare,
+  sales: Target,
+  delivery: Truck,
+  billing: Receipt,
+  marketing: Megaphone,
+  "custom-apps": Code2,
+};
+
+/** How one roofing job moves through the system. People and configured workflows do these steps. */
+const steps = [
+  {
+    title: "An inquiry arrives",
+    detail: "The request, the customer and where it came from land in one record.",
+  },
+  {
+    title: "The offer goes out",
+    detail: "Command Center prepares the reply and the inspection offer for your OK.",
+  },
+  {
+    title: "The crew gets the job",
+    detail: "A won job becomes a scheduled visit with its notes and tasks attached.",
+  },
+  {
+    title: "The invoice follows",
+    detail: "Billing is prepared from the signed estimate, with reminders set.",
+  },
+  {
+    title: "Nothing slips",
+    detail: "Quiet customers and late invoices come back with a drafted next step.",
+  },
+];
+
+function Head({
+  label,
+  title,
+  lead,
+  center,
+}: {
+  label: string;
+  title: string;
+  lead?: string;
+  center?: boolean;
+}) {
   return (
-    <div className="ccs-section-head">
-      {label ? (
-        <p className="ccs-label">
-          {num ? <span className="ccs-num">{num} </span> : null}
-          {label}
-        </p>
-      ) : null}
-      <h2 className="ccs-h2">{title}</h2>
-      {lead ? <p className="ccs-lead">{lead}</p> : null}
-    </div>
+    <CcReveal>
+      <div className={`ccs-section-head${center ? " ccs-section-head--center" : ""}`}>
+        <p className="ccs-label ccs-label--accent">{label}</p>
+        <h2 className="ccs-h2">{title}</h2>
+        {lead ? <p className="ccs-lead">{lead}</p> : null}
+      </div>
+    </CcReveal>
   );
 }
 
 function More({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link href={href} className="ccs-product-link">
-      {children} <ArrowRight size={14} aria-hidden="true" />
+      {children} <ArrowRight size={15} aria-hidden="true" />
     </Link>
   );
 }
@@ -48,239 +92,207 @@ export function CommandCenterPageContent() {
     <div className="ccs-skin">
       <CcHero
         id="top"
-        eyebrow={`Command Center · ${commandCenterPositioning.category}`}
+        eyebrow="Command Center"
         lines={["Run your business.", "Build what it needs."]}
         sub={commandCenterPositioning.description}
         primary={{ label: "Book a free strategy session", href: "/contact", track: "command_center_hero" }}
         secondary={{
-          label: "Run a business workflow",
+          label: "Try the live demo",
           href: "/demo/command-center/northline-roofing/today?workflow=client",
         }}
         titleFit={12}
       >
-        <div id="demo">
-          <div className="ccs-product-frame">
-            <div className="ccs-product-bar" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <span className="ccs-label">Command Center</span>
-            </div>
-            <ProductSlider slides={PRODUCT_SCREENSHOTS} groupLabel="Command Center screens" />
-          </div>
-          <div className="ccs-product-foot">
-            <span>The actual interface with fictional business data. Enlarge a screen to inspect it.</span>
-            <More href="/demo/command-center">Explore all six demo businesses</More>
-            <More href="/open-source">Build on the platform</More>
-          </div>
-          <p className="ccs-product-note" style={{ margin: "12px auto 0", textAlign: "center" }}>
-            Explore fictional records without an account. Self-host the MIT-licensed source, or have
-            Accelerate implement it with your team.
-          </p>
-        </div>
+        <LiveWindow {...commandCenterLiveWindow} minRows={3} />
       </CcHero>
 
-      <section className="ccs-section" id="live">
-        <div className="ccs-inner ccs-product-split">
+      <section className="ccs-section" id="surface">
+        <div className="ccs-inner">
+          <Head
+            center
+            label="One system"
+            title="Every part of the business, in one place."
+            lead="Customers, sales, delivery, billing and marketing share the same records, so the next person (or the AI) always has the full picture."
+          />
+          <div className="ccs-product-grid ccs-product-grid--3">
+            {businessAreas.map((area, index) => {
+              const Icon = areaIcons[area.id];
+              return (
+                <CcReveal key={area.id} delay={(index % 3) * 80}>
+                  <article className="ccs-card ccs-product-card">
+                    <span className="ccs-product-card-icon" aria-hidden="true">
+                      <Icon />
+                    </span>
+                    <h3 className="ccs-h3">{area.title}</h3>
+                    <p>{area.headline}</p>
+                    <p className="ccs-product-outcome">{area.outcome}</p>
+                    <More href={area.guideHref}>How it works</More>
+                  </article>
+                </CcReveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="ccs-section ccs-section--band" id="demo">
+        <div className="ccs-inner">
+          <Head
+            center
+            label="The real interface"
+            title="See exactly what your team will use."
+            lead="These are the actual screens, filled with a fictional roofing business. Enlarge any screen to look closer."
+          />
           <CcReveal>
-            <div className="ccs-section-head" style={{ marginBottom: 0 }}>
-              <p className="ccs-label">
-                <span className="ccs-num">01 </span>A day in the product
-              </p>
-              <h2 className="ccs-h2">Watch it do the work.</h2>
-              <p className="ccs-lead">
-                Command Center prepares the next step. You approve it with one tap. Pick a tab, or
-                press the button.
-              </p>
+            <div className="ccs-product-frame">
+              <div className="ccs-product-bar">
+                Command Center <span>Northline Roofing, an example business</span>
+              </div>
+              <ProductSlider slides={PRODUCT_SCREENSHOTS} groupLabel="Command Center screens" />
             </div>
           </CcReveal>
-          <CcReveal delay={120}>
-            <LiveWindow {...commandCenterLiveWindow} minRows={3} />
-          </CcReveal>
+          <div className="ccs-product-foot">
+            <More href="/demo/command-center">Explore six example businesses</More>
+            <More href="/command-center/features">See every feature</More>
+          </div>
         </div>
       </section>
 
       <section className="ccs-section" id="how">
         <div className="ccs-inner">
+          <Head
+            label="How work moves"
+            title="From the first inquiry to the paid invoice."
+            lead="Follow one roofing job. Each step hands the next one everything it needs."
+          />
           <CcReveal>
-            <Head
-              num="02"
-              label="How it works"
-              title="From the first inquiry to delivery and billing."
-              lead="A roofing customer asks for an inspection. The office qualifies the request, prepares the offer, hands the won job to the crew and invoices the customer. Command Center keeps the records and next steps available across that work."
-            />
+            <ol className="ccs-product-steps">
+              {steps.map((item, index) => (
+                <li key={item.title} className="ccs-product-step">
+                  <span className="ccs-product-step-num" aria-hidden="true">
+                    {index + 1}
+                  </span>
+                  <h3>{item.title}</h3>
+                  <p>{item.detail}</p>
+                </li>
+              ))}
+            </ol>
           </CcReveal>
-          <div className="ccs-product-stack ccs-product-embed">
-            <div style={{ maxWidth: 768 }}>
-              <ActivityStream {...commandCenterActivity} />
-            </div>
-            <ClientLifecycle />
-            <p className="ccs-product-note">
-              People and configured workflows perform these steps. The demo simulates business
-              effects; each connection has its own setup.
-            </p>
-            <div>
-              <More href="/docs/recipes/customer-kickoff">See a practical handoff recipe</More>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="ccs-section" id="surface">
-        <div className="ccs-inner">
-          <CcReveal>
-            <Head
-              num="03"
-              label="Business capabilities"
-              title="Find the tools for the work your team does."
-            />
-          </CcReveal>
-          <div className="ccs-product-embed">
-            <BusinessAreaCards />
-          </div>
+          <p className="ccs-product-note" style={{ marginTop: 40 }}>
+            People and configured workflows perform these steps. The demo simulates business effects;
+            each connection has its own setup.
+          </p>
         </div>
       </section>
 
       <section className="ccs-section" id="built">
         <div className="ccs-inner">
-          <CcReveal>
-            <Head
-              num="04"
-              label="A foundation for your own Apps"
-              title="Build the process that makes your business different."
-              lead="A coding agent can add a report, workflow or dedicated App using the customer records and business services already here. Your team defines the job; the extension supplies the fields, rules and interface it needs."
-            />
-          </CcReveal>
-          <div className="ccs-product-grid">
+          <Head
+            label="Make it yours"
+            title="Shaped around the way your business works."
+            lead="Start with what is here, then add the reports, workflows and apps that make your business different."
+          />
+          <div className="ccs-product-grid ccs-product-grid--3">
             <CcReveal>
-              <article className="ccs-card ccs-card--rail ccs-product-card" style={{ height: "100%" }}>
-                <h3 className="ccs-h3">Reuse the common business infrastructure</h3>
+              <article className="ccs-card ccs-product-card">
+                <span className="ccs-product-card-icon" aria-hidden="true">
+                  <Sparkles />
+                </span>
+                <h3 className="ccs-h3">AI that knows the business</h3>
                 <p>
-                  Customer identity, workspace access, conversations, tasks, AI tools and action
-                  history give each new App a useful starting point. People and connected
-                  assistants use the same supported services.
+                  Ask about a customer, prepare a reply, or chase an unpaid invoice. AI works from
+                  your records, and every proposal links back to its source.
                 </p>
-                <More href="/docs/extend/apps">Understand App design</More>
+                <More href="/docs/intelligence/workspace">Working with AI</More>
               </article>
             </CcReveal>
-            <CcReveal delay={100}>
-              <article className="ccs-card ccs-card--rail ccs-product-card" style={{ height: "100%" }}>
-                <h3 className="ccs-h3">Make a useful first change</h3>
+            <CcReveal delay={80}>
+              <article className="ccs-card ccs-product-card">
+                <span className="ccs-product-card-icon" aria-hidden="true">
+                  <Code2 />
+                </span>
+                <h3 className="ccs-h3">Your own apps</h3>
                 <p>
-                  Adapt Pipeline follow-up to flag opportunities after three quiet days. Run the
-                  report against fixed fictional records and see the difference before connecting
-                  customer data.
+                  Add a report, workflow or dedicated app on top of the customer records and services
+                  already here. Today this uses the source code and a coding agent.
                 </p>
-                <More href="/docs/extend/first-change">Build your first adaptation</More>
+                <More href="/docs/extend/apps">How apps are built</More>
+              </article>
+            </CcReveal>
+            <CcReveal delay={160}>
+              <article className="ccs-card ccs-product-card">
+                <span className="ccs-product-card-icon" aria-hidden="true">
+                  <Github />
+                </span>
+                <h3 className="ccs-h3">Open source, yours to run</h3>
+                <p>
+                  The platform is MIT-licensed. Run it yourself, or have Accelerate set it up, connect
+                  your tools and train your team.
+                </p>
+                <More href="/open-source">The open-source foundation</More>
               </article>
             </CcReveal>
           </div>
-          <p className="ccs-product-note" style={{ marginTop: 20 }}>
-            Custom Apps use the source repository and an external coding agent today.
-            General-purpose App creation inside Command Center remains planned.
-          </p>
-        </div>
-      </section>
-
-      <section className="ccs-section">
-        <div className="ccs-inner">
-          <CcReveal>
-            <Head
-              num="05"
-              label="AI in the business workflow"
-              title="Give the assistant a useful job and the context to do it."
-              lead="Ask about a customer, prepare a reply and follow-up task, turn a won engagement into onboarding work, or investigate an outstanding invoice. AI uses the available records and registered business operations. Exact proposals, source links and results remain accessible where the work happens."
-            />
-          </CcReveal>
-          <div className="ccs-product-embed">
-            <WorkflowShowcase />
+          <div className="ccs-product-links">
+            <More href="/docs/recipes">Browse workflow recipes</More>
+            <More href="/command-center/compare">How it compares to other tools</More>
           </div>
-          <div style={{ marginTop: 20 }}>
-            <More href="/docs/intelligence/workspace">Learn how to work with AI</More>
-          </div>
-        </div>
-      </section>
-
-      <section className="ccs-section" id="recipes">
-        <div className="ccs-inner">
-          <CcReveal>
-            <Head num="06" label="Recipes" title="Start with a workflow close to your own." />
-          </CcReveal>
-          <div className="ccs-product-embed">
-            <RecipeCards
-              recipes={workflowRecipes.filter((recipe) =>
-                ["roofing-inquiry", "engagement-onboarding", "invoice-follow-up"].includes(recipe.id),
-              )}
-            />
-          </div>
-          <div style={{ marginTop: 20 }}>
-            <More href="/docs/recipes">Browse the workflow recipes</More>
-          </div>
-        </div>
-      </section>
-
-      <section className="ccs-section" id="capabilities">
-        <div className="ccs-inner">
-          <CcReveal>
-            <Head num="07" label="Reference" title="Find a specific capability." />
-          </CcReveal>
-          <details className="ccs-product-ref">
-            <summary>Open the searchable reference</summary>
-            <div className="ccs-product-embed">
-              <CapabilityCatalog />
-            </div>
-          </details>
         </div>
       </section>
 
       <section className="ccs-section" id="who">
         <div className="ccs-inner">
-          <CcReveal>
-            <Head num="08" label="Where to start" title="Choose your starting path." />
-          </CcReveal>
+          <Head label="Where to start" title="Two ways in." />
           <div className="ccs-product-grid">
             <CcReveal>
-              <article className="ccs-card ccs-product-card" style={{ height: "100%" }}>
-                <p className="ccs-label">For business teams</p>
-                <h3 className="ccs-h3">Run an operation your team can follow.</h3>
+              <article className="ccs-card ccs-product-card">
+                <span className="ccs-product-card-icon" aria-hidden="true">
+                  <FileText />
+                </span>
+                <h3 className="ccs-h3">For business owners</h3>
                 <p>
-                  Start with a useful workflow and the connections it needs. Accelerate can
-                  configure, extend and implement the platform, train your team and support the
-                  agreed operation.
+                  Start with one useful workflow and the connections it needs. We configure it, train
+                  your team and support it. Scope, costs and responsibilities are agreed up front.
                 </p>
-                <p>Scope, costs, responsibilities and handoff are agreed before implementation.</p>
+                <More href="/contact">Book a free strategy session</More>
                 <More href="/docs/start/business-owners">Plan your first workflow</More>
-                <More href="/contact">Discuss an implementation</More>
               </article>
             </CcReveal>
-            <CcReveal delay={100}>
-              <article className="ccs-card ccs-product-card" style={{ height: "100%" }}>
-                <p className="ccs-label">For builders and agencies</p>
-                <h3 className="ccs-h3">Build business software from a working base.</h3>
+            <CcReveal delay={80}>
+              <article className="ccs-card ccs-product-card">
+                <span className="ccs-product-card-icon" aria-hidden="true">
+                  <Code2 />
+                </span>
+                <h3 className="ccs-h3">For builders and agencies</h3>
                 <p>
-                  Run the source, adapt existing capabilities and create client Apps using shared
-                  records and services. You control your deployment and can keep building around
-                  the business.
+                  Run the source with fictional data, adapt what is there and build client apps on
+                  shared records and services. Connect a real workspace when you are ready.
                 </p>
-                <p>Start locally with fictional data, then connect a workspace you control.</p>
-                <More href="/docs/extend/first-change">Make your first useful change</More>
-                <More href="/open-source">Explore the open-source foundation</More>
+                <More href="/docs/extend/first-change">Make your first change</More>
+                <More href="/open-source">Get the source</More>
               </article>
             </CcReveal>
-          </div>
-          <div style={{ marginTop: 24 }}>
-            <More href="/command-center/compare">
-              When to choose Command Center, and when another product fits
-            </More>
           </div>
         </div>
       </section>
 
-      <section className="ccs-section" id="faq">
-        <div className="ccs-inner">
-          <CcReveal>
-            <Head num="09" label="FAQ" title="Questions about the platform." />
-          </CcReveal>
+      <section className="ccs-section ccs-section--band" id="faq">
+        <div className="ccs-inner ccs-product-qa">
+          <div className="ccs-product-qa-head">
+            <p className="ccs-label ccs-label--accent">Questions</p>
+            <h2 className="ccs-h2" style={{ marginTop: 14 }}>
+              What people ask about Command Center.
+            </h2>
+            <p className="ccs-lead">
+              Anything else, ask us in a free 30-minute session. You leave with a written plan.
+            </p>
+            <div className="ccs-product-actions">
+              <CcPrimaryLink
+                label="Book a free strategy session"
+                href="/contact"
+                track="command_center_faq"
+              />
+            </div>
+          </div>
           <div>
             {productFaqs.map((faq) => (
               <details className="ccs-product-faq" key={faq.question}>
@@ -289,16 +301,8 @@ export function CommandCenterPageContent() {
               </details>
             ))}
           </div>
-          <div className="ccs-product-actions">
-            <CcPrimaryLink
-              label="Book a free strategy session"
-              href="/contact"
-              track="command_center_faq"
-            />
-          </div>
         </div>
       </section>
-      <CommandCenterNav />
     </div>
   );
 }

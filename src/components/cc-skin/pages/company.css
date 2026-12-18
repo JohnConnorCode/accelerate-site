@@ -48,7 +48,7 @@
   max-width: 220px;
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: 3px;
+  border-radius: 16px;
   background: var(--ccs-subtle);
   margin-bottom: 16px;
 }
@@ -106,10 +106,8 @@
   gap: 8px;
   min-height: 44px;
   color: var(--ccs-ink);
-  font-family: var(--ccs-mono);
+  font-family: var(--body);
   font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   text-decoration: none;
 }
 .ccs-skin .ccs-company-link:hover {
@@ -156,10 +154,8 @@
   padding: 0;
   list-style: none;
   color: var(--ccs-soft);
-  font-family: var(--ccs-mono);
+  font-family: var(--body);
   font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 /* Forms */
 .ccs-skin .ccs-company-form {
@@ -181,7 +177,7 @@
   min-height: 64px;
   padding: 12px 8px;
   border: 0;
-  border-radius: 3px;
+  border-radius: 16px;
   background: var(--ccs-surface);
   color: var(--ccs-muted);
   font: inherit;
@@ -210,7 +206,7 @@
   font-size: 0.875rem;
 }
 .ccs-skin details.ccs-company-details {
-  border-radius: 3px;
+  border-radius: 16px;
   padding: 0 16px;
   box-shadow: 0 0 0 1px var(--ccs-hairline);
 }
@@ -276,5 +272,5 @@
   }
 }
 .ccs-skin .ccs-company-docs-card {
-  border-radius: 3px;
+  border-radius: 16px;
 }

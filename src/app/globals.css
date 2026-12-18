@@ -590,6 +590,39 @@ a.tag:active {
 .btn:active .arw {
   transform: translateX(5px);
 }
+/* Calm buttons (2026-12-11): one sans in sentence case, a soft pill, and a quiet darken on hover in
+   place of the old mono capitals and sliding fill. */
+.btn {
+  gap: 10px;
+  border-radius: 999px;
+  padding: 14px 24px;
+  font-family: var(--body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-transform: none;
+  box-shadow: none;
+  transition:
+    transform 0.22s var(--spring),
+    background-color 0.15s ease;
+}
+.btn::before {
+  display: none;
+}
+.btn:hover,
+.btn:active {
+  color: var(--bg);
+  background: color-mix(in srgb, var(--fg) 84%, var(--bg));
+}
+.btn-sm {
+  padding: 10px 18px;
+  font-size: 0.875rem;
+}
+.btn-lg {
+  padding: 16px 28px;
+  font-size: 1rem;
+}
 .btn,
 .site-header button,
 .site-header a,
@@ -641,6 +674,16 @@ a.tag:active {
 .btn-ghost:active {
   color: var(--bg);
 }
+.btn-inv:hover,
+.btn-inv:active {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--bg) 90%, var(--fg));
+}
+.btn-ghost:hover,
+.btn-ghost:active {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--surface-bg) 88%, var(--fg));
+}
 .ink-panel .btn-ghost {
   color: var(--panel-fg);
 }
@@ -649,7 +692,8 @@ a.tag:active {
 }
 .ink-panel .btn-ghost:hover,
 .ink-panel .btn-ghost:active {
-  color: var(--panel);
+  color: var(--panel-fg);
+  background: color-mix(in srgb, var(--panel-fg) 12%, transparent);
 }
 
 /* ─── Scroll-reveal primitives (rAF/IO-driven; see useReveal) ───

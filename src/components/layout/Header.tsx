@@ -81,6 +81,8 @@ export function Header({
     isActive(link.href) || (link.children?.some((child) => isActive(child.href)) ?? false);
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 8);
+    // A page restored or linked mid-scroll starts solid, without waiting for the next scroll.
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);

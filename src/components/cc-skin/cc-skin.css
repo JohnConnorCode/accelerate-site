@@ -1,28 +1,39 @@
-/* The Command Center skin for public pages: the homepage's look as a kit any
-   marketing page can wear. Wrap a page in .ccs-skin and compose CcHero, LiveWindow and the classes
-   below. Gold marks only what the system did; ink is everything else; geometry is square (2-4px);
-   labels are mono capitals. Every motion is transform or opacity, and everything is visible without
-   script and under reduced motion.
-   brand-system: allow (public Command Center skin, gold accent exploration with the draft homepage) */
+/* The public-page kit: the homepage's look as parts any marketing page can wear. Wrap a page in
+   .ccs-skin and compose CcHero, LiveWindow and the classes below.
+   The language is calm and editorial: one sans for every label (sentence case, never tracked
+   capitals), soft geometry (12-20px), white surfaces on warm paper with a quiet border, no ambient
+   grids or glows. Gold is punctuation: it marks only what the system finished. Every motion is
+   transform or opacity, and everything is visible without script and under reduced motion.
+   brand-system: allow (public page kit, gold accent with the homepage) */
 
 .ccs-skin {
   --ccs-ink: var(--ink);
   --ccs-muted: var(--mid);
   --ccs-soft: var(--soft);
-  --ccs-canvas: var(--paper);
+  --ccs-canvas: #f7f6f2;
   --ccs-surface: #ffffff;
-  --ccs-subtle: #f2f2ee;
-  --ccs-accent: #9a6f14;
-  --ccs-accent-fill: #c9a03f;
-  --ccs-accent-soft: color-mix(in srgb, #c9a03f 16%, transparent);
-  --ccs-border: color-mix(in srgb, var(--ccs-ink) 13%, transparent);
-  --ccs-hairline: color-mix(in srgb, var(--ccs-ink) 8%, transparent);
-  --ccs-dot: color-mix(in srgb, var(--ccs-ink) 20%, transparent);
-  --ccs-mono: var(--font-mono-face), ui-monospace, monospace;
+  --ccs-subtle: #f3f2ee;
+  --ccs-accent: #8a6412;
+  --ccs-accent-fill: #c69a3a;
+  --ccs-accent-soft: color-mix(in srgb, #c69a3a 14%, transparent);
+  --ccs-border: color-mix(in srgb, var(--ccs-ink) 11%, transparent);
+  --ccs-hairline: color-mix(in srgb, var(--ccs-ink) 7%, transparent);
   --ccs-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --ccs-shadow: 0 0 0 1px color-mix(in srgb, var(--ccs-ink) 9%, transparent),
-    0 24px 60px -28px color-mix(in srgb, var(--ccs-ink) 22%, transparent);
-  /* The site's signal (orange) becomes the gold accent inside the skin, so every existing
+  --ccs-r-sm: 14px;
+  --ccs-r: 22px;
+  --ccs-r-lg: 30px;
+  /* Floating surfaces: no outline, a soft near shadow and a long warm one. */
+  --ccs-float: 0 1px 2px color-mix(in srgb, var(--ccs-ink) 4%, transparent),
+    0 10px 30px -14px color-mix(in srgb, #2a2210 20%, transparent),
+    0 28px 60px -32px color-mix(in srgb, #2a2210 18%, transparent);
+  --ccs-float-up: 0 2px 4px color-mix(in srgb, var(--ccs-ink) 5%, transparent),
+    0 18px 40px -14px color-mix(in srgb, #2a2210 26%, transparent),
+    0 40px 80px -36px color-mix(in srgb, #2a2210 22%, transparent);
+  --ccs-lift: 0 1px 2px color-mix(in srgb, var(--ccs-ink) 5%, transparent),
+    0 8px 24px -12px color-mix(in srgb, var(--ccs-ink) 12%, transparent);
+  --ccs-shadow: 0 1px 2px color-mix(in srgb, var(--ccs-ink) 6%, transparent),
+    0 30px 70px -30px color-mix(in srgb, #2a2210 32%, transparent);
+  /* The site's signal (orange) becomes the gold accent inside the kit, so every existing
      "the system acted" dot, rule and glyph on the page follows. */
   --signal: var(--ccs-accent-fill);
   --signal-ink: var(--ccs-accent);
@@ -32,74 +43,54 @@
 }
 :is([data-theme="dark"], [data-theme="operator"]) .ccs-skin {
   --ccs-ink: #ecebe6;
-  --ccs-muted: #a8a8a4;
-  --ccs-soft: #9a9a97;
-  --ccs-canvas: var(--ink);
-  --ccs-surface: #161615;
-  --ccs-subtle: #1f1f1d;
+  --ccs-muted: #b4b3ad;
+  --ccs-soft: #8f8e89;
+  --ccs-canvas: #0f0f0e;
+  --ccs-surface: #181816;
+  --ccs-subtle: #21211e;
   --ccs-accent: #e2b65a;
-  --ccs-accent-fill: #e2b65a;
-  --ccs-accent-soft: color-mix(in srgb, #e2b65a 16%, transparent);
-  --ccs-shadow: 0 0 0 1px color-mix(in srgb, var(--ccs-ink) 10%, transparent),
-    0 24px 60px -28px rgba(0, 0, 0, 0.7);
+  --ccs-accent-fill: #d9ab4c;
+  --ccs-accent-soft: color-mix(in srgb, #e2b65a 15%, transparent);
+  --ccs-border: color-mix(in srgb, var(--ccs-ink) 12%, transparent);
+  --ccs-hairline: color-mix(in srgb, var(--ccs-ink) 8%, transparent);
+  --ccs-lift: 0 0 0 1px color-mix(in srgb, var(--ccs-ink) 6%, transparent);
+  --ccs-float: 0 0 0 1px color-mix(in srgb, var(--ccs-ink) 7%, transparent),
+    0 24px 50px -28px rgba(0, 0, 0, 0.8);
+  --ccs-float-up: 0 0 0 1px color-mix(in srgb, var(--ccs-ink) 10%, transparent),
+    0 30px 60px -28px rgba(0, 0, 0, 0.9);
+  --ccs-shadow: 0 0 0 1px color-mix(in srgb, var(--ccs-ink) 8%, transparent),
+    0 30px 70px -30px rgba(0, 0, 0, 0.8);
 }
 
-/* The sheen's numbers, registered so they animate. Same names as the draft homepage's. */
-@property --sheen-x {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: -16%;
-}
-@property --sheen-a {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 1;
-}
-@property --sheen-px {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 50%;
-}
-@property --sheen-pa {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-
-/* ─── Labels, numbers, buttons ─── */
+/* ─── Labels, numbers, tags, buttons ─── */
 .ccs-label {
   margin: 0;
   color: var(--ccs-muted);
-  font: 500 11px/1.4 var(--ccs-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: 500 0.875rem/1.4 var(--body);
+  letter-spacing: 0;
 }
 .ccs-label--accent {
   color: var(--ccs-accent);
 }
 .ccs-num {
   color: var(--ccs-soft);
-  font: 500 11px/1 var(--ccs-mono);
-  letter-spacing: 0.08em;
+  font: 500 0.8125rem/1 var(--body);
   font-variant-numeric: tabular-nums;
 }
 .ccs-tag {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 22px;
-  padding: 0 8px;
-  border-radius: 2px;
-  box-shadow: inset 0 0 0 1px var(--ccs-border);
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--ccs-subtle);
   color: var(--ccs-muted);
-  font: 500 10.5px/1 var(--ccs-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: 500 0.8125rem/1 var(--body);
   white-space: nowrap;
 }
 .ccs-tag--done {
   background: var(--ccs-accent-soft);
-  box-shadow: none;
   color: var(--ccs-accent);
 }
 .ccs-btn {
@@ -108,9 +99,9 @@
   justify-content: center;
   gap: 10px;
   min-height: 52px;
-  padding: 0 28px;
+  padding: 0 26px;
   border: 0;
-  border-radius: 2px;
+  border-radius: 999px;
   font: 600 1rem/1.2 var(--body);
   text-decoration: none;
   white-space: nowrap;
@@ -125,7 +116,7 @@
   color: var(--ccs-canvas);
 }
 .ccs-btn--primary:hover {
-  background: color-mix(in srgb, var(--ccs-ink) 86%, var(--ccs-canvas));
+  background: color-mix(in srgb, var(--ccs-ink) 84%, var(--ccs-canvas));
 }
 .ccs-btn--secondary {
   background: var(--ccs-surface);
@@ -133,11 +124,11 @@
   box-shadow: inset 0 0 0 1px var(--ccs-border);
 }
 .ccs-btn--secondary:hover {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ccs-ink) 30%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ccs-ink) 28%, transparent);
 }
 .ccs-btn:focus-visible {
   outline: 2px solid var(--ccs-ink);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 .ccs-btn:active {
   transform: scale(0.97);
@@ -152,22 +143,31 @@
   transform: translateX(3px);
 }
 
-/* ─── Layout: sections, headings, cards, cell grids ─── */
+/* ─── Layout: sections, headings, cards ─── */
 .ccs-inner {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1160px;
   margin-inline: auto;
   padding-inline: var(--gut, 24px);
 }
 .ccs-section {
-  padding-block: clamp(72px, 10vw, 128px);
-  border-top: 1px solid var(--ccs-hairline);
+  padding-block: clamp(80px, 11vw, 144px);
+}
+.ccs-section + .ccs-section {
+  padding-top: 0;
+}
+.ccs-section--band {
+  background: var(--ccs-surface);
+  padding-top: clamp(80px, 11vw, 144px) !important;
+}
+.ccs-section--band + .ccs-section {
+  padding-top: clamp(80px, 11vw, 144px);
 }
 .ccs-section-head {
   display: grid;
-  gap: 16px;
-  max-width: 720px;
-  margin-bottom: clamp(32px, 5vw, 56px);
+  gap: 14px;
+  max-width: 680px;
+  margin-bottom: clamp(36px, 5vw, 56px);
 }
 .ccs-section-head--center {
   justify-items: center;
@@ -181,7 +181,7 @@
   font-weight: 500;
   font-size: var(--type-section);
   letter-spacing: -0.03em;
-  line-height: 1.04;
+  line-height: 1.06;
   text-wrap: balance;
 }
 .ccs-h3 {
@@ -189,93 +189,83 @@
   color: var(--ccs-ink);
   font-family: var(--display);
   font-weight: 500;
-  font-size: var(--type-title);
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  font-size: 1.3125rem;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
 }
 .ccs-lead {
   margin: 0;
-  max-width: 56ch;
+  max-width: 58ch;
   color: var(--ccs-muted);
   font-size: 1.125rem;
-  line-height: 1.55;
+  line-height: 1.6;
   text-wrap: pretty;
 }
 .ccs-card {
   position: relative;
-  border-radius: 3px;
+  border-radius: var(--ccs-r);
   background: var(--ccs-surface);
   box-shadow: 0 0 0 1px var(--ccs-hairline);
   transition:
-    box-shadow 200ms var(--ccs-ease),
-    transform 200ms var(--ccs-ease);
+    box-shadow 220ms var(--ccs-ease),
+    transform 220ms var(--ccs-ease);
 }
 a.ccs-card:hover,
 .ccs-card--hover:hover {
   box-shadow:
     0 0 0 1px var(--ccs-border),
-    0 18px 40px -24px color-mix(in srgb, var(--ccs-ink) 30%, transparent);
+    0 18px 40px -24px color-mix(in srgb, var(--ccs-ink) 28%, transparent);
   transform: translateY(-2px);
 }
-/* A card the system is acting on: the ink rail of a Today row, gold once it is done. */
-.ccs-card--rail {
-  box-shadow:
-    inset 2px 0 0 var(--ccs-ink),
-    0 0 0 1px var(--ccs-hairline);
-}
+/* Kept for pages that mark a card the system is acting on; the mark is now the card's own dot. */
+.ccs-card--rail,
 .ccs-card--done {
-  box-shadow:
-    inset 2px 0 0 var(--ccs-accent-fill),
-    0 0 0 1px var(--ccs-hairline);
+  box-shadow: 0 0 0 1px var(--ccs-hairline);
 }
-/* Cells split by hairlines, like the pulse strip: put .ccs-cell children in a .ccs-cells grid. */
+/* A grid of separate cards. */
 .ccs-cells {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: 1px;
-  overflow: hidden;
-  border-radius: 4px;
-  background: var(--ccs-hairline);
-  box-shadow: 0 0 0 1px var(--ccs-hairline);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 16px;
 }
 .ccs-cell {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 28px 24px;
+  gap: 10px;
+  padding: 28px;
+  border-radius: var(--ccs-r);
   background: var(--ccs-surface);
+  box-shadow: 0 0 0 1px var(--ccs-hairline);
+  transition: box-shadow 220ms var(--ccs-ease);
 }
-.ccs-cell::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: 100%;
-  height: 2px;
-  background: var(--ccs-accent-fill);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 500ms var(--ccs-ease);
+.ccs-cell[data-active] {
+  box-shadow:
+    0 0 0 1px var(--ccs-border),
+    var(--ccs-lift);
 }
-.ccs-cell:hover::before,
-.ccs-cell[data-active]::before {
-  transform: scaleX(1);
+.ccs-cell p {
+  margin: 0;
+  color: var(--ccs-muted);
+  line-height: 1.55;
 }
 .ccs-stat {
   color: var(--ccs-ink);
   font-family: var(--display);
   font-weight: 500;
-  font-size: 2rem;
+  font-size: 2.25rem;
   letter-spacing: -0.03em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
-/* The marks of the activity stream: hollow is a person or waiting, filled gold is the system. */
+/* The activity marks: a quiet ring is a person or a wait; a gold disc with a check is the system. */
 .ccs-mark {
-  display: inline-block;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
   flex: none;
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   box-shadow: inset 0 0 0 1.5px var(--ccs-soft);
 }
@@ -283,50 +273,28 @@ a.ccs-card:hover,
   background: var(--ccs-accent-fill);
   box-shadow: none;
 }
+.ccs-mark svg {
+  display: none;
+}
 
-/* ─── The hero: blueprint sheet, centred headline with the sheen, sentence, two buttons ─── */
+/* ─── The hero: centred headline, sentence, two buttons, a visual ─── */
 .ccs-hero {
   --tl-title: 80ms;
-  --tl-title-step: 120ms;
-  --tl-sub: 520ms;
-  --tl-actions: 680ms;
-  --tl-visual: 820ms;
-  --tl-sheen: 2300ms;
-  --ccs-sheen: var(--ccs-accent);
+  --tl-title-step: 110ms;
+  --tl-sub: 480ms;
+  --tl-actions: 620ms;
+  --tl-visual: 760ms;
   position: relative;
-  isolation: isolate;
   /* The site header is fixed over the page, so the hero starts below it. */
-  padding-block: calc(var(--site-header-h, 64px) + var(--safe-top, 0px) + clamp(40px, 6vw, 72px))
-    clamp(64px, 9vw, 112px);
-}
-.ccs-hero::before,
-.ccs-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  -webkit-mask-image: radial-gradient(ellipse 85% 90% at 50% 30%, #000 0%, transparent 72%);
-  mask-image: radial-gradient(ellipse 85% 90% at 50% 30%, #000 0%, transparent 72%);
-}
-.ccs-hero::before {
-  background-image: radial-gradient(var(--ccs-dot) 1px, transparent 1.5px);
-  background-size: 24px 24px;
-  opacity: 0.35;
-}
-.ccs-hero::after {
-  background: radial-gradient(
-    ellipse 60% 45% at 50% 18%,
-    color-mix(in srgb, #c9a03f 9%, transparent),
-    transparent 70%
-  );
+  padding-block: calc(var(--site-header-h, 64px) + var(--safe-top, 0px) + clamp(48px, 7vw, 88px))
+    clamp(72px, 10vw, 128px);
 }
 .ccs-hero-copy {
   display: grid;
   justify-items: center;
   width: 100%;
   min-width: 0;
-  max-width: 1040px;
+  max-width: 980px;
   margin-inline: auto;
   text-align: center;
   container: ccs-hero-copy / inline-size;
@@ -338,8 +306,8 @@ a.ccs-card:hover,
 }
 @media (min-width: 1024px) {
   .ccs-hero--split .ccs-hero-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 64px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 72px;
   }
   .ccs-hero--split .ccs-hero-copy {
     justify-items: start;
@@ -353,7 +321,7 @@ a.ccs-card:hover,
   }
 }
 .ccs-hero-eyebrow {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 .ccs-title {
   display: grid;
@@ -363,10 +331,10 @@ a.ccs-card:hover,
   font-family: var(--display);
   font-weight: 500;
   font-size: 2.5rem;
-  /* brand-system: allow (a page hero's one display headline, as on the draft homepage) */
-  font-size: min(clamp(2.25rem, 5.6vw, 5rem), calc(100cqw / var(--ccs-title-fit, 12)));
+  /* brand-system: allow (a page hero's one display headline, as on the homepage) */
+  font-size: min(clamp(2.25rem, 5vw, 4.25rem), calc(100cqw / var(--ccs-title-fit, 12)));
   letter-spacing: -0.035em;
-  line-height: 0.98;
+  line-height: 1.02;
 }
 .ccs-title-line {
   position: relative;
@@ -387,12 +355,12 @@ a.ccs-card:hover,
   margin: 24px 0 0;
   color: var(--ccs-muted);
   font-size: 1.125rem;
-  line-height: 1.5;
+  line-height: 1.55;
   text-wrap: balance;
 }
 @media (min-width: 640px) {
   .ccs-sub {
-    font-size: 1.25rem;
+    font-size: 1.1875rem;
   }
 }
 .ccs-actions {
@@ -400,18 +368,18 @@ a.ccs-card:hover,
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 12px;
   width: 100%;
   margin-top: 36px;
 }
 @media (max-width: 639px) {
   .ccs-hero {
-    padding-bottom: 56px;
+    padding-bottom: 64px;
   }
   /* On a phone a long line may wrap inside its mask; balance keeps the two halves even. */
   .ccs-title {
-    font-size: clamp(2.125rem, 10vw, 2.75rem);
-    line-height: 1.02;
+    font-size: clamp(2.125rem, 9.6vw, 2.625rem);
+    line-height: 1.04;
   }
   .ccs-title-line {
     width: auto;
@@ -422,7 +390,7 @@ a.ccs-card:hover,
   .ccs-actions {
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
+    gap: 10px;
   }
   .ccs-actions .ccs-btn {
     width: 100%;
@@ -431,53 +399,14 @@ a.ccs-card:hover,
 .ccs-hero-visual {
   width: 100%;
   min-width: 0;
-  max-width: 1040px;
-  margin: 56px auto 0;
+  max-width: 1000px;
+  margin: 64px auto 0;
 }
 .ccs-hero--split .ccs-hero-visual {
   margin-top: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-    .ccs-title-in {
-      -webkit-text-fill-color: transparent;
-      background-image:
-        linear-gradient(
-          104deg,
-          transparent calc(var(--sheen-px) - 15%),
-          color-mix(in srgb, var(--ccs-sheen) calc(var(--sheen-pa) * 45%), transparent)
-            calc(var(--sheen-px) - 7%),
-          color-mix(in srgb, var(--ccs-sheen) calc(var(--sheen-pa) * 100%), transparent)
-            var(--sheen-px),
-          color-mix(in srgb, var(--ccs-sheen) calc(var(--sheen-pa) * 45%), transparent)
-            calc(var(--sheen-px) + 7%),
-          transparent calc(var(--sheen-px) + 15%)
-        ),
-        linear-gradient(
-          104deg,
-          transparent calc(var(--sheen-x) - 15%),
-          color-mix(in srgb, var(--ccs-sheen) calc(var(--sheen-a) * 45%), transparent)
-            calc(var(--sheen-x) - 7%),
-          color-mix(in srgb, var(--ccs-sheen) calc(var(--sheen-a) * 100%), transparent)
-            var(--sheen-x),
-          color-mix(in srgb, var(--ccs-sheen) calc(var(--sheen-a) * 45%), transparent)
-            calc(var(--sheen-x) + 7%),
-          transparent calc(var(--sheen-x) + 15%)
-        ),
-        linear-gradient(var(--ccs-ink), var(--ccs-ink));
-      background-repeat: no-repeat;
-      background-position: 50% 0;
-      background-size: 100cqw 100%;
-      -webkit-background-clip: text;
-      background-clip: text;
-    }
-  }
-  .ccs-title {
-    animation:
-      ccs-sheen 1400ms ease-in-out var(--tl-sheen) both,
-      ccs-sheen-loop 9000ms ease-in-out calc(var(--tl-sheen) + 9000ms) infinite;
-  }
   .ccs-title-in {
     animation: ccs-line 900ms var(--ccs-ease)
       calc(var(--tl-title) + var(--i, 0) * var(--tl-title-step)) backwards;
@@ -500,43 +429,7 @@ a.ccs-card:hover,
   }
   .ccs-hero-visual {
     --t: var(--tl-visual);
-    --rise: 24px;
-  }
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .ccs-title {
-    --sheen-px: 50%;
-    transition:
-      --sheen-px 420ms var(--ccs-ease),
-      --sheen-pa 420ms ease;
-  }
-  .ccs-title[data-follow] {
-    --sheen-pa: 1;
-  }
-}
-@media (forced-colors: active) {
-  .ccs-title-in {
-    -webkit-text-fill-color: currentcolor;
-    background: none;
-  }
-}
-@keyframes ccs-sheen {
-  from {
-    --sheen-x: -16%;
-  }
-  to {
-    --sheen-x: 116%;
-  }
-}
-@keyframes ccs-sheen-loop {
-  0% {
-    --sheen-x: -16%;
-    --sheen-a: 0.5;
-  }
-  24%,
-  100% {
-    --sheen-x: 116%;
-    --sheen-a: 0.5;
+    --rise: 28px;
   }
 }
 @keyframes ccs-line {
@@ -569,22 +462,21 @@ a.ccs-card:hover,
   }
 }
 
-/* ─── LiveWindow: a Command Center window with a running activity stream ─── */
+/* ─── LiveWindow: a calm app window where the work happens on its own ─── */
 .ccs-win {
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: var(--ccs-r-lg);
   background: var(--ccs-surface);
   box-shadow: var(--ccs-shadow);
   text-align: left;
+  container: ccs-win / inline-size;
 }
 .ccs-win-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  height: 44px;
-  padding: 0 16px;
-  border-bottom: 1px solid var(--ccs-hairline);
+  padding: 16px 20px 0;
 }
 .ccs-win-title {
   display: inline-flex;
@@ -592,25 +484,31 @@ a.ccs-card:hover,
   gap: 10px;
   min-width: 0;
   color: var(--ccs-ink);
-  font: 600 11px/1 var(--ccs-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: 600 0.9375rem/1.2 var(--body);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .ccs-win-title::before {
   content: "";
-  width: 8px;
-  height: 8px;
+  width: 22px;
+  height: 22px;
   flex: none;
-  background: var(--ccs-ink);
+  border-radius: 7px;
+  background:
+    radial-gradient(circle at 50% 50%, var(--ccs-accent-fill) 0 3.5px, transparent 4px),
+    var(--ccs-ink);
 }
+/* The views: a soft segmented control. */
 .ccs-win-tabs {
   display: flex;
+  gap: 2px;
+  margin: 14px 20px 0;
+  padding: 4px;
   overflow-x: auto;
   scrollbar-width: none;
-  border-bottom: 1px solid var(--ccs-hairline);
+  border-radius: 999px;
+  background: var(--ccs-subtle);
 }
 .ccs-win-tabs::-webkit-scrollbar {
   display: none;
@@ -620,102 +518,180 @@ a.ccs-card:hover,
   display: inline-flex;
   flex: 1 0 auto;
   align-items: center;
-  gap: 8px;
-  height: 46px;
+  justify-content: center;
+  height: 36px;
   padding: 0 16px;
+  overflow: hidden;
   border: 0;
-  border-right: 1px solid var(--ccs-hairline);
+  border-radius: 999px;
   background: transparent;
   color: var(--ccs-muted);
-  font: 500 11px/1 var(--ccs-mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font: 500 0.875rem/1 var(--body);
   white-space: nowrap;
   cursor: pointer;
   transition:
     color 150ms ease,
-    background-color 150ms ease;
-}
-.ccs-win-tab:last-child {
-  border-right: 0;
+    background-color 200ms ease,
+    box-shadow 200ms ease;
 }
 .ccs-win-tab:hover {
   color: var(--ccs-ink);
 }
 .ccs-win-tab[aria-selected="true"] {
-  background: var(--ccs-subtle);
+  background: var(--ccs-surface);
   color: var(--ccs-ink);
-  box-shadow: inset 0 -2px 0 var(--ccs-ink);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--ccs-ink) 10%, transparent),
+    0 0 0 1px var(--ccs-hairline);
 }
 .ccs-win-tab:focus-visible {
   outline: 2px solid var(--ccs-ink);
   outline-offset: -2px;
 }
 .ccs-win-tab .ccs-num {
-  color: inherit;
-  opacity: 0.6;
+  display: none;
 }
 .ccs-win-timer {
   position: absolute;
-  inset: auto 0 0 0;
+  inset: auto 14px 4px;
   height: 2px;
+  border-radius: 2px;
   background: var(--ccs-accent-fill);
+  opacity: 0.85;
   transform: scaleX(var(--p, 0));
   transform-origin: left;
 }
+/* The message that started it: who wrote, on what, and what they said. Its avatar heads the
+   thread that the steps hang from. */
+.ccs-win {
+  --ccs-thread: color-mix(in srgb, var(--ccs-accent-fill) 60%, transparent);
+  --ccs-thread-x: 38px;
+}
+.ccs-msg {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 12px;
+  margin: 0 20px;
+  padding: 20px 0 14px;
+}
+.ccs-msg-avatar {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ccs-accent-fill) 22%, var(--ccs-surface));
+  color: var(--ccs-accent);
+  font: 600 0.8125rem/1 var(--body);
+}
+.ccs-msg-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  color: var(--ccs-soft);
+  font-size: 0.8125rem;
+}
+.ccs-msg-head strong {
+  color: var(--ccs-ink);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+.ccs-msg-text {
+  margin: 6px 0 0;
+  padding: 12px 16px;
+  border-radius: 4px 16px 16px 16px;
+  background: var(--ccs-subtle);
+  color: var(--ccs-ink);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.ccs-msg[data-thread]::after {
+  content: "";
+  position: absolute;
+  top: 56px;
+  bottom: 0;
+  left: calc(18px - 0.75px);
+  width: 1.5px;
+  background: var(--ccs-thread);
+  transform-origin: top;
+}
+
+/* The stream: steps arrive one at a time, each hanging from the thread. */
 .ccs-win-body {
   display: grid;
-  padding: 8px 0;
+  align-content: start;
+  padding: 0 20px 12px calc(var(--ccs-thread-x) - 10px);
   min-height: var(--ccs-win-min, 0);
 }
+.ccs-win-body:not([data-threaded]) {
+  padding-top: 16px;
+}
 .ccs-row {
+  position: relative;
   display: grid;
-  grid-template-columns: 76px 12px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 12px;
-  padding: 11px 16px;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 14px;
+  padding: 10px 0;
   font-size: 0.9375rem;
   line-height: 1.4;
 }
-.ccs-row-label {
-  color: var(--ccs-soft);
-  font: 500 11px/1.3 var(--ccs-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+/* The thread: into each step from above, and on to the next one below. */
+.ccs-win-body[data-threaded] .ccs-row::before,
+.ccs-row + .ccs-row::before,
+.ccs-row:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(10px - 0.75px);
+  width: 1.5px;
+  background: var(--ccs-thread);
+  transform-origin: top;
+}
+.ccs-win-body[data-threaded] .ccs-row::before,
+.ccs-row + .ccs-row::before {
+  top: 0;
+  height: 11px;
+}
+.ccs-row:not(:last-child)::after {
+  top: 31px;
+  bottom: 0;
+}
+.ccs-row-main {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
 }
 .ccs-row-text {
   min-width: 0;
-  color: var(--ccs-muted);
-  transition: color 300ms ease;
-}
-.ccs-row[data-state="done"] .ccs-row-text,
-.ccs-row[data-state="working"] .ccs-row-text {
   color: var(--ccs-ink);
 }
-.ccs-row .ccs-mark {
-  transition:
-    background-color 300ms ease,
-    box-shadow 300ms ease,
-    transform 300ms var(--ccs-ease);
+.ccs-row-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-height: 20px;
 }
-.ccs-row[data-state="working"] .ccs-mark {
-  box-shadow: inset 0 0 0 1.5px var(--ccs-accent-fill);
-}
-.ccs-row[data-state="done"][data-by="system"] .ccs-mark {
-  background: var(--ccs-accent-fill);
-  box-shadow: none;
-}
-.ccs-row[data-state="done"][data-by="person"] .ccs-mark {
-  box-shadow: inset 0 0 0 1.5px var(--ccs-ink);
+.ccs-row-tool {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--ccs-subtle);
+  color: var(--ccs-muted);
+  font: 500 0.75rem/1 var(--body);
 }
 .ccs-row-meta {
   color: var(--ccs-soft);
-  font: 500 10.5px/1 var(--ccs-mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font: 500 0.8125rem/1 var(--body);
   white-space: nowrap;
   opacity: 0;
-  transition: opacity 300ms ease;
+  transition: opacity 400ms ease;
 }
 .ccs-row[data-state="done"] .ccs-row-meta {
   opacity: 1;
@@ -723,63 +699,107 @@ a.ccs-card:hover,
 .ccs-row[data-state="done"][data-by="system"] .ccs-row-meta {
   color: var(--ccs-accent);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .ccs-row[data-state="working"] .ccs-mark {
-    animation: ccs-pulse 1100ms ease-in-out infinite;
-  }
-  .ccs-row[data-state="done"] .ccs-mark {
-    animation: ccs-pop 360ms var(--ccs-ease);
-  }
-  .ccs-row[data-fresh] {
-    animation: ccs-row-in 500ms var(--ccs-ease);
-  }
+.ccs-row-label {
+  padding-top: 2px;
+  color: var(--ccs-soft);
+  font: 500 0.8125rem/1.3 var(--body);
+  font-variant-numeric: tabular-nums;
 }
-@keyframes ccs-pulse {
-  50% {
-    transform: scale(1.35);
-  }
+.ccs-row .ccs-mark {
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  background: var(--ccs-surface);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ccs-ink) 16%, transparent);
+  transition:
+    background-color 300ms ease,
+    box-shadow 300ms ease;
 }
-@keyframes ccs-pop {
-  40% {
-    transform: scale(1.5);
-  }
+.ccs-row .ccs-mark svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+  color: #fff;
+  stroke-width: 3;
+  opacity: 0;
+  transform: scale(0.5);
+  transition:
+    opacity 200ms ease,
+    transform 360ms var(--ccs-ease);
 }
-@keyframes ccs-row-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
+.ccs-row[data-state="working"] .ccs-mark {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ccs-accent-fill) 30%, transparent);
 }
-/* The one approval: a Today row with the ink rail, a hollow mark and one button; gold once done. */
+.ccs-row[data-state="working"] .ccs-mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  border-top-color: var(--ccs-accent-fill);
+  border-right-color: var(--ccs-accent-fill);
+}
+.ccs-row[data-state="done"][data-by="system"] .ccs-mark {
+  background: var(--ccs-accent-fill);
+  box-shadow: none;
+}
+.ccs-row[data-state="done"][data-by="system"] .ccs-mark svg {
+  opacity: 1;
+  transform: none;
+}
+.ccs-row[data-state="done"][data-by="person"] .ccs-mark {
+  box-shadow: inset 0 0 0 1.5px var(--ccs-ink);
+}
+.ccs-row[data-state="done"][data-by="person"] .ccs-mark::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ccs-ink);
+}
+
+/* The one approval: a soft card with one button. */
 .ccs-approve {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px 16px;
-  margin: 8px 16px 8px;
-  padding: 14px 16px;
-  border-radius: 3px;
+  margin: 4px 20px 20px;
+  padding: 16px 16px 16px 18px;
+  border-radius: 14px;
   background: var(--ccs-subtle);
-  box-shadow: inset 2px 0 0 var(--ccs-ink);
-  transition: box-shadow 300ms ease;
+  transition:
+    opacity 500ms ease,
+    transform 500ms var(--ccs-ease),
+    background-color 400ms ease,
+    box-shadow 400ms ease;
+}
+.ccs-approve[data-waiting] {
+  opacity: 0.35;
+  transform: translateY(4px);
+}
+.ccs-win[data-motion] .ccs-approve:not([data-waiting]):not([data-done]) {
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--ccs-accent-fill) 45%, transparent);
 }
 .ccs-approve[data-done] {
-  box-shadow: inset 2px 0 0 var(--ccs-accent-fill);
+  background: var(--ccs-accent-soft);
 }
 .ccs-approve-copy {
   display: grid;
-  gap: 4px;
+  gap: 3px;
   min-width: 0;
 }
 .ccs-approve-badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   color: var(--ccs-muted);
-  font: 500 10.5px/1 var(--ccs-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: 500 0.8125rem/1.2 var(--body);
+}
+.ccs-approve-badge .ccs-mark {
+  width: 8px;
+  height: 8px;
 }
 .ccs-approve[data-done] .ccs-approve-badge {
   color: var(--ccs-accent);
@@ -796,11 +816,12 @@ a.ccs-card:hover,
 .ccs-approve-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  min-height: 40px;
-  padding: 0 16px;
+  min-height: 42px;
+  padding: 0 18px;
   border: 0;
-  border-radius: 2px;
+  border-radius: 999px;
   background: var(--ccs-ink);
   color: var(--ccs-canvas);
   font: 600 0.875rem/1 var(--body);
@@ -810,10 +831,13 @@ a.ccs-card:hover,
     background-color 150ms ease;
 }
 .ccs-approve-btn:hover {
-  background: color-mix(in srgb, var(--ccs-ink) 86%, var(--ccs-canvas));
+  background: color-mix(in srgb, var(--ccs-ink) 84%, var(--ccs-canvas));
 }
 .ccs-approve-btn:active {
   transform: scale(0.96);
+}
+.ccs-approve-btn:disabled {
+  cursor: default;
 }
 .ccs-approve-btn:focus-visible {
   outline: 2px solid var(--ccs-ink);
@@ -826,18 +850,16 @@ a.ccs-card:hover,
 .ccs-approve-done {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 40px;
+  gap: 6px;
+  min-height: 42px;
   color: var(--ccs-accent);
-  font: 500 11px/1 var(--ccs-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: 600 0.875rem/1 var(--body);
 }
 .ccs-win-foot {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 20px;
-  padding: 12px 16px;
+  padding: 14px 20px;
   border-top: 1px solid var(--ccs-hairline);
 }
 .ccs-win-foot span {
@@ -845,26 +867,173 @@ a.ccs-card:hover,
   align-items: center;
   gap: 8px;
   color: var(--ccs-soft);
-  font: 500 10.5px/1 var(--ccs-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: 500 0.8125rem/1 var(--body);
 }
-@media (max-width: 519px) {
+
+/* Counters in the bar: each tick rolls the new number up into place. */
+.ccs-win-tallies {
+  display: flex;
+  gap: 20px;
+  margin-left: auto;
+  min-width: 0;
+}
+.ccs-tally {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--ccs-soft);
+  font: 500 0.8125rem/1 var(--body);
+  white-space: nowrap;
+}
+.ccs-tally-num {
+  display: inline-block;
+  color: var(--ccs-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The inbox's status marks: a breathing dot on the conversation being worked, a gold check on the
+   ones finished. */
+.ccs-win-tab-status {
+  display: none;
+}
+
+/* Before script runs, the stream is held back so it does not flash finished and then restart. */
+@media (scripting: enabled) {
+  .ccs-win:not([data-live]) :is(.ccs-win-body, .ccs-approve) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ccs-win[data-motion] .ccs-win-main {
+    animation: ccs-scene-in 520ms var(--ccs-ease) both;
+  }
+  .ccs-win[data-motion] .ccs-msg-text {
+    animation: ccs-bubble-in 520ms var(--ccs-ease) 80ms both;
+  }
+  .ccs-win[data-motion] .ccs-row {
+    animation: ccs-row-in 520ms var(--ccs-ease) 120ms both;
+  }
+  .ccs-win[data-motion] .ccs-msg[data-thread]::after,
+  .ccs-win[data-motion] .ccs-row:not(:last-child)::after {
+    animation: ccs-draw 320ms ease-out both;
+  }
+  .ccs-win[data-motion] .ccs-win-body[data-threaded] .ccs-row::before,
+  .ccs-win[data-motion] .ccs-row + .ccs-row::before {
+    animation: ccs-draw 200ms ease-out both;
+  }
+  .ccs-row[data-state="working"] .ccs-mark::after {
+    animation: ccs-spin 700ms linear infinite;
+  }
+  .ccs-row[data-state="working"] .ccs-row-text {
+    background: linear-gradient(
+        100deg,
+        var(--ccs-ink) 0 38%,
+        var(--ccs-accent-fill) 50%,
+        var(--ccs-ink) 62% 100%
+      )
+      0 0 / 260% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: ccs-shimmer 1100ms linear infinite;
+  }
+  .ccs-row[data-state="done"][data-by="system"] .ccs-mark {
+    animation: ccs-pop 460ms var(--ccs-ease);
+  }
+  .ccs-tally-num[data-ticked] {
+    animation: ccs-tick 520ms var(--ccs-ease);
+  }
+  .ccs-approve[data-done] .ccs-approve-done svg {
+    animation: ccs-pop 460ms var(--ccs-ease);
+  }
+}
+@keyframes ccs-scene-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes ccs-bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+@keyframes ccs-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes ccs-draw {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes ccs-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes ccs-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@keyframes ccs-pop {
+  40% {
+    transform: scale(1.2);
+  }
+}
+@keyframes ccs-tick {
+  from {
+    opacity: 0;
+    transform: translateY(60%);
+    color: var(--ccs-accent);
+  }
+  60% {
+    color: var(--ccs-accent);
+  }
+}
+@keyframes ccs-breathe {
+  50% {
+    transform: scale(0.6);
+    opacity: 0.5;
+  }
+}
+
+@container ccs-win (max-width: 519px) {
+  .ccs-win-bar {
+    padding: 14px 16px 0;
+  }
+  .ccs-win-tabs {
+    margin-inline: 12px;
+  }
+  .ccs-win-tab {
+    padding: 0 12px;
+    font-size: 0.8125rem;
+  }
+  .ccs-win {
+    --ccs-thread-x: 34px;
+  }
+  .ccs-msg {
+    margin-inline: 16px;
+  }
+  .ccs-win-body {
+    padding-right: 16px;
+  }
   .ccs-row {
-    grid-template-columns: 12px minmax(0, 1fr) auto;
-    gap: 10px;
-    padding: 10px 14px;
     font-size: 0.875rem;
   }
   .ccs-row-label {
     display: none;
   }
-  .ccs-win-tab {
-    padding: 0 12px;
-    font-size: 10.5px;
-    letter-spacing: 0.04em;
-  }
-  .ccs-win-tab .ccs-num {
+  .ccs-tally + .ccs-tally {
     display: none;
   }
   .ccs-approve {
@@ -872,22 +1041,237 @@ a.ccs-card:hover,
   }
   .ccs-approve-btn {
     width: 100%;
-    justify-content: center;
+  }
+  .ccs-win-foot {
+    padding-inline: 16px;
   }
 }
-/* An approval still waiting for its stream to finish reads as queued. */
-.ccs-approve {
-  transition:
-    opacity 400ms ease,
-    box-shadow 300ms ease;
-}
-.ccs-approve[data-waiting] {
-  opacity: 0.45;
-}
-/* Beside a visual the copy column is half as wide, so a split hero's headline fits a narrower
-   measure by default and stays large; a page's own titleFit still wins. */
+
+/* Beside a visual the copy column is narrower, so a split hero's headline fits a narrower measure
+   by default; a page's own titleFit still wins. */
 @media (min-width: 1024px) {
   .ccs-hero--split .ccs-hero-copy:not([style]) {
     --ccs-title-fit: 8.5;
+  }
+}
+.ccs-skin--bare {
+  background: transparent;
+}
+
+/* Marks stack their check and dot in one cell. */
+.ccs-mark > *,
+.ccs-mark::before {
+  grid-area: 1 / 1;
+}
+
+/* Tab entries: a name, and in the inbox an avatar and a one-line preview. */
+.ccs-win-tab-avatar,
+.ccs-win-tab-preview {
+  display: none;
+}
+.ccs-win-tab-text {
+  display: grid;
+  min-width: 0;
+}
+
+/* The inbox: on a wide window the views become a conversation list on the left and the work plays
+   on the right, like any mail or messaging app. */
+@container ccs-win (min-width: 760px) {
+  .ccs-win-split[data-inbox] {
+    display: grid;
+    grid-template-columns: minmax(240px, 0.36fr) minmax(0, 1fr);
+    margin-top: 16px;
+    border-top: 1px solid var(--ccs-hairline);
+  }
+  .ccs-win-split[data-inbox] .ccs-win-tabs {
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 10px;
+    overflow: visible;
+    border-radius: 0;
+    background: color-mix(in srgb, var(--ccs-subtle) 55%, var(--ccs-surface));
+    border-right: 1px solid var(--ccs-hairline);
+  }
+  .ccs-win-split[data-inbox] .ccs-win-tab {
+    flex: none;
+    justify-content: flex-start;
+    gap: 12px;
+    height: auto;
+    padding: 12px;
+    border-radius: 12px;
+    text-align: left;
+  }
+  .ccs-win-split[data-inbox] .ccs-win-tab-avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--ccs-subtle);
+    color: var(--ccs-muted);
+    font: 600 0.75rem/1 var(--body);
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+  .ccs-win-split[data-inbox] .ccs-win-tab[aria-selected="true"] .ccs-win-tab-avatar {
+    background: color-mix(in srgb, var(--ccs-accent-fill) 22%, var(--ccs-surface));
+    color: var(--ccs-accent);
+  }
+  .ccs-win-split[data-inbox] .ccs-win-tab-text {
+    gap: 3px;
+  }
+  .ccs-win-split[data-inbox] .ccs-win-tab-name {
+    color: var(--ccs-ink);
+    font-weight: 600;
+  }
+  .ccs-win-split[data-inbox] .ccs-win-tab-preview {
+    display: block;
+    overflow: hidden;
+    color: var(--ccs-soft);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .ccs-win-split[data-inbox] .ccs-win-timer {
+    inset: auto 12px 6px 58px;
+  }
+  .ccs-win-split[data-inbox] .ccs-win-main {
+    min-width: 0;
+    padding: 6px 4px 0;
+  }
+}
+/* Section labels read as a quiet gold line of words; no "01" counters in front of them. */
+.ccs-section-head .ccs-label,
+.ccs-hero-eyebrow.ccs-label {
+  color: var(--ccs-accent);
+}
+.ccs-label .ccs-num {
+  display: none;
+}
+/* Older components placed on kit pages keep their markup; their small mono capitals become the
+   kit's sentence-case label. */
+.ccs-skin :is(.label, .eyebrow) {
+  font-family: var(--body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@container ccs-win (min-width: 760px) {
+  .ccs-win-split[data-inbox] .ccs-win-tab {
+    position: relative;
+    padding-right: 34px;
+  }
+  .ccs-win-split[data-inbox] .ccs-win-tab-status {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    margin-top: -8px;
+    border-radius: 50%;
+  }
+  .ccs-win-tab-status[data-status="working"]::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ccs-accent-fill);
+  }
+  .ccs-win-tab-status[data-status="done"] {
+    background: var(--ccs-accent-fill);
+    color: #fff;
+  }
+  .ccs-win-tab-status svg {
+    width: 10px;
+    height: 10px;
+    stroke-width: 3.25;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ccs-win-tab-status[data-status="working"]::before {
+    animation: ccs-breathe 1400ms ease-in-out infinite;
+  }
+  .ccs-win-tab-status[data-status="done"] {
+    animation: ccs-pop 460ms var(--ccs-ease);
+  }
+}
+
+/* Once every step is done, the thread runs on into the approval: the work leads to your OK. */
+.ccs-win-body[data-joined] .ccs-row:last-child::after {
+  content: "";
+  position: absolute;
+  top: 31px;
+  bottom: 0;
+  left: calc(10px - 0.75px);
+  width: 1.5px;
+  background: var(--ccs-thread);
+  transform-origin: top;
+}
+.ccs-win-body[data-joined] + .ccs-approve {
+  position: relative;
+}
+.ccs-win-body[data-joined] + .ccs-approve::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: calc(var(--ccs-thread-x) - 20px - 0.75px);
+  width: 1.5px;
+  height: 16px;
+  background: var(--ccs-thread);
+  transform-origin: top;
+}
+@container ccs-win (max-width: 519px) {
+  .ccs-win-body[data-joined] + .ccs-approve::before {
+    left: calc(var(--ccs-thread-x) - 12px - 0.75px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ccs-win[data-motion] .ccs-win-body[data-joined] .ccs-row:last-child::after {
+    animation: ccs-draw 260ms ease-out both;
+  }
+  .ccs-win[data-motion] .ccs-win-body[data-joined] + .ccs-approve::before {
+    animation: ccs-draw 200ms ease-out 240ms both;
+  }
+}
+/* On a narrow window the counter speaks for itself; the "Example" tag steps aside for the title. */
+@container ccs-win (max-width: 519px) {
+  .ccs-win-tallies ~ .ccs-tag {
+    display: none;
+  }
+}
+
+/* Floating cards (Dec 18): no outlines, soft layered shadows, a lift on hover, and the hero's main
+   visual drifts gently so the page feels alive. */
+.ccs-card,
+.ccs-cell,
+.ccs-card--rail,
+.ccs-card--done {
+  box-shadow: var(--ccs-float);
+}
+a.ccs-card:hover,
+.ccs-card--hover:hover {
+  box-shadow: var(--ccs-float-up);
+  transform: translateY(-4px);
+}
+.ccs-cell[data-active] {
+  box-shadow: var(--ccs-float-up);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ccs-hero-visual > *,
+  .landing-hero-visual .ccs-skin > * {
+    animation: ccs-drift 7s ease-in-out 1.6s infinite;
+  }
+}
+@keyframes ccs-drift {
+  50% {
+    transform: translateY(-7px);
   }
 }

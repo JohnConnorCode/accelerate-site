@@ -9,7 +9,7 @@ export function ChicagoHeadquarters({ compact = false }: { compact?: boolean }) 
   if (compact) {
     return (
       <div className="mt-5 text-sm leading-relaxed">
-        <p className="label mb-3">Downtown Chicago headquarters</p>
+        <p className="mb-3 text-[13px] font-semibold text-[var(--fg)]">Downtown Chicago headquarters</p>
         <address className="not-italic">
           {headquarters.name}
           <br />

@@ -75,15 +75,14 @@ function ProblemBand() {
     <section id="start" className="ccs-section ccs-svc-section">
       <div className="ccs-inner">
         <Head
-          label="01 · Where we start"
+          label="Where we start"
           title="Where is the business losing time or revenue?"
           lead="Every engagement opens here. We look at the operation as it actually runs before anyone talks about tools."
         />
         <CcReveal>
           <div className="ccs-cells ccs-svc-cells-4">
-            {problemRows.map((row, i) => (
+            {problemRows.map((row) => (
               <div key={row.title} className="ccs-cell ccs-svc-cell">
-                <span className="ccs-num">{num(i)}</span>
                 <h3 className="ccs-svc-cell-title">{row.title}</h3>
                 <p className="ccs-svc-cell-body">{row.body}</p>
               </div>
@@ -104,7 +103,7 @@ function ModesBand() {
   return (
     <section id="how" className="ccs-section ccs-svc-section">
       <div className="ccs-inner">
-        <Head label="02 · How we help" title="Four ways we work with a business." />
+        <Head label="How we help" title="Four ways we work with a business." />
         <CcReveal>
           <div className="ccs-cells ccs-svc-cells-4">
             {marketingPositioning.engagementModes.map((mode, i) => (
@@ -116,7 +115,6 @@ function ModesBand() {
                 className="ccs-cell ccs-svc-cell ccs-svc-mode ccs-svc-anchor"
               >
                 <span className="ccs-svc-cell-top">
-                  <span className="ccs-num">{num(i)}</span>
                   <ArrowUpRight aria-hidden width={16} height={16} />
                 </span>
                 <span className="ccs-label">{mode.label}</span>
@@ -138,19 +136,18 @@ function BuildBand() {
     <section id="build" className="ccs-section ccs-svc-section">
       <div className="ccs-inner">
         <Head
-          label="03 · What we build"
+          label="What we build"
           title="Systems people can picture."
           lead="Concrete examples of work we deliver. Most projects start with one of these."
         />
         <CcReveal>
           <div className="ccs-cells ccs-svc-build">
-            {buildGroups.map((group, i) => (
+            {buildGroups.map((group) => (
               <div
                 key={group.id}
                 id={group.legacyAnchor}
                 className="ccs-cell ccs-svc-cell ccs-svc-anchor"
               >
-                <span className="ccs-num">{num(i)}</span>
                 <h3 className="ccs-svc-cell-title">{group.title}</h3>
                 <ul className="ccs-svc-list">
                   {group.items.map((item) => (
@@ -171,16 +168,15 @@ function PlatformBand() {
     <section id="platform" className="ccs-section ccs-svc-section">
       <div className="ccs-inner">
         <Head
-          label="04 · When one workflow is not enough"
+          label="When one workflow is not enough"
           title="Give the business an operating layer."
           lead={commandCenterFraming}
         />
         <CcReveal>
           <div className="ccs-cells ccs-svc-cells-5">
-            {CATEGORY_META.map((category, i) => (
+            {CATEGORY_META.map((category) => (
               <div key={category.id} className="ccs-cell ccs-svc-cell">
                 <span className="ccs-svc-cell-top">
-                  <span className="ccs-num">{num(i)}</span>
                   <span className="ccs-svc-glyph" aria-hidden>
                     {category.glyph}
                   </span>
@@ -212,15 +208,14 @@ function StackBand() {
     <section id="stack" className="ccs-section ccs-svc-section">
       <div className="ccs-inner">
         <Head
-          label="05 · Built around your tools"
+          label="Built around your tools"
           title="We connect the business before we replace anything."
           lead="Most of what a business needs already exists somewhere in its stack. The first job is to make those systems pass information to each other."
         />
         <CcReveal>
           <div className="ccs-cells ccs-svc-cells-5">
-            {integrationGroups.map((group, i) => (
+            {integrationGroups.map((group) => (
               <div key={group.title} className="ccs-cell ccs-svc-cell">
-                <span className="ccs-num">{num(i)}</span>
                 <h3 className="ccs-svc-cell-title">{group.title}</h3>
                 <p className="ccs-svc-cell-body">{group.body}</p>
               </div>
@@ -240,7 +235,7 @@ function WorkBand() {
   return (
     <section id="work" className="ccs-section ccs-svc-section">
       <div className="ccs-inner">
-        <Head label="06 · Selected work" title="Real systems, running in real businesses." />
+        <Head label="Selected work" title="Real systems, running in real businesses." />
         <div className="ccs-svc-work-grid">
           {featured.map((project, i) => {
             if (!project) return null;
@@ -278,12 +273,11 @@ function ShapesBand() {
   return (
     <section id="shapes" className="ccs-section ccs-svc-section">
       <div className="ccs-inner">
-        <Head label="07 · Engagement shapes" title="How the work gets scoped." />
+        <Head label="Engagement shapes" title="How the work gets scoped." />
         <CcReveal>
           <div className="ccs-cells ccs-svc-cells-4">
-            {engagementShapes.map((shape, i) => (
+            {engagementShapes.map((shape) => (
               <div key={shape.title} className="ccs-cell ccs-svc-cell">
-                <span className="ccs-num">{num(i)}</span>
                 <h3 className="ccs-svc-cell-title">{shape.title}</h3>
                 <p className="ccs-svc-cell-body">{shape.body}</p>
               </div>
@@ -326,7 +320,7 @@ function ProcessBand() {
   return (
     <section id="process" className="ccs-section ccs-svc-section">
       <div className="ccs-inner">
-        <Head label="08 · The process" title="How an engagement works." />
+        <Head label="The process" title="How an engagement works." />
         <ol ref={listRef} className="ccs-svc-steps" style={{ ["--fill" as string]: 1 }}>
           {STEPS.map((s, i) => (
             <li key={s.t} className="ccs-svc-step" data-lit="">
@@ -431,7 +425,7 @@ function ServicesQuickNav() {
     <nav className="ccs-svc-nav" aria-label="Services page sections">
       <div className="ccs-inner">
         <div ref={quickNavRef} className="ccs-svc-nav-rail">
-          {SECTIONS.map((section, i) => (
+          {SECTIONS.map((section) => (
             <a
               key={section.id}
               href={`#${section.id}`}
@@ -439,7 +433,6 @@ function ServicesQuickNav() {
               onClick={() => setActiveId(section.id)}
               aria-current={activeId === section.id ? "location" : undefined}
             >
-              <span className="ccs-num">{num(i)}</span>
               {section.label}
             </a>
           ))}

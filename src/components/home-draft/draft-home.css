@@ -137,7 +137,7 @@
   min-height: var(--admin-control-height);
   gap: 2px;
   padding: var(--admin-segment-inset);
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--admin-surface-subtle);
   box-shadow: inset 0 0 0 1px var(--admin-hairline);
   user-select: none;
@@ -151,7 +151,7 @@
   gap: var(--admin-space-2);
   padding: 0 var(--admin-space-4);
   border: 0;
-  border-radius: 2px;
+  border-radius: 14px;
   background: transparent;
   color: var(--admin-muted);
   font: 600 var(--admin-text-label)/1.2 var(--admin-font);
@@ -911,7 +911,7 @@ html:has(.hd-home) {
   position: relative;
   min-width: 0;
   padding: 8px 10px;
-  border-radius: 3px;
+  border-radius: 20px;
 }
 .hb-stat::before {
   position: absolute;
@@ -991,7 +991,7 @@ html:has(.hd-home) {
   left: 16px;
   height: 2px;
   overflow: hidden;
-  border-radius: 2px;
+  border-radius: 14px;
   background: color-mix(in srgb, var(--admin-action-ink) 22%, transparent);
 }
 .hb-progress-fill {
@@ -1196,7 +1196,7 @@ html:has(.hd-home) {
   gap: 3px;
   width: 100%;
   height: 100%;
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--admin-surface);
   box-shadow:
     0 0 0 1.5px var(--hb-ring),
@@ -1331,7 +1331,7 @@ html:has(.hd-home) {
   width: max-content;
   max-width: 13.25rem;
   padding: 8px 12px 8px 8px;
-  border-radius: 3px;
+  border-radius: 20px;
   background: var(--admin-surface);
   box-shadow: var(--admin-card-raised-shadow);
 }
@@ -1341,7 +1341,7 @@ html:has(.hd-home) {
   place-items: center;
   width: 30px;
   height: 30px;
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--admin-accent-soft);
   color: var(--admin-accent);
 }
@@ -1534,7 +1534,7 @@ html:has(.hd-home) {
   place-items: center;
   width: 34px;
   height: 34px;
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--admin-action);
   color: var(--admin-action-ink);
 }
@@ -2186,7 +2186,7 @@ html:has(.hd-home) {
   .hb-node[data-kind="company"] .hb-body::after {
     position: absolute;
     inset: 0;
-    border-radius: 2px;
+    border-radius: 14px;
     box-shadow: 0 0 0 2px var(--admin-accent);
     content: "";
     opacity: 0;
@@ -2618,7 +2618,7 @@ html:has(.hd-home) {
 .ba-tag {
   align-self: flex-start;
   padding: 4px 12px;
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--admin-surface);
   box-shadow: var(--admin-shadow-border);
   color: var(--admin-muted);
@@ -2659,7 +2659,7 @@ html:has(.hd-home) {
   gap: var(--admin-space-2);
   min-height: 40px;
   padding: 0 var(--admin-space-3);
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--admin-surface);
   box-shadow: var(--admin-shadow);
   color: var(--admin-ink);
@@ -2724,7 +2724,7 @@ html:has(.hd-home) {
   gap: 6px;
   margin-left: auto;
   padding: 4px 12px;
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--admin-success-soft);
   color: var(--admin-success);
   font-size: var(--admin-text-label);
@@ -2771,7 +2771,7 @@ html:has(.hd-home) {
   place-items: center;
   width: 28px;
   height: 28px;
-  border-radius: 3px;
+  border-radius: 20px;
   background: var(--admin-surface);
   box-shadow: var(--admin-shadow-border);
   color: var(--admin-muted);
@@ -2793,7 +2793,7 @@ html:has(.hd-home) {
   width: 22px;
   height: 22px;
   margin-left: auto;
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--admin-success-soft);
   color: var(--admin-success);
 }
@@ -2839,7 +2839,7 @@ html:has(.hd-home) {
   width: 18px;
   height: 18px;
   padding: 11px;
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--admin-surface);
   box-shadow: var(--admin-shadow-border);
   color: var(--admin-muted);
@@ -3084,7 +3084,7 @@ html:has(.hd-home) {
   place-items: center;
   width: 32px;
   height: 32px;
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--admin-action);
   color: var(--admin-action-ink);
   font-size: 0.9375rem;
@@ -3142,7 +3142,7 @@ html:has(.hd-home) {
   gap: var(--admin-space-3);
   align-items: center;
   padding: var(--admin-space-3);
-  border-radius: 3px;
+  border-radius: 20px;
   background: var(--admin-surface-subtle);
 }
 .ps-row-icon {
@@ -3150,7 +3150,7 @@ html:has(.hd-home) {
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--admin-accent-soft);
   color: var(--admin-accent);
 }
@@ -3175,7 +3175,7 @@ html:has(.hd-home) {
 }
 .ps-row-badge {
   padding: 3px 10px;
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--admin-success-soft);
   color: var(--admin-success);
   font-size: var(--admin-text-caption);
@@ -3187,7 +3187,7 @@ html:has(.hd-home) {
   display: grid;
   gap: var(--admin-space-2);
   padding: var(--admin-space-4);
-  border-radius: 3px;
+  border-radius: 20px;
   background: var(--admin-surface-subtle);
 }
 /* In the panel the number's box takes whatever height the tallest phase leaves, so no phase
@@ -3217,7 +3217,7 @@ html:has(.hd-home) {
 .ps-bar {
   height: 8px;
   overflow: hidden;
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--admin-border);
 }
 .ps-bar-fill {
@@ -3366,7 +3366,7 @@ html:has(.hd-home) {
   left: 12.5%;
   height: 2px;
   overflow: hidden;
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--admin-border);
 }
 .ps-rail-fill {
@@ -3388,7 +3388,7 @@ html:has(.hd-home) {
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--admin-surface);
   box-shadow: var(--admin-shadow-border);
 }
@@ -3674,7 +3674,7 @@ html:has(.hd-home) {
   place-items: center;
   width: 48px;
   height: 48px;
-  border-radius: 3px;
+  border-radius: 20px;
   background: var(--admin-accent-soft);
   color: var(--admin-accent);
 }
@@ -3703,7 +3703,7 @@ html:has(.hd-home) {
   display: grid;
   gap: 4px;
   padding: var(--admin-space-4);
-  border-radius: 3px;
+  border-radius: 20px;
   background: var(--admin-surface-subtle);
 }
 .ap-draft p {
@@ -3795,7 +3795,7 @@ html:has(.hd-home) {
   width: 64px;
   height: 64px;
   margin-bottom: var(--admin-space-2);
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--admin-success-soft);
   color: var(--admin-success);
 }
@@ -3948,7 +3948,7 @@ html:has(.hd-home) {
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--admin-action);
   color: var(--admin-action-ink);
   font-family: var(--admin-title-font);
@@ -3997,7 +3997,7 @@ html:has(.hd-home) {
     height: 2px;
     margin: 0 calc(-1 * var(--admin-space-8)) 0 var(--admin-space-3);
     overflow: hidden;
-    border-radius: 2px;
+    border-radius: 14px;
     background: var(--admin-border);
   }
   .gs-step:last-child .gs-link {
@@ -4030,7 +4030,7 @@ html:has(.hd-home) {
 .gs-sheet {
   display: grid;
   overflow: hidden;
-  border-radius: 3px;
+  border-radius: 20px;
   background: var(--admin-surface);
   box-shadow: var(--admin-shadow-border);
 }
@@ -4079,7 +4079,7 @@ html:has(.hd-home) {
   gap: 2px;
   min-width: 0;
   padding: var(--admin-space-3) 10px;
-  border-radius: 3px;
+  border-radius: 20px;
   background: var(--admin-surface-subtle);
 }
 .gs-prop-icon {
@@ -4089,7 +4089,7 @@ html:has(.hd-home) {
   width: 28px;
   height: 28px;
   margin-bottom: 4px;
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--admin-surface);
   box-shadow: var(--admin-shadow-border);
   color: var(--admin-accent);
@@ -4145,7 +4145,7 @@ html:has(.hd-home) {
   gap: var(--admin-space-3);
   min-height: 40px;
   padding: 4px var(--admin-space-3);
-  border-radius: 3px;
+  border-radius: 20px;
   background: var(--admin-surface-subtle);
 }
 .gs-org-label {
@@ -4163,7 +4163,7 @@ html:has(.hd-home) {
   place-items: center;
   width: 22px;
   height: 22px;
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--admin-success-soft);
   color: var(--admin-success);
 }
@@ -4183,7 +4183,7 @@ html:has(.hd-home) {
   align-items: center;
   gap: var(--admin-space-3);
   padding: var(--admin-space-2) var(--admin-space-3);
-  border-radius: 3px;
+  border-radius: 20px;
   background: var(--admin-surface-subtle);
 }
 .gs-out-icon {
@@ -4191,7 +4191,7 @@ html:has(.hd-home) {
   place-items: center;
   width: 32px;
   height: 32px;
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--admin-accent-soft);
   color: var(--admin-accent);
 }
@@ -4223,7 +4223,7 @@ html:has(.hd-home) {
 }
 .gs-out-ok {
   padding: 4px var(--admin-space-3);
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--admin-action);
   color: var(--admin-action-ink);
   font-size: 0.8125rem;
@@ -4236,7 +4236,7 @@ html:has(.hd-home) {
   align-items: center;
   gap: 4px;
   padding: 4px 10px;
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--admin-success-soft);
   color: var(--admin-success);
   font-size: var(--admin-text-caption);
@@ -4506,7 +4506,7 @@ html:has(.hd-home) {
   place-items: center;
   width: 40px;
   height: 40px;
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--admin-surface-subtle);
   color: var(--admin-ink);
 }
@@ -4604,7 +4604,7 @@ html:has(.hd-home) {
   width: 9px;
   height: 9px;
   border: 1px solid color-mix(in srgb, var(--band-ink) 40%, transparent);
-  border-radius: 3px;
+  border-radius: 20px;
 }
 .cta-line[data-side="left"]::after {
   right: 0;
@@ -5085,7 +5085,7 @@ html:has(.hd-home) {
   .landing-js .ps-row {
     gap: 10px;
     padding: 6px 10px;
-    border-radius: 3px;
+    border-radius: 20px;
   }
   .landing-js .ps-row-icon {
     width: 28px;
@@ -5175,7 +5175,7 @@ html:has(.hd-home) {
   place-items: center;
   width: 64px;
   height: 64px;
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--admin-surface);
   color: var(--admin-success);
   transform: scale(calc(0.5 + var(--swipe, 0) * 0.5));
@@ -5193,7 +5193,7 @@ html:has(.hd-home) {
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 2px;
+  border-radius: 14px;
   background: var(--admin-surface);
   box-shadow: var(--admin-card-raised-shadow);
   color: var(--admin-ink);
@@ -5228,7 +5228,7 @@ html:has(.hd-home) {
   .ap-card-icon {
     width: 40px;
     height: 40px;
-    border-radius: 3px;
+    border-radius: 20px;
   }
   .ap-card-glyph {
     width: 20px;
@@ -5580,344 +5580,113 @@ html:has(.hd-home) {
   }
 }
 
-/* ── The Command Center skin ──────────────────────────────────────────────────────────────────────
-   The motion above is the archived engine's; the look below is Accelerate's own instrument (the
-   Accelerate mode of the Command Center and the demo page): square geometry, hairline rules, an ink
-   window bar, mono uppercase labels, a pulse of large numerals, rows that need a person carry an
-   ink rail, and the one accent (gold) marks only what the system did. */
+/* ── The calm finish ──────────────────────────────────────────────────────────────────────────────
+   The motion above is the archived engine's; the look is Accelerate's own: one sans for every label
+   (sentence case), soft geometry, white surfaces on warm paper with a quiet border, no dot grids or
+   ink rails, and gold only where the system finished something. Matches src/components/cc-skin. */
 .hd-home {
-  --hd-mono: var(--font-mono-face), ui-monospace, monospace;
-}
-.hb {
-  /* Inside the board, finished work is the accent: the system acted. */
   --admin-success: var(--admin-accent);
   --admin-success-soft: var(--admin-accent-soft);
-  --hb-lift: 0 10px 24px -16px color-mix(in srgb, var(--admin-ink) 28%, transparent);
-  box-shadow:
-    0 0 0 1px var(--admin-border),
-    0 30px 60px -30px color-mix(in srgb, var(--admin-ink) 22%, transparent);
+  --admin-canvas: #f7f6f2;
+  --admin-accent: #8a6412;
+  --admin-accent-soft: color-mix(in srgb, #c69a3a 14%, transparent);
+  --admin-control-height: 48px;
+  --admin-control-radius: 999px;
+  --admin-radius-control: 14px;
+  --admin-radius-surface: 20px;
+  --admin-radius-container: 28px;
+  --admin-radius-pill: 999px;
+  --admin-border: color-mix(in srgb, var(--admin-ink) 11%, transparent);
+  --admin-shadow-border: inset 0 0 0 1px var(--admin-border);
+  --admin-shadow-border-hover: inset 0 0 0 1px color-mix(in srgb, var(--admin-ink) 28%, transparent);
 }
-.hb-bar,
-.hb-stat dt,
-.hb-tab,
-.hb-pill-label,
-.hb-badge,
-.hb-chip,
-.hb-node[data-kind="company"] .hb-label {
-  font-family: var(--hd-mono);
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+:is([data-theme="dark"], [data-theme="operator"]) .hd-home {
+  --admin-canvas: #0f0f0e;
+  --admin-accent: #e2b65a;
+  --admin-accent-soft: color-mix(in srgb, #e2b65a 15%, transparent);
 }
-
-/* The window bar: ■ COMMAND CENTER on the left, an outlined tag on the right. */
-.hb-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--admin-space-3);
-  min-height: 44px;
-  padding: 0 var(--admin-space-4);
-  border-bottom: 1px solid var(--admin-rule);
-  color: var(--admin-muted);
-  font-size: 11px;
-  line-height: 1;
-}
-.hb-bar-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--admin-ink);
-}
-.hb-bar-mark {
-  width: 8px;
-  height: 8px;
-  background: var(--admin-ink);
-}
-.hb-bar-tag {
-  padding: 5px 8px;
-  border-radius: 2px;
-  box-shadow: inset 0 0 0 1px var(--admin-border);
-}
-
-/* The pulse: four cells split by hairlines, a mono label over a large numeral. The phase in focus
-   carries a gold tick along its top edge. */
-.hb-top {
-  gap: 0;
-  padding: 0;
-}
-.hb-stats {
-  gap: 0;
-  border-bottom: 1px solid var(--admin-rule);
-}
-.hb-stat {
-  padding: 16px var(--admin-space-4) 18px;
-  border-radius: 0;
-}
-.hb-stat + .hb-stat {
-  box-shadow: inset 1px 0 0 var(--admin-rule);
-}
-.hb-stat::before {
-  inset: 0 0 auto;
-  height: 2px;
-  border-radius: 0;
-  background: var(--admin-accent);
-}
-.hb-stat dt {
-  font-size: 11px;
-  line-height: 1.3;
-}
-.hb-stat dd {
-  margin-top: 10px;
-  font-size: 2rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-
-/* The tabs: numbered cells on one hairline row, like the demo page's steps. The active cell is a
-   quiet fill with an ink rule under it, and its timer runs along that rule in gold. */
-.hb-tabs {
-  padding: 0;
-  border-radius: 0;
-  background: transparent;
-  border-bottom: 1px solid var(--admin-rule);
-}
-.hb-slide {
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 25%;
-  border-radius: 0;
-  background: var(--admin-surface-subtle);
-  box-shadow: inset 0 -2px 0 var(--admin-ink);
-}
-.hb-progress {
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 2px;
-  border-radius: 0;
-  background: transparent;
-}
-.hb-progress-fill {
-  background: var(--admin-accent);
-}
-.hb-tab {
-  justify-content: flex-start;
-  gap: 10px;
-  min-height: 52px;
-  padding: 0 var(--admin-space-4);
-  border-radius: 0;
-  color: var(--admin-muted);
-  font-size: 11px;
-}
-.hb-tab + .hb-tab {
-  box-shadow: inset 1px 0 0 var(--admin-rule);
-}
-.hb-tab[aria-selected="true"] {
-  color: var(--admin-ink);
-}
-.hb-tab-icon {
+/* No ambient dot grids anywhere. */
+.landing-sheet::before,
+.landing-sheet::after,
+.ba-panel--today::before,
+.ba-compare[data-phone="true"]::before {
   display: none;
 }
-.hb-tab-num {
-  color: color-mix(in srgb, var(--admin-muted) 72%, transparent);
+.ba-panel--today {
+  background-image: none;
 }
-
-/* Nodes: square tiles on hairlines. The business is the ink tile with the Accelerate mark. */
-.hb-body {
-  border-radius: 4px;
+/* The hero buttons match the kit's. */
+.hd-home .lh-cta {
+  min-height: 52px;
+  padding: 0 26px;
+  font-size: 1rem;
+}
+/* Step numbers are quiet numerals in a soft disc. */
+.ps-step-num,
+.gs-num {
+  background: var(--admin-surface-subtle);
+  color: var(--admin-ink);
+  border-radius: 50%;
+  font-family: var(--admin-font);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+/* Panels and cards: soft, lifted surfaces. */
+:is(.ba-panel, .ps-panel, .gs-card, .ba-point, .ap-counter, .ap-card) {
+  border: 0;
   box-shadow:
-    0 0 0 1px var(--admin-border),
-    var(--hb-lift);
+    0 1px 2px color-mix(in srgb, var(--admin-ink) 4%, transparent),
+    0 12px 32px -14px color-mix(in srgb, #2a2210 22%, transparent),
+    0 32px 70px -34px color-mix(in srgb, #2a2210 20%, transparent);
 }
-.hb-node[data-kind="company"] .hb-body {
-  gap: 12px;
-  background: var(--admin-action);
-  color: var(--admin-action-ink);
+:is([data-theme="dark"], [data-theme="operator"])
+  :is(.ba-panel, .ps-panel, .gs-card, .ba-point, .ap-counter, .ap-card) {
   box-shadow:
-    0 0 0 1px var(--admin-action),
-    0 18px 40px -18px color-mix(in srgb, var(--admin-ink) 45%, transparent);
+    0 0 0 1px color-mix(in srgb, var(--admin-ink) 8%, transparent),
+    0 30px 60px -30px rgba(0, 0, 0, 0.85);
 }
-.hb-icon--company {
-  width: 44px;
-  height: 22px;
-  fill: var(--admin-action-ink);
-}
-.hb-node[data-kind="company"] .hb-label {
-  font-size: 11px;
-  letter-spacing: 0.14em;
-}
-.hb-node[data-kind="pill"] .hb-body {
-  gap: 8px;
-  padding: 8px 11px 8px 10px;
-  border-radius: 2px;
-}
-.hb-pill-label {
-  font-size: 11px;
-}
-.hb-sel {
-  box-shadow:
-    0 0 0 1.5px var(--admin-ink),
-    0 0 0 6px var(--admin-accent-soft);
-}
-.hb-chip {
-  padding: 3px 7px 3px 5px;
-  border-radius: 2px;
-  background: var(--admin-accent);
-  color: var(--admin-surface);
-  font-size: 10.5px;
-}
-
-/* Event cards: an entry in the activity stream, on a hairline card. */
-.hb-card-body {
-  border-radius: 3px;
-  box-shadow:
-    0 0 0 1px var(--admin-border),
-    0 14px 30px -18px color-mix(in srgb, var(--admin-ink) 32%, transparent);
-}
-.hb-card-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 2px;
-}
-
-/* The approval: a Today row. An ink rail while it waits on a person (hollow mark), a gold rail and a
-   filled mark once the system has done it. */
-.hb-approval-body {
-  padding-left: calc(var(--admin-space-4) + 2px);
-  border-radius: 0;
-  background: var(--admin-surface);
-  box-shadow:
-    inset 2px 0 0 var(--admin-ink),
-    0 0 0 1px var(--admin-rule);
-}
-.hb-approval:not([data-state="ask"]) .hb-approval-body {
-  box-shadow:
-    inset 2px 0 0 var(--admin-accent),
-    0 0 0 1px var(--admin-rule);
-}
-.hb-badge {
-  gap: 8px;
-  padding: 0;
-  background: none;
-  color: var(--admin-muted);
-  font-size: 11px;
-}
-.hb-badge::before {
-  width: 8px;
-  height: 8px;
-  background: none;
-  box-shadow: inset 0 0 0 1.5px currentcolor;
-}
-.hb-badge[data-tone="done"] {
-  background: none;
-  color: var(--admin-accent);
-}
-.hb-badge[data-tone="done"]::before {
-  background: currentcolor;
-  box-shadow: none;
-}
-.hb-approve-icon {
-  stroke-width: 2.25;
-}
-
-/* The ask bar: the Command Center's Ask AI field. */
-.hb-askbar,
-.hb-bubble {
-  border-radius: 2px;
-}
-
-/* Narrow boards: the numbers step aside so four labels stay on one line. */
-@container hb (max-width: 639px) {
-  .hb-stat dd {
-    font-size: 1.5rem;
+/* Cards drift a little, each on its own beat, so the page breathes. */
+@media (prefers-reduced-motion: no-preference) {
+  .gs-card,
+  :is(.ba-point, .ap-counter):not([data-reveal]),
+  .landing-js :is(.ba-point, .ap-counter)[data-revealed] {
+    animation: hd-drift 8s ease-in-out 700ms infinite;
   }
-  .hb-tab {
-    justify-content: center;
-    padding-inline: 4px;
-    font-size: 10.5px;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
+  :is(.ba-point, .gs-card):nth-child(2) {
+    animation-delay: -2.6s;
   }
-  .hb-tab-num {
-    display: none;
+  :is(.ba-point, .gs-card):nth-child(3) {
+    animation-delay: -5.2s;
   }
 }
-
-/* The sections speak the same instrument: finished work is gold, small labels and badges use the
-   mono label face, step numbers are numbered cells, and every waiting card carries the ink rail. */
-.hd-home {
-  --admin-success: var(--admin-accent);
-  --admin-success-soft: var(--admin-accent-soft);
+@keyframes hd-drift {
+  50% {
+    transform: translateY(-6px);
+  }
 }
-:is(
-    .ba-tag,
-    .ba-badge,
-    .ps-row-badge,
-    .ps-metric-label,
-    .ps-step-name,
-    .gs-out-sent,
-    .gs-org-label,
-    .ap-counter-label,
-    .ap-draft-label,
-    .ap-approve-label--done,
-    .ba-caption-text
-  ) {
-  font-family: var(--hd-mono);
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 11px;
-}
-:is(.ba-badge, .ps-row-badge, .gs-out-sent) {
-  font-size: 10.5px;
-}
-:is(.ps-step-num, .gs-num) {
-  font-family: var(--hd-mono);
-  font-weight: 500;
-  letter-spacing: 0.04em;
-}
-.ap-card {
-  box-shadow:
-    inset 2px 0 0 var(--admin-ink),
-    0 0 0 1px var(--admin-border),
-    0 24px 50px -28px color-mix(in srgb, var(--admin-ink) 30%, transparent);
-}
-:is(.ba-panel, .ps-panel, .gs-card, .ba-point, .ap-counter) {
-  box-shadow:
-    0 0 0 1px var(--admin-border),
-    0 24px 50px -30px color-mix(in srgb, var(--admin-ink) 22%, transparent);
-}
-/* Numerals line up across the pulse even when one label runs to two lines. */
+/* Numerals line up even when one label runs to two lines. */
 .hb-stat {
   display: flex;
   flex-direction: column;
 }
-.hb-stat dd {
-  margin-top: auto;
-  padding-top: 10px;
-}
-/* After dark the business stays an ink tile, outlined, so it never glares. */
-:is([data-theme="dark"], [data-theme="operator"]) .hd-home .hb-node[data-kind="company"] .hb-body {
-  background: #0c0c0b;
-  color: var(--admin-ink);
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--admin-ink) 38%, transparent),
-    0 18px 40px -18px rgba(0, 0, 0, 0.7);
-}
-:is([data-theme="dark"], [data-theme="operator"]) .hd-home .hb-icon--company {
-  fill: var(--admin-ink);
-}
-
-/* Phone polish. The phase tiles are narrow on a phone, so their labels step down a little and keep
-   clear of the tile's edge; the before/after switch meets the 44px tap target. */
-@container hb (max-width: 419px) {
-  .hb-node[data-kind="phase"] .hb-label {
-    font-size: 0.6875rem;
-    letter-spacing: -0.02em;
-  }
-}
 .ba-compare[data-phone="true"] .ba-switch > button {
   min-height: 44px;
+}
+/* The phase stepper: round nodes; a reached phase fills soft gold, the one in focus carries a thin
+   gold ring. */
+.ps-node {
+  border-radius: 50%;
+}
+.ps-node-fill {
+  background: color-mix(in srgb, #c69a3a 22%, var(--admin-surface));
+}
+.ps-node-icon--on {
+  color: var(--admin-accent);
+}
+.ps-node::after {
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, #c69a3a 70%, transparent);
+}
+/* The closing block is quiet: no drifting dots or travelling lines. */
+.hd-cta .cta-motif {
+  display: none;
 }

@@ -14,9 +14,8 @@ import {
 /**
  * Floating "book a call" dock — shows on desktop and mobile alike once the
  * visitor scrolls past the hero. Hidden near the page bottom (the footer CTA
- * covers that) and on routes where it's redundant (contact), wrong (admin),
- * or replaced by a page-scoped equivalent (command-center has its own bottom
- * nav with the booking button built in — see CommandCenterNav). Event pages
+ * covers that) and on routes where it's redundant (contact) or wrong (admin).
+ * Event pages
  * keep their own registration and confirmation actions unobstructed.
  *
  * Coordinates with the chat bubble via `document.body[data-mcta]` — a CSS rule
@@ -37,8 +36,7 @@ export function Dock({ content = websiteDockContent }: { content?: WebsiteDock }
     !content.visible ||
     isApplicationWorkspace(pathname) ||
     /^\/(?:t\/[^/]+\/)?events(?:\/|$)/.test(pathname) ||
-    pathname.startsWith("/contact") ||
-    pathname.startsWith("/command-center");
+    pathname.startsWith("/contact");
 
   useEffect(() => {
     if (hiddenRoute) return;
@@ -92,7 +90,7 @@ export function Dock({ content = websiteDockContent }: { content?: WebsiteDock }
               : { type: "spring", damping: 28, stiffness: 280, mass: 0.65 }
           }
           data-dock
-          className="fixed inset-x-0 bottom-0 z-[950] flex items-center gap-3 border-t border-white/10 py-3 pl-5 pr-3 sm:inset-x-auto sm:bottom-5 sm:left-1/2 sm:w-max sm:-translate-x-1/2 sm:gap-4.5 sm:border sm:border-white/[0.16] sm:py-2.5 sm:pl-5.5 sm:pr-2.5 sm:shadow-[0_20px_60px_rgba(0,0,0,0.34)]"
+          className="fixed inset-x-0 bottom-0 z-[950] flex items-center gap-3 border-t border-white/10 py-3 pl-5 pr-3 sm:inset-x-auto sm:bottom-5 sm:left-1/2 sm:w-max sm:-translate-x-1/2 sm:gap-4.5 sm:border sm:border-white/[0.16] sm:py-2.5 sm:pl-5.5 sm:pr-2.5 sm:rounded-full sm:shadow-[0_20px_60px_rgba(0,0,0,0.34)]"
           style={{
             paddingBottom: "max(12px, env(safe-area-inset-bottom))",
             backgroundColor: "rgba(11,11,11,0.94)",
@@ -104,14 +102,14 @@ export function Dock({ content = websiteDockContent }: { content?: WebsiteDock }
             <b className="font-display text-[13.5px] font-medium tracking-[-0.01em] text-[var(--paper)]">
               {content.heading}
             </b>
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.13em] text-[rgba(251,251,250,0.5)]">
+            <span className="text-[12.5px] text-[rgba(251,251,250,0.62)]">
               {content.detail}
             </span>
           </div>
           <Link
             href={content.ctaHref}
             onClick={() => trackConversion("Strategy Call CTA Clicked", { location: "dock" })}
-            className="btn btn-inv shrink-0 whitespace-nowrap !px-5 !py-3 !text-[11px]"
+            className="btn btn-inv btn-sm shrink-0 whitespace-nowrap"
           >
             {content.ctaLabel}{" "}
             <span className="arw" aria-hidden="true">

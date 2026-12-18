@@ -11,13 +11,11 @@
   align-items: center;
   min-height: 44px;
   padding: 0 14px;
-  border-radius: 2px;
+  border-radius: 999px;
   box-shadow: inset 0 0 0 1px var(--ccs-border);
   background: var(--ccs-surface);
   color: var(--ccs-ink);
-  font: 500 11px/1 var(--ccs-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: 500 0.8125rem/1 var(--body);
   text-decoration: none;
 }
 .ccs-ind-chip:hover {
@@ -84,9 +82,7 @@
   align-items: center;
   min-height: 44px;
   color: var(--ccs-ink);
-  font: 500 11px/1.2 var(--ccs-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: 500 0.8125rem/1.2 var(--body);
   text-decoration: underline;
   text-decoration-color: var(--ccs-border);
   text-underline-offset: 4px;

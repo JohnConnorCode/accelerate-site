@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import "@/components/cc-skin/cc-skin.css";
 import { landing } from "@/content/home-draft";
 import { HOW_IT_WORKS_ID } from "@/content/home-draft-sections";
 import { LandingEffects } from "./LandingEffects";
@@ -10,7 +11,7 @@ import { FinalCta } from "./sections/FinalCta";
 import { GetStarted } from "./sections/GetStarted";
 import { PhaseStory } from "./sections/PhaseStory";
 import { Questions } from "./sections/Questions";
-import { HeroBoard } from "./visuals/HeroBoard";
+import { HeroFlow } from "./visuals/HeroFlow";
 import { HeroTitle } from "./visuals/HeroTitle";
 import "./draft-home.css";
 
@@ -43,7 +44,9 @@ function Hero() {
           </div>
         </div>
         <div className="landing-hero-visual" data-lift="">
-          <HeroBoard scene={hero.scene} />
+          <div className="ccs-skin ccs-skin--bare">
+            <HeroFlow />
+          </div>
         </div>
       </div>
     </section>
