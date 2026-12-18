@@ -56,6 +56,11 @@ const marketingPages = [
 const nextConfig: NextConfig = {
   // Public source identity only. Kept in the artifact so deployed forks need no Git checkout.
   env: { ACCELERATE_CORE_IDENTITY: JSON.stringify(sourceIdentity(__dirname)) },
+
+  // Next's required TypeScript pass checks the application only, which keeps it
+  // inside the gate's 2 GiB heap. `npm run typecheck`, which CI runs before every
+  // build, still checks scripts and every other file in tsconfig.json.
+  typescript: { tsconfigPath: "tsconfig.build.json" },
   ...(linkedNodeModules ? { turbopack: { root: turbopackRoot } } : {}),
   // Allows browser verification to use an isolated artifact when another local
   // worktree process is building concurrently. Production remains on `.next`.
