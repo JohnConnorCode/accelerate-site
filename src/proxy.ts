@@ -13,12 +13,12 @@ import { isMarketingPath, marketingSiteOrigin } from "@/lib/marketing-split";
 
 export async function proxy(request: NextRequest) {
   // A marketing page comes from the accelerate-web project. When the app's own client router asks
-  // for one (its requests carry the app's deployment id; the marketing project's do not), answer
-  // without a flight payload so the browser loads the page in full instead of trying to render
-  // another application's payload.
+  // for one, answer without a flight payload so the browser loads the page in full instead of
+  // trying to render (or prefetch the scripts of) another application's payload. Next strips the
+  // router's own headers before this proxy runs, but its fetches still carry x-deployment-id; a
+  // document request never does, and the marketing project's router sends none.
   if (
     marketingSiteOrigin() &&
-    request.headers.has("rsc") &&
     request.headers.has("x-deployment-id") &&
     isMarketingPath(request.nextUrl.pathname)
   ) {
