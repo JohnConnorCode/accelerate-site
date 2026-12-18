@@ -167,7 +167,10 @@ export function BeforeAfter() {
     const frame = box.getBoundingClientRect();
     const centre = (element: HTMLElement) => {
       const rect = element.getBoundingClientRect();
-      return { x: rect.left + rect.width / 2 - frame.left, y: rect.top + rect.height / 2 - frame.top };
+      return {
+        x: rect.left + rect.width / 2 - frame.left,
+        y: rect.top + rect.height / 2 - frame.top,
+      };
     };
     const from = centre(back ? slot : chip);
     const via = centre(hub);
@@ -273,7 +276,10 @@ export function BeforeAfter() {
     flights.current = [];
     const box = root.current;
     if (!box || calm) return;
-    const centre = (rect: DOMRect) => ({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
+    const centre = (rect: DOMRect) => ({
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2,
+    });
     box.querySelectorAll<HTMLElement>(".ba-piece").forEach((piece, index) => {
       const slot = box.querySelector<HTMLElement>(`[data-ba-row="${index}"] .ba-row-icon`);
       if (!slot || typeof piece.animate !== "function") return;
@@ -301,7 +307,10 @@ export function BeforeAfter() {
       flights.current.push(animation);
       if (forward) {
         landTimers.current.push(
-          window.setTimeout(() => setLanded((count) => Math.max(count, index + 1)), index * GAP + FLY * 0.8),
+          window.setTimeout(
+            () => setLanded((count) => Math.max(count, index + 1)),
+            index * GAP + FLY * 0.8,
+          ),
         );
       }
     });
@@ -312,7 +321,10 @@ export function BeforeAfter() {
   // Self-flip while the card is on screen and nobody is holding a pair.
   useEffect(() => {
     if (!phone || calm || !auto || !onScreen || !tabOn || held !== null) return;
-    const timer = window.setTimeout(() => setMode((current) => (current === "today" ? "after" : "today")), FLIP_MS);
+    const timer = window.setTimeout(
+      () => setMode((current) => (current === "today" ? "after" : "today")),
+      FLIP_MS,
+    );
     return () => window.clearTimeout(timer);
   }, [phone, calm, auto, onScreen, tabOn, held, mode]);
 
@@ -367,7 +379,8 @@ export function BeforeAfter() {
   const rowsIn = mode === "today" ? 0 : calm ? copy.tools.length : landed;
   const lit = held !== null ? held : running ? view.lit : null;
   const named = held !== null ? held : running ? view.named : null;
-  const landedNow = held !== null ? view.lit === held && view.landed : running ? view.landed : false;
+  const landedNow =
+    held !== null ? view.lit === held && view.landed : running ? view.landed : false;
   const pair = (index: number) => {
     const tool = copy.tools[index]!;
     return `${tool.label} ${copy.link.become} ${tool.lands}`;
@@ -412,7 +425,12 @@ export function BeforeAfter() {
                     <li
                       key={tool.label}
                       className="ba-piece"
-                      style={{ ...step("i", index), ...step("x", at.x), ...step("y", at.y), ...step("r", at.r) }}
+                      style={{
+                        ...step("i", index),
+                        ...step("x", at.x),
+                        ...step("y", at.y),
+                        ...step("r", at.r),
+                      }}
                     >
                       <span className="ba-drift">
                         <span
@@ -444,7 +462,11 @@ export function BeforeAfter() {
                 {copy.link.rest}
               </span>
               {copy.tools.map((tool, index) => (
-                <span key={tool.label} className="ba-say" data-on={named === index ? "true" : undefined}>
+                <span
+                  key={tool.label}
+                  className="ba-say"
+                  data-on={named === index ? "true" : undefined}
+                >
                   {tool.label}
                   <ArrowRight className="ba-say-icon" aria-hidden />
                   {tool.lands}

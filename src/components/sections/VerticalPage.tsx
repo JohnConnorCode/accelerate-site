@@ -27,7 +27,9 @@ export function VerticalPage({ vertical }: { vertical: Vertical }) {
           track: `industry_${vertical.slug}_hero`,
         }}
         secondary={{ label: "Explore the recipes", href: "#workflow-recipes" }}
-        titleFit={Math.ceil(Math.max(vertical.heroHeadlineWhite.length, vertical.heroHeadlineGold.length) * 0.5)}
+        titleFit={Math.ceil(
+          Math.max(vertical.heroHeadlineWhite.length, vertical.heroHeadlineGold.length) * 0.5,
+        )}
       >
         <LiveWindow {...industryLiveWindow(vertical)} minRows={5} />
       </CcHero>
@@ -96,7 +98,11 @@ export function VerticalPage({ vertical }: { vertical: Vertical }) {
       ) : null}
 
       {recipes.length ? (
-        <section className="ccs-section" id="workflow-recipes" aria-labelledby="workflow-recipes-title">
+        <section
+          className="ccs-section"
+          id="workflow-recipes"
+          aria-labelledby="workflow-recipes-title"
+        >
           <div className="ccs-inner">
             <CcReveal>
               <div className="ccs-section-head">

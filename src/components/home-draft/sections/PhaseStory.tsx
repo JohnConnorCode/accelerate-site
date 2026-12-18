@@ -127,12 +127,7 @@ function Metric({ metric, run }: { metric: PhaseMetric; run: boolean }) {
     <div className="ps-metric">
       <p className="ps-metric-label">{metric.label}</p>
       <p className="ps-metric-value">
-        <Count
-          value={metric.value}
-          prefix={metric.prefix}
-          suffix={metric.suffix}
-          run={run}
-        />
+        <Count value={metric.value} prefix={metric.prefix} suffix={metric.suffix} run={run} />
       </p>
       {metric.kind === "bar" && (
         <>
@@ -201,8 +196,11 @@ export function PhaseStory() {
       let rootMargin = "-45% 0px -45% 0px";
       if (phone) {
         const view = window.innerHeight;
-        const header = document.querySelector<HTMLElement>(".landing-header")?.getBoundingClientRect().height ?? 64;
-        const panel = document.querySelector<HTMLElement>(".ps-sticky")?.getBoundingClientRect().height ?? 0;
+        const header =
+          document.querySelector<HTMLElement>(".landing-header")?.getBoundingClientRect().height ??
+          64;
+        const panel =
+          document.querySelector<HTMLElement>(".ps-sticky")?.getBoundingClientRect().height ?? 0;
         const middle = Math.round((header + panel + view) / 2);
         rootMargin = `-${Math.max(0, middle - 16)}px 0px -${Math.max(0, view - middle - 16)}px 0px`;
       }

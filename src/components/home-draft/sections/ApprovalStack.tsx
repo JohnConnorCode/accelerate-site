@@ -7,7 +7,10 @@ import { sections, type ApprovalCard } from "@/content/home-draft-sections";
 import { haptic, usePhone } from "./phone";
 import { reveal, step } from "./reveal";
 
-const icons: Record<ApprovalCard["icon"], ComponentType<{ className?: string; "aria-hidden"?: boolean }>> = {
+const icons: Record<
+  ApprovalCard["icon"],
+  ComponentType<{ className?: string; "aria-hidden"?: boolean }>
+> = {
   bell: Bell,
   wrench: CalendarCheck,
   lease: FileText,
@@ -313,7 +316,10 @@ export function ApprovalStack() {
                         <span className="ap-approve-label ap-approve-label--idle">
                           {copy.approve}
                         </span>
-                        <span className="ap-approve-label ap-approve-label--done" aria-hidden="true">
+                        <span
+                          className="ap-approve-label ap-approve-label--done"
+                          aria-hidden="true"
+                        >
                           <Check className="ap-approve-check" aria-hidden />
                           {copy.approved}
                         </span>

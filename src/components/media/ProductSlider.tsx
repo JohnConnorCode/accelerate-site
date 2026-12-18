@@ -149,11 +149,7 @@ export function ProductSlider({
       )}
 
       <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-        <p
-          aria-live="polite"
-          aria-atomic="true"
-          className="text-[13px] text-mid"
-        >
+        <p aria-live="polite" aria-atomic="true" className="text-[13px] text-mid">
           {slide.caption}
         </p>
         <Link

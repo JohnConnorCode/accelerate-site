@@ -49,10 +49,10 @@ export function QuestionItem({
     if (opening) details.open = true;
     const to = opening ? details.offsetHeight : summary.offsetHeight;
     details.style.overflow = "hidden";
-    const frame = details.animate(
-      [{ height: `${from}px` }, { height: `${to}px` }],
-      { duration: OPEN_MS, easing: EASE },
-    );
+    const frame = details.animate([{ height: `${from}px` }, { height: `${to}px` }], {
+      duration: OPEN_MS,
+      easing: EASE,
+    });
     const words = text.animate(
       opening
         ? [

@@ -31,14 +31,19 @@ export default async function ComparePage() {
         eyebrow="Command Center · Compare"
         lines={["Match the platform", "to the work you need."]}
         sub="Start with a complete business workflow, the systems it needs to reach and who will operate it. A CRM, an ERP, an automation builder and a custom business platform solve overlapping needs with different starting points."
-        primary={{ label: "Book a free strategy session", href: "/contact", track: "command_center_compare_hero" }}
+        primary={{
+          label: "Book a free strategy session",
+          href: "/contact",
+          track: "command_center_compare_hero",
+        }}
         secondary={{ label: "Explore current capabilities", href: "/command-center/features" }}
         titleFit={12}
       >
         <LiveWindow {...compareLiveWindow} minRows={3} />
         <p className="ccs-product-note" style={{ margin: "20px auto 0", textAlign: "center" }}>
           Reviewed {comparisonReviewedAt}. Competitor descriptions come from their official pages.
-          Recommendations are our assessment of fit; evaluate current capabilities in your own trial.
+          Recommendations are our assessment of fit; evaluate current capabilities in your own
+          trial.
         </p>
       </CcHero>
       <section className="ccs-section">
@@ -51,19 +56,22 @@ export default async function ComparePage() {
               <h2 className="ccs-h2">Where Command Center fits</h2>
               <p className="ccs-lead">
                 Choose it when you want connected customer operations and the ability to adapt the
-                application: contacts, sales, delivery, billing and marketing provide a base for your
-                own workflows and Apps. The MIT-licensed source lets your team control the deployment
-                and implementation.
+                application: contacts, sales, delivery, billing and marketing provide a base for
+                your own workflows and Apps. The MIT-licensed source lets your team control the
+                deployment and implementation.
               </p>
             </div>
           </CcReveal>
           <div className="ccs-product-grid">
             <CcReveal>
-              <article className="ccs-card ccs-card--rail ccs-product-card" style={{ height: "100%" }}>
+              <article
+                className="ccs-card ccs-card--rail ccs-product-card"
+                style={{ height: "100%" }}
+              >
                 <h3 className="ccs-h3">Start with working business capabilities</h3>
                 <p>
-                  Combine core records with optional Apps and configured providers. Verify one useful
-                  workflow, then extend it around your process.
+                  Combine core records with optional Apps and configured providers. Verify one
+                  useful workflow, then extend it around your process.
                 </p>
                 <Link href="/command-center/features" className="ccs-product-link">
                   Explore current capabilities
@@ -71,12 +79,15 @@ export default async function ComparePage() {
               </article>
             </CcReveal>
             <CcReveal delay={100}>
-              <article className="ccs-card ccs-card--rail ccs-product-card" style={{ height: "100%" }}>
+              <article
+                className="ccs-card ccs-card--rail ccs-product-card"
+                style={{ height: "100%" }}
+              >
                 <h3 className="ccs-h3">Plan who will build and operate it</h3>
                 <p>
                   Self-hosting needs technical ownership of setup, updates, providers and recovery.
-                  Accelerate can implement and operate an agreed solution. Hosting and provider usage
-                  remain part of the scope.
+                  Accelerate can implement and operate an agreed solution. Hosting and provider
+                  usage remain part of the scope.
                 </p>
                 <Link href="/docs/self-hosting" className="ccs-product-link">
                   Understand implementation requirements

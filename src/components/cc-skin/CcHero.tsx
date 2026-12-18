@@ -43,7 +43,10 @@ export function CcHero({
 }) {
   const titleId = `${id}-title`;
   const copy = (
-    <div className="ccs-hero-copy" style={titleFit ? ({ "--ccs-title-fit": titleFit } as CSSProperties) : undefined}>
+    <div
+      className="ccs-hero-copy"
+      style={titleFit ? ({ "--ccs-title-fit": titleFit } as CSSProperties) : undefined}
+    >
       {eyebrow ? <p className="ccs-label ccs-hero-eyebrow">{eyebrow}</p> : null}
       <CcTitle lines={lines} id={titleId} />
       {sub ? <p className="ccs-sub">{sub}</p> : null}

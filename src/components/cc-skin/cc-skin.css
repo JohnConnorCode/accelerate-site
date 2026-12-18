@@ -23,15 +23,19 @@
   --ccs-r: 22px;
   --ccs-r-lg: 30px;
   /* Floating surfaces: no outline, a soft near shadow and a long warm one. */
-  --ccs-float: 0 1px 2px color-mix(in srgb, var(--ccs-ink) 4%, transparent),
+  --ccs-float:
+    0 1px 2px color-mix(in srgb, var(--ccs-ink) 4%, transparent),
     0 10px 30px -14px color-mix(in srgb, #2a2210 20%, transparent),
     0 28px 60px -32px color-mix(in srgb, #2a2210 18%, transparent);
-  --ccs-float-up: 0 2px 4px color-mix(in srgb, var(--ccs-ink) 5%, transparent),
+  --ccs-float-up:
+    0 2px 4px color-mix(in srgb, var(--ccs-ink) 5%, transparent),
     0 18px 40px -14px color-mix(in srgb, #2a2210 26%, transparent),
     0 40px 80px -36px color-mix(in srgb, #2a2210 22%, transparent);
-  --ccs-lift: 0 1px 2px color-mix(in srgb, var(--ccs-ink) 5%, transparent),
+  --ccs-lift:
+    0 1px 2px color-mix(in srgb, var(--ccs-ink) 5%, transparent),
     0 8px 24px -12px color-mix(in srgb, var(--ccs-ink) 12%, transparent);
-  --ccs-shadow: 0 1px 2px color-mix(in srgb, var(--ccs-ink) 6%, transparent),
+  --ccs-shadow:
+    0 1px 2px color-mix(in srgb, var(--ccs-ink) 6%, transparent),
     0 30px 70px -30px color-mix(in srgb, #2a2210 32%, transparent);
   /* The site's signal (orange) becomes the gold accent inside the kit, so every existing
      "the system acted" dot, rule and glyph on the page follows. */
@@ -54,11 +58,14 @@
   --ccs-border: color-mix(in srgb, var(--ccs-ink) 12%, transparent);
   --ccs-hairline: color-mix(in srgb, var(--ccs-ink) 8%, transparent);
   --ccs-lift: 0 0 0 1px color-mix(in srgb, var(--ccs-ink) 6%, transparent);
-  --ccs-float: 0 0 0 1px color-mix(in srgb, var(--ccs-ink) 7%, transparent),
+  --ccs-float:
+    0 0 0 1px color-mix(in srgb, var(--ccs-ink) 7%, transparent),
     0 24px 50px -28px rgba(0, 0, 0, 0.8);
-  --ccs-float-up: 0 0 0 1px color-mix(in srgb, var(--ccs-ink) 10%, transparent),
+  --ccs-float-up:
+    0 0 0 1px color-mix(in srgb, var(--ccs-ink) 10%, transparent),
     0 30px 60px -28px rgba(0, 0, 0, 0.9);
-  --ccs-shadow: 0 0 0 1px color-mix(in srgb, var(--ccs-ink) 8%, transparent),
+  --ccs-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ccs-ink) 8%, transparent),
     0 30px 70px -30px rgba(0, 0, 0, 0.8);
 }
 

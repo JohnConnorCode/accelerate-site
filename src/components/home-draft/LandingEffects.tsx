@@ -85,7 +85,10 @@ export function LandingEffects() {
               if (!entry.isIntersecting) release(element);
               else if (entry.intersectionRatio >= REVEAL_RATIO) reveal(element);
               else if (!safety.has(element))
-                safety.set(element, window.setTimeout(() => reveal(element), SAFETY_MS));
+                safety.set(
+                  element,
+                  window.setTimeout(() => reveal(element), SAFETY_MS),
+                );
             }
           },
           { rootMargin: "0px 0px -8% 0px", threshold: [0, REVEAL_RATIO] },
@@ -101,7 +104,10 @@ export function LandingEffects() {
       if ("IntersectionObserver" in window) {
         live = new IntersectionObserver((entries) => {
           for (const entry of entries) {
-            (entry.target as HTMLElement).setAttribute("data-live", entry.isIntersecting ? "true" : "false");
+            (entry.target as HTMLElement).setAttribute(
+              "data-live",
+              entry.isIntersecting ? "true" : "false",
+            );
           }
         });
         for (const element of watched) live.observe(element);
@@ -113,13 +119,18 @@ export function LandingEffects() {
       const lifted = Array.from(document.querySelectorAll<HTMLElement>("[data-lift]"));
       let lift: IntersectionObserver | undefined;
       const scrollDriven =
-        typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("animation-timeline: view()");
+        typeof CSS !== "undefined" &&
+        typeof CSS.supports === "function" &&
+        CSS.supports("animation-timeline: view()");
       if (!scrollDriven && "IntersectionObserver" in window && lifted.length) {
         const steps = Array.from({ length: 21 }, (_, index) => index / 20);
         lift = new IntersectionObserver(
           (entries) => {
             for (const entry of entries) {
-              (entry.target as HTMLElement).style.setProperty("--lift", entry.intersectionRatio.toFixed(2));
+              (entry.target as HTMLElement).style.setProperty(
+                "--lift",
+                entry.intersectionRatio.toFixed(2),
+              );
             }
           },
           { threshold: steps },

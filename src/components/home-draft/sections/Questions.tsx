@@ -15,7 +15,12 @@ export function Questions() {
         </div>
         <div className="qa-list">
           {copy.items.map((item, index) => (
-            <QuestionItem key={item.question} question={item.question} answer={item.answer} index={index} />
+            <QuestionItem
+              key={item.question}
+              question={item.question}
+              answer={item.answer}
+              index={index}
+            />
           ))}
         </div>
       </div>

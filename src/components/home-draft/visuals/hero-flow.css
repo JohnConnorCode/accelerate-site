@@ -34,8 +34,7 @@
   height: 22px;
   border-radius: 7px;
   background:
-    radial-gradient(circle at 50% 50%, var(--hf-gold) 0 3.5px, transparent 4px),
-    var(--ccs-ink);
+    radial-gradient(circle at 50% 50%, var(--hf-gold) 0 3.5px, transparent 4px), var(--ccs-ink);
 }
 .hf-live {
   display: inline-flex;

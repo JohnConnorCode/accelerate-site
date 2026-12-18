@@ -64,8 +64,8 @@ export function AboutPageContent() {
                   problem.
                 </p>
                 <p>
-                  So I built the systems those businesses needed, and they worked. Then other
-                  owners started asking, &ldquo;Can you set that up for me too?&rdquo;
+                  So I built the systems those businesses needed, and they worked. Then other owners
+                  started asking, &ldquo;Can you set that up for me too?&rdquo;
                 </p>
                 <p>
                   We take on a limited number of clients so we can operate alongside each one. When

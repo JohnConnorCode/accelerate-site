@@ -95,7 +95,11 @@ export function CommandCenterPageContent() {
         eyebrow="Command Center"
         lines={["Run your business.", "Build what it needs."]}
         sub={commandCenterPositioning.description}
-        primary={{ label: "Book a free strategy session", href: "/contact", track: "command_center_hero" }}
+        primary={{
+          label: "Book a free strategy session",
+          href: "/contact",
+          track: "command_center_hero",
+        }}
         secondary={{
           label: "Try the live demo",
           href: "/demo/command-center/northline-roofing/today?workflow=client",
@@ -178,8 +182,8 @@ export function CommandCenterPageContent() {
             </ol>
           </CcReveal>
           <p className="ccs-product-note" style={{ marginTop: 40 }}>
-            People and configured workflows perform these steps. The demo simulates business effects;
-            each connection has its own setup.
+            People and configured workflows perform these steps. The demo simulates business
+            effects; each connection has its own setup.
           </p>
         </div>
       </section>
@@ -212,8 +216,8 @@ export function CommandCenterPageContent() {
                 </span>
                 <h3 className="ccs-h3">Your own apps</h3>
                 <p>
-                  Add a report, workflow or dedicated app on top of the customer records and services
-                  already here. Today this uses the source code and a coding agent.
+                  Add a report, workflow or dedicated app on top of the customer records and
+                  services already here. Today this uses the source code and a coding agent.
                 </p>
                 <More href="/docs/extend/apps">How apps are built</More>
               </article>
@@ -225,8 +229,8 @@ export function CommandCenterPageContent() {
                 </span>
                 <h3 className="ccs-h3">Open source, yours to run</h3>
                 <p>
-                  The platform is MIT-licensed. Run it yourself, or have Accelerate set it up, connect
-                  your tools and train your team.
+                  The platform is MIT-licensed. Run it yourself, or have Accelerate set it up,
+                  connect your tools and train your team.
                 </p>
                 <More href="/open-source">The open-source foundation</More>
               </article>
@@ -250,8 +254,9 @@ export function CommandCenterPageContent() {
                 </span>
                 <h3 className="ccs-h3">For business owners</h3>
                 <p>
-                  Start with one useful workflow and the connections it needs. We configure it, train
-                  your team and support it. Scope, costs and responsibilities are agreed up front.
+                  Start with one useful workflow and the connections it needs. We configure it,
+                  train your team and support it. Scope, costs and responsibilities are agreed up
+                  front.
                 </p>
                 <More href="/contact">Book a free strategy session</More>
                 <More href="/docs/start/business-owners">Plan your first workflow</More>

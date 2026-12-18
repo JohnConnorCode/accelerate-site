@@ -185,7 +185,12 @@ export const serviceLiveWindow = {
       tab: "Session",
       rows: [
         { label: "Mon", text: "Thirty minutes on how the business runs", by: "person" },
-        { label: "Mon", text: "Inquiries, scheduling and invoicing mapped", by: "person", meta: "Mapped" },
+        {
+          label: "Mon",
+          text: "Inquiries, scheduling and invoicing mapped",
+          by: "person",
+          meta: "Mapped",
+        },
         { label: "Mon", text: "Six hours a week found in follow-ups", by: "system", meta: "Found" },
       ],
       approval: {
@@ -212,9 +217,19 @@ export const serviceLiveWindow = {
     {
       tab: "Build",
       rows: [
-        { label: "Week 1", text: "Connected to your inbox, CRM and calendar", by: "system", meta: "Connected" },
+        {
+          label: "Week 1",
+          text: "Connected to your inbox, CRM and calendar",
+          by: "system",
+          meta: "Connected",
+        },
         { label: "Week 2", text: "Replies drafted in your voice", by: "system", meta: "Drafted" },
-        { label: "Week 2", text: "Your team trained on the new flow", by: "person", meta: "Trained" },
+        {
+          label: "Week 2",
+          text: "Your team trained on the new flow",
+          by: "person",
+          meta: "Trained",
+        },
       ],
       approval: {
         title: "Turn on inquiry replies",

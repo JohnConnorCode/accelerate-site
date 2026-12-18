@@ -87,9 +87,9 @@ for (const viewport of viewports) {
       await page.screenshot({ path: `${output}/home-${viewport.name}.png`, fullPage: false });
       const visibility = await page.evaluate(() => ({
         heading: Number.parseFloat(
-          getComputedStyle(document.querySelector(".home-hero-heading")).opacity,
+          getComputedStyle(document.querySelector("#landing-hero-title")).opacity,
         ),
-        cta: Number.parseFloat(getComputedStyle(document.querySelector(".home-hero-cta")).opacity),
+        cta: Number.parseFloat(getComputedStyle(document.querySelector(".lh-cta")).opacity),
       }));
       if (visibility.heading < 0.99 || visibility.cta < 0.99)
         failures.push(`${viewport.name} /: reduced-motion hero content is not fully visible`);
@@ -117,47 +117,44 @@ await motionPage.waitForTimeout(1_600);
 const hero = await motionPage.evaluate(() => {
   const rect = (selector) => document.querySelector(selector).getBoundingClientRect();
   const header = rect(".site-header");
-  const eyebrow = rect(".home-hero-eyebrow");
-  const support = rect(".home-hero-support");
-  const cta = rect(".home-hero-cta");
-  const statement = rect(".hero-statement");
+  const title = rect("#landing-hero-title");
+  const support = rect(".lh-sub");
+  const cta = rect(".lh-cta");
   return {
-    headerGap: eyebrow.top - header.bottom,
-    copyGap: support.top - rect(".home-hero-heading").bottom,
+    headerGap: title.top - header.bottom,
+    copyGap: support.top - title.bottom,
     actionGap: cta.top - support.bottom,
     headingOpacity: Number.parseFloat(
-      getComputedStyle(document.querySelector(".home-hero-heading")).opacity,
+      getComputedStyle(document.querySelector("#landing-hero-title")).opacity,
     ),
-    ctaOpacity: Number.parseFloat(
-      getComputedStyle(document.querySelector(".home-hero-cta")).opacity,
-    ),
-    ctaBottom: cta.bottom,
-    statementTop: statement.top,
+    ctaOpacity: Number.parseFloat(getComputedStyle(document.querySelector(".lh-cta")).opacity),
+    ctaBottom: rect(".lh-actions").bottom,
+    visualTop: rect(".landing-hero-visual").top,
     viewportHeight: innerHeight,
   };
 });
 if (hero.headerGap < 20)
   failures.push(`phone hero: only ${hero.headerGap.toFixed(1)}px below the header`);
-if (hero.copyGap < 24 || hero.copyGap > 80)
+if (hero.copyGap < 8 || hero.copyGap > 48)
   failures.push(`phone hero: ${hero.copyGap.toFixed(1)}px between headline and support copy`);
 if (hero.actionGap < 12 || hero.actionGap > 48)
   failures.push(`phone hero: ${hero.actionGap.toFixed(1)}px between support copy and CTA`);
 if (hero.headingOpacity < 0.99 || hero.ctaOpacity < 0.99 || hero.ctaBottom > hero.viewportHeight)
   failures.push("phone hero: headline or CTA is hidden after the short entrance");
-if (hero.statementTop < hero.ctaBottom + 80)
+if (hero.visualTop < hero.ctaBottom + 16)
   failures.push(
-    `phone hero: explanatory statement crowds the booking action (${hero.statementTop.toFixed(1)}px)`,
+    `phone hero: the live demo crowds the booking action (${hero.visualTop.toFixed(1)}px)`,
   );
 await motionPage.screenshot({ path: `${output}/home-phone-motion-settled.png`, fullPage: false });
-await motionPage.locator(".hero-statement").scrollIntoViewIfNeeded();
+// The first section after the hero reveals as it scrolls into view.
+const firstReveal = motionPage.locator(".landing-hero ~ section [data-reveal]").first();
+await firstReveal.scrollIntoViewIfNeeded();
 await motionPage.waitForTimeout(1100);
-const statement = await motionPage.evaluate(() => ({
-  revealed: document.querySelector(".hero-statement")?.classList.contains("in"),
-  copyAnimation: getComputedStyle(document.querySelector(".hero-statement-copy")).animationName,
-}));
-if (!statement.revealed || !statement.copyAnimation.includes("home-content-enter"))
-  failures.push("phone hero statement: custom scroll reveal did not run");
-await motionPage.screenshot({ path: `${output}/home-phone-statement.png`, fullPage: false });
+const revealed = await firstReveal.evaluate(
+  (node) => node.hasAttribute("data-revealed") && Number(getComputedStyle(node).opacity) > 0.99,
+);
+if (!revealed) failures.push("phone homepage: the first section did not reveal on scroll");
+await motionPage.screenshot({ path: `${output}/home-phone-section.png`, fullPage: false });
 await motionContext.close();
 await browser.close();
 

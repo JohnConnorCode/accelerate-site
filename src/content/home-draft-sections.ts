@@ -33,15 +33,7 @@ export interface BeforeAfterTool {
 
 export type PhaseKey = "acquire" | "execute" | "manage" | "grow";
 export type RowIcon =
-  | "deal"
-  | "offer"
-  | "roofer"
-  | "rehab"
-  | "rent"
-  | "leak"
-  | "lease"
-  | "value"
-  | "cash";
+  "deal" | "offer" | "roofer" | "rehab" | "rent" | "leak" | "lease" | "value" | "cash";
 
 export interface PhaseRow {
   icon: RowIcon;
@@ -156,7 +148,12 @@ export const sections = {
         headline: "Every inquiry answered in minutes.",
         place: { title: "Inquiries", detail: "Newest first" },
         rows: [
-          { icon: "deal", title: "Dana Reyes", detail: "Kitchen remodel · photos in", badge: "New" },
+          {
+            icon: "deal",
+            title: "Dana Reyes",
+            detail: "Kitchen remodel · photos in",
+            badge: "New",
+          },
           { icon: "offer", title: "Estimate sent", detail: "$18,500", badge: "Sent" },
         ],
         metric: { kind: "count", label: "Booked this week", value: 9 },

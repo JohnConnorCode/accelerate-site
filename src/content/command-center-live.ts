@@ -15,9 +15,24 @@ export const commandCenterLiveWindow = {
         text: "We had some shingles come off in the storm. Can someone take a look this week?",
       },
       rows: [
-        { label: "8:02", text: "Dana Reyes asked for a roof inspection", by: "system", meta: "Logged" },
-        { label: "8:03", text: "Request qualified and a time proposed", by: "system", meta: "Ready" },
-        { label: "8:40", text: "Crew lead checks the Thursday route", by: "person", meta: "Checked" },
+        {
+          label: "8:02",
+          text: "Dana Reyes asked for a roof inspection",
+          by: "system",
+          meta: "Logged",
+        },
+        {
+          label: "8:03",
+          text: "Request qualified and a time proposed",
+          by: "system",
+          meta: "Ready",
+        },
+        {
+          label: "8:40",
+          text: "Crew lead checks the Thursday route",
+          by: "person",
+          meta: "Checked",
+        },
       ],
       approval: {
         title: "Send Dana the inspection offer",
@@ -35,7 +50,12 @@ export const commandCenterLiveWindow = {
       },
       rows: [
         { label: "Note", text: "Dana Reyes opened the estimate twice", by: "system", meta: "Seen" },
-        { label: "Task", text: "Follow-up drafted after three quiet days", by: "system", meta: "Drafted" },
+        {
+          label: "Task",
+          text: "Follow-up drafted after three quiet days",
+          by: "system",
+          meta: "Drafted",
+        },
         { label: "Call", text: "Office confirms the crew start date", by: "person", meta: "Done" },
       ],
       approval: {
@@ -53,9 +73,24 @@ export const commandCenterLiveWindow = {
         text: "Roof repair at 22 Elm is done. Photos are in the job.",
       },
       rows: [
-        { label: "Job", text: "Roof repair marked complete by the crew", by: "person", meta: "Done" },
-        { label: "#1038", text: "Invoice prepared from the signed estimate", by: "system", meta: "Prepared" },
-        { label: "#1031", text: "Reminder drafted for an invoice 9 days late", by: "system", meta: "Drafted" },
+        {
+          label: "Job",
+          text: "Roof repair marked complete by the crew",
+          by: "person",
+          meta: "Done",
+        },
+        {
+          label: "#1038",
+          text: "Invoice prepared from the signed estimate",
+          by: "system",
+          meta: "Prepared",
+        },
+        {
+          label: "#1031",
+          text: "Reminder drafted for an invoice 9 days late",
+          by: "system",
+          meta: "Drafted",
+        },
       ],
       approval: {
         title: "Send invoice #1038",
@@ -72,8 +107,18 @@ export const commandCenterLiveWindow = {
         text: "Which customers have gone quiet this week?",
       },
       rows: [
-        { label: "Found", text: "Four customers, each linked to its record", by: "system", meta: "Found" },
-        { label: "Plan", text: "Four replies and four follow-up tasks proposed", by: "system", meta: "Proposed" },
+        {
+          label: "Found",
+          text: "Four customers, each linked to its record",
+          by: "system",
+          meta: "Found",
+        },
+        {
+          label: "Plan",
+          text: "Four replies and four follow-up tasks proposed",
+          by: "system",
+          meta: "Proposed",
+        },
       ],
       approval: {
         title: "Create the four follow-up tasks",
@@ -94,7 +139,12 @@ export const featuresLiveWindow = {
     {
       tab: "Sales",
       rows: [
-        { label: "Lead", text: "Dana Reyes · kitchen remodel inquiry", by: "system", meta: "Logged" },
+        {
+          label: "Lead",
+          text: "Dana Reyes · kitchen remodel inquiry",
+          by: "system",
+          meta: "Logged",
+        },
         { label: "Reply", text: "Reply drafted from her request", by: "system", meta: "Drafted" },
         { label: "Call", text: "Owner reviews the scope", by: "person", meta: "Done" },
       ],
@@ -109,8 +159,18 @@ export const featuresLiveWindow = {
       tab: "Delivery",
       rows: [
         { label: "Won", text: "Estimate accepted by Dana Reyes", by: "person", meta: "Won" },
-        { label: "Tasks", text: "Seven delivery tasks created from the job", by: "system", meta: "Created" },
-        { label: "Crew", text: "Crew lead assigned for the first week", by: "system", meta: "Assigned" },
+        {
+          label: "Tasks",
+          text: "Seven delivery tasks created from the job",
+          by: "system",
+          meta: "Created",
+        },
+        {
+          label: "Crew",
+          text: "Crew lead assigned for the first week",
+          by: "system",
+          meta: "Assigned",
+        },
       ],
       approval: {
         title: "Confirm the start date",
@@ -145,9 +205,24 @@ export const compareLiveWindow = {
     {
       tab: "Capture",
       rows: [
-        { label: "Step 1", text: "An inquiry arrives from Dana Reyes", by: "system", meta: "Captured" },
-        { label: "Step 2", text: "Its next step is assigned to someone", by: "system", meta: "Assigned" },
-        { label: "Check", text: "Is the record saved where you can see it?", by: "person", meta: "Checked" },
+        {
+          label: "Step 1",
+          text: "An inquiry arrives from Dana Reyes",
+          by: "system",
+          meta: "Captured",
+        },
+        {
+          label: "Step 2",
+          text: "Its next step is assigned to someone",
+          by: "system",
+          meta: "Assigned",
+        },
+        {
+          label: "Check",
+          text: "Is the record saved where you can see it?",
+          by: "person",
+          meta: "Checked",
+        },
       ],
       approval: {
         title: "Record the result",
@@ -159,9 +234,24 @@ export const compareLiveWindow = {
     {
       tab: "Hand over",
       rows: [
-        { label: "Step 3", text: "The won job becomes delivery work", by: "system", meta: "Created" },
-        { label: "Step 4", text: "Billing is prepared for invoice #1038", by: "system", meta: "Prepared" },
-        { label: "Check", text: "What did each connection need to set up?", by: "person", meta: "Checked" },
+        {
+          label: "Step 3",
+          text: "The won job becomes delivery work",
+          by: "system",
+          meta: "Created",
+        },
+        {
+          label: "Step 4",
+          text: "Billing is prepared for invoice #1038",
+          by: "system",
+          meta: "Prepared",
+        },
+        {
+          label: "Check",
+          text: "What did each connection need to set up?",
+          by: "person",
+          meta: "Checked",
+        },
       ],
       approval: {
         title: "Score the effort",

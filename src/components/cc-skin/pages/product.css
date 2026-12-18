@@ -317,7 +317,8 @@
 }
 
 /* Older product components still placed on /features and /compare: soften them to match. */
-.ccs-product-embed :is([class*="card"], [class*="Card"], [class*="figure"], [class*="panel"], figure, article) {
+.ccs-product-embed
+  :is([class*="card"], [class*="Card"], [class*="figure"], [class*="panel"], figure, article) {
   border-radius: var(--ccs-r) !important;
 }
 .ccs-product-embed img {

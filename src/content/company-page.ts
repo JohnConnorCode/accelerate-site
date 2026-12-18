@@ -19,8 +19,18 @@ export const aboutLiveWindow: Win = {
     {
       tab: "Learn",
       rows: [
-        { label: "Mon", text: "We sit in on how Dana's remodel business runs", by: "person", meta: "Observed" },
-        { label: "Mon", text: "Missed inquiries and slow follow-up mapped", by: "system", meta: "Mapped" },
+        {
+          label: "Mon",
+          text: "We sit in on how Dana's remodel business runs",
+          by: "person",
+          meta: "Observed",
+        },
+        {
+          label: "Mon",
+          text: "Missed inquiries and slow follow-up mapped",
+          by: "system",
+          meta: "Mapped",
+        },
         { label: "Tue", text: "One smallest fix chosen first", by: "person", meta: "Chosen" },
       ],
       approval: {
@@ -33,8 +43,18 @@ export const aboutLiveWindow: Win = {
     {
       tab: "Build",
       rows: [
-        { label: "Wk 1", text: "Connected to the inbox and calendar", by: "system", meta: "Connected" },
-        { label: "Wk 2", text: "Replies drafted in the owner's voice", by: "system", meta: "Drafted" },
+        {
+          label: "Wk 1",
+          text: "Connected to the inbox and calendar",
+          by: "system",
+          meta: "Connected",
+        },
+        {
+          label: "Wk 2",
+          text: "Replies drafted in the owner's voice",
+          by: "system",
+          meta: "Drafted",
+        },
         { label: "Wk 2", text: "Team walked through the new flow", by: "person", meta: "Trained" },
       ],
       approval: {
@@ -47,8 +67,18 @@ export const aboutLiveWindow: Win = {
     {
       tab: "Stay",
       rows: [
-        { label: "11:04 PM", text: "A wrong answer flagged by the system", by: "system", meta: "Flagged" },
-        { label: "7:30 AM", text: "We fix the answer before the day starts", by: "person", meta: "Fixed" },
+        {
+          label: "11:04 PM",
+          text: "A wrong answer flagged by the system",
+          by: "system",
+          meta: "Flagged",
+        },
+        {
+          label: "7:30 AM",
+          text: "We fix the answer before the day starts",
+          by: "person",
+          meta: "Fixed",
+        },
         { label: "Fri", text: "Weekly review of what changed", by: "system", meta: "Sent" },
       ],
       approval: {
@@ -71,8 +101,18 @@ export const teamLiveWindow: Win = {
       tab: "Plan",
       rows: [
         { label: "Lead", text: "John runs the strategy session", by: "person", meta: "Done" },
-        { label: "Sales", text: "Follow-up process mapped with the owner", by: "person", meta: "Mapped" },
-        { label: "System", text: "Written plan drafted from the notes", by: "system", meta: "Drafted" },
+        {
+          label: "Sales",
+          text: "Follow-up process mapped with the owner",
+          by: "person",
+          meta: "Mapped",
+        },
+        {
+          label: "System",
+          text: "Written plan drafted from the notes",
+          by: "system",
+          meta: "Drafted",
+        },
       ],
       approval: {
         title: "Send the written plan",
@@ -84,8 +124,18 @@ export const teamLiveWindow: Win = {
     {
       tab: "Build",
       rows: [
-        { label: "Flow", text: "Intake form and review screens designed", by: "person", meta: "Designed" },
-        { label: "System", text: "Inquiry replies and reminders built", by: "system", meta: "Built" },
+        {
+          label: "Flow",
+          text: "Intake form and review screens designed",
+          by: "person",
+          meta: "Designed",
+        },
+        {
+          label: "System",
+          text: "Inquiry replies and reminders built",
+          by: "system",
+          meta: "Built",
+        },
         { label: "Sales", text: "Handoff to the owner tested", by: "person", meta: "Tested" },
       ],
       approval: {
@@ -202,7 +252,12 @@ export const contactLiveWindow: Win = {
       rows: [
         { label: "0:00", text: "How the business works today", by: "person", meta: "Talked" },
         { label: "0:15", text: "Where time or revenue is lost", by: "person", meta: "Found" },
-        { label: "0:25", text: "Where AI fits, and where it does not", by: "system", meta: "Noted" },
+        {
+          label: "0:25",
+          text: "Where AI fits, and where it does not",
+          by: "system",
+          meta: "Noted",
+        },
       ],
       approval: {
         title: "Agree the next step",
@@ -216,7 +271,12 @@ export const contactLiveWindow: Win = {
       rows: [
         { label: "Day +1", text: "Written plan drafted", by: "system", meta: "Drafted" },
         { label: "Day +1", text: "John checks every line", by: "person", meta: "Checked" },
-        { label: "Day +2", text: "Plan in your inbox, yours either way", by: "system", meta: "Sent" },
+        {
+          label: "Day +2",
+          text: "Plan in your inbox, yours either way",
+          by: "system",
+          meta: "Sent",
+        },
       ],
       approval: {
         title: "Review the written plan",
@@ -237,8 +297,18 @@ export const chicagoLiveWindow: Win = {
     {
       tab: "Session",
       rows: [
-        { label: "Mon", text: "Catering inquiries reviewed with the owner", by: "person", meta: "Reviewed" },
-        { label: "Mon", text: "Missing guest counts found in 6 of 10", by: "system", meta: "Found" },
+        {
+          label: "Mon",
+          text: "Catering inquiries reviewed with the owner",
+          by: "person",
+          meta: "Reviewed",
+        },
+        {
+          label: "Mon",
+          text: "Missing guest counts found in 6 of 10",
+          by: "system",
+          meta: "Found",
+        },
         { label: "Mon", text: "First project agreed", by: "person", meta: "Agreed" },
       ],
       approval: {
@@ -251,8 +321,18 @@ export const chicagoLiveWindow: Win = {
     {
       tab: "Pilot",
       rows: [
-        { label: "Wk 1", text: "Quote requests captured with all details", by: "system", meta: "Captured" },
-        { label: "Wk 2", text: "Quote review assigned to an owner", by: "system", meta: "Assigned" },
+        {
+          label: "Wk 1",
+          text: "Quote requests captured with all details",
+          by: "system",
+          meta: "Captured",
+        },
+        {
+          label: "Wk 2",
+          text: "Quote review assigned to an owner",
+          by: "system",
+          meta: "Assigned",
+        },
         { label: "Wk 2", text: "Team trained on the review step", by: "person", meta: "Trained" },
       ],
       approval: {
@@ -274,43 +354,6 @@ export const chicagoLiveWindow: Win = {
         detail: "Property engagements are next",
         action: "Expand",
         result: "Next workflow planned",
-      },
-    },
-  ],
-};
-
-export const docsLiveWindow: Win = {
-  title: "Your first workflow",
-  tag: "Example",
-  label: "An example first workflow from the docs, from an inquiry to a saved result",
-  legend,
-  scenes: [
-    {
-      tab: "Inquiry",
-      rows: [
-        { label: "9:02", text: "New inquiry from Dana Reyes · kitchen remodel", by: "system", meta: "Logged" },
-        { label: "9:02", text: "Contact and opportunity created", by: "system", meta: "Created" },
-        { label: "9:05", text: "You read the source record", by: "person", meta: "Read" },
-      ],
-      approval: {
-        title: "Send the reply draft",
-        detail: "Drafted from the inquiry",
-        action: "Send reply",
-        result: "Reply sent",
-      },
-    },
-    {
-      tab: "Work",
-      rows: [
-        { label: "9:30", text: "Site visit task assigned", by: "system", meta: "Assigned" },
-        { label: "Thu", text: "Site visit done", by: "person", meta: "Done" },
-        { label: "Thu", text: "Estimate drafted from the notes", by: "system", meta: "Drafted" },
-      ],
-      approval: {
-        title: "Send estimate #1038",
-        detail: "Review before it goes out",
-        action: "Send estimate",
-        result: "Estimate sent",
       },
     },
   ],

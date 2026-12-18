@@ -44,9 +44,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
       "John is the founder of SuperDebate, rebuilding competitive debate for adults through local clubs, a technology platform, and championship tournaments, and the founder of Accelerate, where he helps small businesses figure out where AI fits, then builds and manages the systems that make it happen.",
       "He takes on a limited number of clients so the team can operate alongside each one. He advises and he delivers, and he stays on the hook after launch.",
     ],
-    highlights: [
-      "Founder, SuperDebate and Accelerate",
-    ],
+    highlights: ["Founder, SuperDebate and Accelerate"],
     image: "/images/team/john.jpg",
     imageAlt: "John Connor, Founder of Accelerate",
     linkedin: "https://www.linkedin.com/in/jtconnor/",

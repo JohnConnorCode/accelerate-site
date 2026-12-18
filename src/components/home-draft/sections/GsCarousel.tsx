@@ -44,7 +44,10 @@ export function GsCarousel({
       const card = list?.children[target] as HTMLElement | undefined;
       const first = list?.children[0] as HTMLElement | undefined;
       if (!list || !card || !first) return;
-      list.scrollTo({ left: card.offsetLeft - first.offsetLeft, behavior: smooth ? "smooth" : "auto" });
+      list.scrollTo({
+        left: card.offsetLeft - first.offsetLeft,
+        behavior: smooth ? "smooth" : "auto",
+      });
     },
     [scroller],
   );

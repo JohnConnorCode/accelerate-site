@@ -191,7 +191,10 @@ export default async function ChicagoPage() {
           <div className="ccs-company-people">
             {pilotSteps.map(([title, text], i) => (
               <CcReveal key={title} delay={(i % 2) * 70}>
-                <div className="ccs-card ccs-card--rail ccs-company-pad" style={{ display: "grid", gap: 12, height: "100%", alignContent: "start" }}>
+                <div
+                  className="ccs-card ccs-card--rail ccs-company-pad"
+                  style={{ display: "grid", gap: 12, height: "100%", alignContent: "start" }}
+                >
                   <span className="ccs-num">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="ccs-h3">{title}</h3>
                   <p className="ccs-company-text">{text}</p>
@@ -202,7 +205,11 @@ export default async function ChicagoPage() {
         </div>
       </section>
 
-      <section id="projects" className="ccs-section scroll-mt-24" aria-labelledby="chicago-projects">
+      <section
+        id="projects"
+        className="ccs-section scroll-mt-24"
+        aria-labelledby="chicago-projects"
+      >
         <div className="ccs-inner">
           <div className="ccs-section-head">
             <p className="ccs-label">Useful first projects</p>

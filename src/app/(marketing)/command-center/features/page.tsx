@@ -28,7 +28,11 @@ export default async function FeaturesPage() {
         eyebrow="Command Center · Features"
         lines={["Customer work,", "connected across the business."]}
         sub="Start with the work your team needs to do. Each area combines useful capabilities, a practical example and a path to adapt the platform."
-        primary={{ label: "Book a free strategy session", href: "/contact", track: "command_center_features_hero" }}
+        primary={{
+          label: "Book a free strategy session",
+          href: "/contact",
+          track: "command_center_features_hero",
+        }}
         secondary={{ label: "Try a connected workflow", href: "/demo/command-center#workflows" }}
         titleFit={13}
       >
@@ -59,8 +63,8 @@ export default async function FeaturesPage() {
               <h2 className="ccs-h2">Use the same foundation across the workflow.</h2>
               <p className="ccs-lead">
                 A customer can have conversations, opportunities, proposals, delivery tasks and
-                billing records. The shared identity and services let people, AI and custom Apps work
-                with those records instead of maintaining separate copies.
+                billing records. The shared identity and services let people, AI and custom Apps
+                work with those records instead of maintaining separate copies.
               </p>
             </div>
           </CcReveal>

@@ -9,7 +9,7 @@ import { DocsFigure } from "@/components/docs/DocsFigure";
 import { DocsSectionIcon } from "@/components/docs/docs-section-icon";
 import { seoMetadata } from "@/lib/og";
 import { LiveWindow } from "@/components/cc-skin/LiveWindow";
-import { docsLiveWindow } from "@/content/company-page";
+import { docsLiveWindow } from "@/content/docs-live-window";
 import styles from "@/components/docs/docs.module.css";
 import "@/components/cc-skin/cc-skin.css";
 import "@/components/cc-skin/pages/company.css";
@@ -41,7 +41,10 @@ export default function DocsLandingPage() {
         </div>
       </header>
       <div className={styles.pathGrid}>
-        <section className={`${styles.pathCard} ccs-company-docs-card`} aria-labelledby="run-business">
+        <section
+          className={`${styles.pathCard} ccs-company-docs-card`}
+          aria-labelledby="run-business"
+        >
           <p className="label">Business users</p>
           <h2 id="run-business" className="my-3 font-display text-2xl font-medium">
             Run your business
@@ -59,7 +62,10 @@ export default function DocsLandingPage() {
             </Link>
           </div>
         </section>
-        <section className={`${styles.pathCard} ccs-company-docs-card`} aria-labelledby="build-platform">
+        <section
+          className={`${styles.pathCard} ccs-company-docs-card`}
+          aria-labelledby="build-platform"
+        >
           <p className="label">Builders and agencies</p>
           <h2 id="build-platform" className="my-3 font-display text-2xl font-medium">
             Build business apps

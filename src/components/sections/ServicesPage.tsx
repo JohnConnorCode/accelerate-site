@@ -363,7 +363,9 @@ function ClosingBand() {
               href="/contact"
               className="ccs-btn ccs-btn--primary"
               data-booking-cta="services_closing"
-              onClick={() => trackConversion("Strategy Call CTA Clicked", { location: "services_closing" })}
+              onClick={() =>
+                trackConversion("Strategy Call CTA Clicked", { location: "services_closing" })
+              }
             >
               Book a free strategy session
               <ArrowRight aria-hidden />
@@ -450,7 +452,11 @@ export function ServicesPageContent() {
         eyebrow="Services"
         lines={["We find the right AI solution,", "then build or run it."]}
         sub="Strategy, custom systems, managed execution, training and optimization. The work starts with how your business actually operates."
-        primary={{ label: "Book a free strategy session", href: "/contact", track: "services_hero" }}
+        primary={{
+          label: "Book a free strategy session",
+          href: "/contact",
+          track: "services_hero",
+        }}
         secondary={{ label: "See what we build", href: "#build" }}
         titleFit={13.5}
       >

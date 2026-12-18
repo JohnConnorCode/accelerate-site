@@ -71,7 +71,9 @@ export function ContactPageContent() {
                       <Icon width={20} height={20} strokeWidth={1.5} aria-hidden="true" />
                       <span style={{ display: "grid", gap: 2 }}>
                         <span className="ccs-label">{card.label}</span>
-                        <span style={{ color: "var(--ccs-ink)", fontWeight: 500 }}>{card.value}</span>
+                        <span style={{ color: "var(--ccs-ink)", fontWeight: 500 }}>
+                          {card.value}
+                        </span>
                       </span>
                     </>
                   );
@@ -108,8 +110,8 @@ export function ContactPageContent() {
                 ) : (
                   <>
                     <p className="ccs-company-text" style={{ marginBottom: 20 }}>
-                      Tell us what is going on and John comes back with times that work, usually
-                      the same day.
+                      Tell us what is going on and John comes back with times that work, usually the
+                      same day.
                     </p>
                     <ContactForm />
                   </>

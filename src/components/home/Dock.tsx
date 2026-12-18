@@ -102,9 +102,7 @@ export function Dock({ content = websiteDockContent }: { content?: WebsiteDock }
             <b className="font-display text-[13.5px] font-medium tracking-[-0.01em] text-[var(--paper)]">
               {content.heading}
             </b>
-            <span className="text-[12.5px] text-[rgba(251,251,250,0.62)]">
-              {content.detail}
-            </span>
+            <span className="text-[12.5px] text-[rgba(251,251,250,0.62)]">{content.detail}</span>
           </div>
           <Link
             href={content.ctaHref}

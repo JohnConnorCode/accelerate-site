@@ -144,7 +144,10 @@ export function PartnersPage() {
               const Icon = tierIcons[tier.name] || Users;
               return (
                 <CcReveal key={tier.name} delay={i * 70}>
-                  <div className="ccs-card ccs-company-pad" style={{ display: "grid", gap: 16, height: "100%", alignContent: "start" }}>
+                  <div
+                    className="ccs-card ccs-company-pad"
+                    style={{ display: "grid", gap: 16, height: "100%", alignContent: "start" }}
+                  >
                     <span className="ccs-num">{String(i + 1).padStart(2, "0")}</span>
                     <Icon width={20} height={20} strokeWidth={1.5} aria-hidden="true" />
                     <h3 className="ccs-h3">{tier.name}</h3>
@@ -152,7 +155,9 @@ export function PartnersPage() {
                       {tier.commission}
                     </p>
                     <div>
-                      <p className="ccs-label" style={{ marginBottom: 8 }}>Benefits</p>
+                      <p className="ccs-label" style={{ marginBottom: 8 }}>
+                        Benefits
+                      </p>
                       <ul className="ccs-company-list">
                         {tier.benefits.map((b) => (
                           <li key={b}>
@@ -163,8 +168,13 @@ export function PartnersPage() {
                       </ul>
                     </div>
                     <div>
-                      <p className="ccs-label" style={{ marginBottom: 8 }}>Requirements</p>
-                      <ul className="ccs-company-text" style={{ margin: 0, paddingLeft: 0, listStyle: "none" }}>
+                      <p className="ccs-label" style={{ marginBottom: 8 }}>
+                        Requirements
+                      </p>
+                      <ul
+                        className="ccs-company-text"
+                        style={{ margin: 0, paddingLeft: 0, listStyle: "none" }}
+                      >
                         {tier.requirements.map((r) => (
                           <li key={r}>{r}</li>
                         ))}

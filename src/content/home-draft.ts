@@ -612,7 +612,7 @@ export const heroFlow = {
     {
       source: "call",
       outcome: "win",
-      text: "Missed call from Sam Lee answered by text",
+      text: "Call from Sam Lee returned by text",
       tool: "Calls",
       bump: [1, 0, 0, 0.1],
     },
