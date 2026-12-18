@@ -1,13 +1,15 @@
-import { PublicHeroEntrance } from "@/components/motion/PublicHeroEntrance";
 import Link from "next/link";
 import { publishedWebsiteOverride, publishedWebsiteMetadata } from "@/lib/site-studio/website-page";
 import { seoMetadata } from "@/lib/og";
 import { generateBreadcrumbJsonLd } from "@/lib/seo";
 import { verticals } from "@/content/verticals";
 import { workflowRecipes } from "@/content/workflow-recipes";
-import { BookCallButton } from "@/components/v2/studio/primitives";
-import { AnimateOnScroll, StaggerContainer } from "@/components/ui/AnimateOnScroll";
-import styles from "@/components/command-center/product.module.css";
+import { industriesLiveWindow } from "@/content/industry-live-window";
+import { CcHero } from "@/components/cc-skin/CcHero";
+import { CcReveal } from "@/components/cc-skin/CcReveal";
+import { LiveWindow } from "@/components/cc-skin/LiveWindow";
+import { CcPrimaryLink } from "@/components/cc-skin/CcPrimaryLink";
+import "@/components/cc-skin/pages/industries.css";
 
 const bundledMetadata = seoMetadata({
   title: "AI & Business Automation by Industry",
@@ -20,7 +22,7 @@ export default async function IndustriesPage() {
   const published = await publishedWebsiteOverride("/industries");
   if (published) return published;
   return (
-    <div className={styles.page}>
+    <div className="ccs-skin">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -32,83 +34,81 @@ export default async function IndustriesPage() {
           ),
         }}
       />
-      <PublicHeroEntrance className={styles.hero}>
-        <div className="wrap">
-          <p className="label" data-hero-step={1}>
-            {verticals.length} industries · {workflowRecipes.length} practical recipes
-          </p>
-          <div className={`${styles.intro} ${styles.directoryIntro}`}>
-            <h1 className={styles.title} data-hero-step={2}>
-              Start with the work <em>your business does.</em>
-            </h1>
-            <div>
-              <p className={styles.lede} data-hero-step={3}>
-                Find a workflow your team recognizes. We help choose the right AI project, build and
-                connect the tools, and support the people doing the work.
-              </p>
-              <div className={styles.actions} data-hero-step={4}>
-                <BookCallButton label="Discuss your business" location="industries_hero" />
-                <Link className={styles.secondary} href="/docs/recipes">
-                  Browse the recipes
-                </Link>
+      <CcHero
+        id="industries-hero"
+        eyebrow={`${verticals.length} industries · ${workflowRecipes.length} practical recipes`}
+        lines={["Start with the work", "your business does."]}
+        sub="Find a workflow your team recognizes. We help choose the right AI project, build and connect the tools, and support the people doing the work."
+        primary={{
+          label: "Book a free strategy session",
+          href: "/contact",
+          track: "industries_hero",
+        }}
+        secondary={{ label: "Browse the recipes", href: "/docs/recipes" }}
+        titleFit={11}
+      >
+        <LiveWindow {...industriesLiveWindow} minRows={4} />
+        <nav aria-label="Industry categories" className="ccs-ind-groups">
+          {groups.map((group, index) => (
+            <a className="ccs-ind-chip" key={group} href={`#industry-group-${index}`}>
+              {group}
+            </a>
+          ))}
+        </nav>
+      </CcHero>
+      <section className="ccs-section">
+        <div className="ccs-inner">
+          {groups.map((group, index) => (
+            <div id={`industry-group-${index}`} key={group} className="ccs-ind-group">
+              <CcReveal>
+                <div className="ccs-ind-group-head">
+                  <span className="ccs-num">{String(index + 1).padStart(2, "0")}</span>
+                  <h2 className="ccs-h3">{group}</h2>
+                </div>
+              </CcReveal>
+              <div className="ccs-ind-grid">
+                {verticals
+                  .filter((vertical) => vertical.group === group)
+                  .map((vertical, cardIndex) => (
+                    <CcReveal key={vertical.slug} delay={(cardIndex % 3) * 70}>
+                      <Link href={`/industries/${vertical.slug}`} className="ccs-card ccs-ind-card">
+                        <h3 className="ccs-h3">{vertical.name}</h3>
+                        <p>
+                          {vertical.heroHeadlineWhite} {vertical.heroHeadlineGold}
+                        </p>
+                        <span className="ccs-label">
+                          Explore {vertical.name.toLowerCase()} workflows
+                        </span>
+                      </Link>
+                    </CcReveal>
+                  ))}
               </div>
             </div>
-          </div>
-          <nav aria-label="Industry categories" className={styles.actions} data-hero-step={5}>
-            {groups.map((group, index) => (
-              <a className={styles.secondary} key={group} href={`#industry-group-${index}`}>
-                {group}
-              </a>
-            ))}
-          </nav>
+          ))}
         </div>
-      </PublicHeroEntrance>
-      {groups.map((group, index) => (
-        <section id={`industry-group-${index}`} key={group} className={styles.section}>
-          <div className="wrap">
-            <AnimateOnScroll className={styles.sectionIntro}>
-              <div>
-                <h2 className={styles.heading}>{group}</h2>
-              </div>
-            </AnimateOnScroll>
-            <StaggerContainer className={styles.grid} staggerDelay={0.08}>
-              {verticals
-                .filter((vertical) => vertical.group === group)
-                .map((vertical) => (
-                  <article className={styles.card} key={vertical.slug}>
-                    <h3>
-                      <Link href={`/industries/${vertical.slug}`}>{vertical.name}</Link>
-                    </h3>
-                    <p>
-                      {vertical.heroHeadlineWhite} {vertical.heroHeadlineGold}
-                    </p>
-                    <Link className={styles.textLink} href={`/industries/${vertical.slug}`}>
-                      Explore {vertical.name.toLowerCase()} workflows
-                    </Link>
-                  </article>
-                ))}
-            </StaggerContainer>
-          </div>
-        </section>
-      ))}
-      <section className={styles.section}>
-        <div className="wrap">
-          <AnimateOnScroll className={styles.sectionIntro} stagger>
-            <div>
-              <h2 className={styles.heading}>Your workflow can be different.</h2>
+      </section>
+      <section className="ccs-section">
+        <div className="ccs-inner">
+          <CcReveal>
+            <div className="ccs-section-head">
+              <h2 className="ccs-h2">Your workflow can be different.</h2>
+              <p className="ccs-lead">
+                These examples show possible starting points. We can scope a focused integration,
+                custom tool, training or managed execution around your business. Command Center is
+                available when a shared workspace helps.
+              </p>
             </div>
-            <p className={styles.lede}>
-              These examples show possible starting points. We can scope a focused integration,
-              custom tool, training or managed execution around your business. Command Center is
-              available when a shared workspace helps.
-            </p>
-          </AnimateOnScroll>
-          <AnimateOnScroll className={styles.actions} delay={0.18}>
-            <BookCallButton label="Talk through your workflow" location="industries_closing" />
-            <Link className={styles.secondary} href="/chicago">
-              Based in Chicago, serving small businesses
-            </Link>
-          </AnimateOnScroll>
+            <div className="ccs-ind-close">
+              <CcPrimaryLink
+                label="Book a free strategy session"
+                href="/contact"
+                track="industries_closing"
+              />
+              <Link className="ccs-btn ccs-btn--secondary" href="/chicago">
+                Based in Chicago, serving small businesses
+              </Link>
+            </div>
+          </CcReveal>
         </div>
       </section>
     </div>

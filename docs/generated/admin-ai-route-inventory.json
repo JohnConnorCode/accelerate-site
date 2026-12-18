@@ -1058,6 +1058,7 @@
         "POST"
       ],
       "imports": [
+        "@/lib/email/resend",
         "@/lib/revenue-os/health",
         "@/lib/revenue-os/runs",
         "@/lib/revenue-os/scheduler",
@@ -1066,7 +1067,7 @@
         "@/lib/tenancy/system",
         "next/server"
       ],
-      "sourceSha256": "b48816fdbcdee829af23b9f4bb84dea6c33115625fa49ca2b77845c6017b4d0e"
+      "sourceSha256": "1268741735b35d2f83213390132766327d15453f9b541234ddf9ac355630c520"
     },
     {
       "source": "src/app/api/cron/work-engine/route.ts",

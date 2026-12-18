@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { ADMIN_EMAIL, FROM_EMAIL, getResend } from "@/lib/email/resend";
 import { loadOperationalHealth } from "@/lib/revenue-os/health";
 import { withJobRun } from "@/lib/revenue-os/runs";
 import { healthSnapshotClaimKey, summarizeOperationalHealth } from "@/lib/revenue-os/scheduler";
@@ -7,6 +8,23 @@ import { runWithTenantRequestContext } from "@/lib/tenancy/context";
 import { listTenantSystemContexts } from "@/lib/tenancy/system";
 
 export const maxDuration = 30;
+
+// Every other alert is recorded in the database, so a database outage would
+// silence them all. This path uses only the environment Resend key.
+async function alertDatabaseUnreachable(error: unknown) {
+  try {
+    await getResend().emails.send({
+      from: FROM_EMAIL,
+      to: ADMIN_EMAIL,
+      subject: "Accelerate database is unreachable",
+      text: `The scheduled health check could not read the database at ${new Date().toISOString()}.\n\n${
+        error instanceof Error ? error.message : "Unknown error"
+      }\n\nThe admin and every database-backed feature are down until it recovers. This email repeats every 30 minutes while the check keeps failing.`,
+    });
+  } catch {
+    console.error("[system-health] Outage alert email failed");
+  }
+}
 
 // Vercel Cron always issues a GET request to the configured path (see
 // vercel.json). This route was POST-only, so it was unreachable by its own
@@ -26,8 +44,20 @@ async function handleSnapshot(request: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
+  let contexts: Awaited<ReturnType<typeof listTenantSystemContexts>>;
   try {
-    const contexts = await listTenantSystemContexts({ source: "system-health-cron" });
+    contexts = await Promise.race([
+      listTenantSystemContexts({ source: "system-health-cron" }),
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error("Database did not respond within 10 seconds")), 10000),
+      ),
+    ]);
+  } catch (error) {
+    await alertDatabaseUnreachable(error);
+    return NextResponse.json({ error: "Database unreachable" }, { status: 503 });
+  }
+
+  try {
     const tenants = [] as Array<Record<string, unknown>>;
     for (const context of contexts) {
       try {

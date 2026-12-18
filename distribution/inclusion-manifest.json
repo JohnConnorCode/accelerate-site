@@ -38,7 +38,14 @@
     "src/components/sections/OpenSourcePage.tsx",
     ".github/",
     "src/content/",
-    "src/app/(marketing)/chicago/"
+    "src/app/(marketing)/chicago/",
+    "src/components/home-draft/",
+    "src/components/sections/CommandCenterPage.tsx",
+    "src/components/sections/PartnersPage.tsx",
+    "src/components/sections/TeamPage.tsx",
+    "src/components/sections/ServicesPage.tsx",
+    "src/components/sections/VerticalPage.tsx",
+    "src/components/sections/CompanyCta.tsx"
   ],
   "requiredStarterPrefixes": [
     "src/app/admin/",
@@ -86,7 +93,8 @@
     "src/content/services-overview.ts": "distribution/neutral-starter/src/content/services-overview.ts.txt",
     "src/content/services-page.ts": "distribution/neutral-starter/src/content/services-page.ts.txt",
     ".env.example": "distribution/neutral-starter/environment.example.txt",
-    "src/components/sections/ChicagoHeadquarters.tsx": "distribution/neutral-starter/src/components/sections/ChicagoHeadquarters.tsx.txt"
+    "src/components/sections/ChicagoHeadquarters.tsx": "distribution/neutral-starter/src/components/sections/ChicagoHeadquarters.tsx.txt",
+    "src/app/(marketing)/page.tsx": "distribution/neutral-starter/src/app/(marketing)/page.tsx.txt"
   },
   "environment": {
     "NEXT_PUBLIC_DISTRIBUTION_PROFILE": "neutral"
@@ -101,6 +109,7 @@
     "src/content/intake-questions.ts",
     "src/content/integrations.ts",
     "src/content/workflow-recipes.ts",
-    "src/content/demo-workflows.ts"
+    "src/content/demo-workflows.ts",
+    "src/content/docs-live-window.ts"
   ]
 }

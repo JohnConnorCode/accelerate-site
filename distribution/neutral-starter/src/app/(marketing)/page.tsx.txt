@@ -1,0 +1,33 @@
+import { neutralPublicIdentity } from "@/lib/distribution/public-identity";
+import { tenant } from "@/config/tenant";
+import { createNeutralWebsite } from "@/lib/site-studio/neutral-website";
+import { WebsitePageContent } from "@/lib/site-studio/website-renderer";
+import { renderNativeWebsiteSection } from "@/lib/site-studio/native-renderer";
+import { readPublicWebsite } from "@/lib/site-studio/website-public";
+import { PublishedWebsitePage, publishedWebsiteMetadata } from "@/lib/site-studio/website-page";
+
+// The neutral starter's home page: the business's published Site Studio page, or the configured
+// starter page until one is published. The Accelerate agency homepage is not part of the starter.
+export async function generateMetadata() {
+  const published = await publishedWebsiteMetadata("/");
+  if (published) return published;
+  const identity = neutralPublicIdentity(tenant);
+  return {
+    title: { absolute: identity.title },
+    description: identity.description,
+    alternates: { canonical: identity.siteUrl },
+  };
+}
+
+export default async function HomePage() {
+  const website = await readPublicWebsite();
+  if (website.mode !== "bootstrap") return <PublishedWebsitePage path="/" />;
+  const starter = createNeutralWebsite();
+  return (
+    <WebsitePageContent
+      page={starter.pages[0]!}
+      assets={starter.assets}
+      renderNative={renderNativeWebsiteSection}
+    />
+  );
+}

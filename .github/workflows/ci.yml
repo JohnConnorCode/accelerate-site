@@ -617,8 +617,7 @@ jobs:
           core_release_status=0
           positioning_status=0
           node scripts/test-hero-motion-observer.mjs || observer_status=$?
-          node scripts/qa-home-hero-timing.mjs || hero_status=$?
-          node scripts/qa-mobile-motion.mjs --webkit || mobile_status=$?
+          node scripts/qa-home-flow.mjs --webkit || hero_status=$?
           node scripts/qa-public-loading.mjs || loading_status=$?
           node scripts/qa-core-release.mjs || core_release_status=$?
           QA_BASE="$PLAYWRIGHT_BASE_URL" node scripts/qa-marketing-positioning.mjs || positioning_status=$?
@@ -630,12 +629,7 @@ jobs:
           name: homepage-motion-diagnostics
           path: |
             /tmp/accelerate-hero-motion-observer/results.json
-            /tmp/accelerate-home-hero-timing/results.json
-            /tmp/accelerate-home-hero-timing/desktop-frame-*.png
-            /tmp/accelerate-home-hero-timing/mobile-frame-*.png
-            /tmp/accelerate-home-hero-timing/desktop-settled.png
-            /tmp/accelerate-home-hero-timing/mobile-settled.png
-            /tmp/accelerate-mobile-motion/results.json
+            /tmp/accelerate-home-flow/
           if-no-files-found: ignore
           retention-days: 7
       - name: Retain native mobile motion evidence
@@ -644,8 +638,7 @@ jobs:
         with:
           name: mobile-motion-browser-evidence
           path: |
-            /tmp/accelerate-home-hero-timing/
-            /tmp/accelerate-mobile-motion/
+            /tmp/accelerate-home-flow/
             /tmp/accelerate-public-loading/
             /tmp/accelerate-core-release-browser/
             /tmp/accelerate-positioning-qa/
@@ -950,8 +943,7 @@ jobs:
             /tmp/accelerate-docs-takeover-qa/
             /tmp/accelerate-work-portfolio-qa/
             /tmp/accelerate-public-navigation-profile/
-            /tmp/accelerate-home-hero-timing/
-            /tmp/accelerate-mobile-motion/
+            /tmp/accelerate-home-flow/
             /tmp/accelerate-home-polish/
             /tmp/accelerate-collections-workspace/
             /tmp/accelerate-analytics-workspace/
@@ -991,25 +983,13 @@ jobs:
       - name: Verify actual hosted homepage
         env:
           HERO_QA_TARGET_URL: ${{ inputs.hero_target_url }}
-        run: node scripts/qa-home-hero-timing.mjs
+        run: node scripts/qa-home-flow.mjs --webkit
       - name: Retain actual hosted homepage evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@v7
         with:
           name: hosted-homepage-browser-evidence
-          path: /tmp/accelerate-home-hero-timing/
-          if-no-files-found: warn
-          retention-days: 7
-      - name: Verify actual hosted mobile gestures and frame budgets
-        env:
-          PLAYWRIGHT_BASE_URL: ${{ inputs.hero_target_url }}
-        run: node scripts/qa-mobile-motion.mjs --webkit
-      - name: Retain actual hosted mobile evidence
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: hosted-mobile-browser-evidence
-          path: /tmp/accelerate-mobile-motion/
+          path: /tmp/accelerate-home-flow/
           if-no-files-found: warn
           retention-days: 7
 
@@ -1247,7 +1227,7 @@ jobs:
           wait "$server_pid" || true
           sleep 1
           start_preview
-          node scripts/qa-home-hero-timing.mjs || capture_status=1
+          node scripts/qa-home-flow.mjs || capture_status=1
           node scripts/qa-theme-persistence.mjs || capture_status=1
           node scripts/qa-today-review-layout.mjs || capture_status=1
           node scripts/qa-collections-workspace.mjs || capture_status=1

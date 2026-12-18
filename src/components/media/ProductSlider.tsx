@@ -149,17 +149,13 @@ export function ProductSlider({
       )}
 
       <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-        <p
-          aria-live="polite"
-          aria-atomic="true"
-          className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-mid"
-        >
+        <p aria-live="polite" aria-atomic="true" className="text-[13px] text-mid">
           {slide.caption}
         </p>
         <Link
           href={slide.demoHref}
           data-cursor="link"
-          className="inline-flex min-h-11 items-center gap-1 font-mono text-[10.5px] uppercase tracking-[0.18em] text-mid underline-offset-4 transition-colors hover:text-[var(--fg)] hover:underline"
+          className="inline-flex min-h-11 items-center gap-1 text-[13px] font-medium text-mid underline-offset-4 transition-colors hover:text-[var(--fg)] hover:underline"
         >
           Explore this screen
           <ArrowUpRight className="h-3 w-3" />
