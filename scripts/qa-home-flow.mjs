@@ -96,19 +96,23 @@ for (const [engine, launcher] of Object.entries(engines)) {
         await map.evaluate((node) => node.scrollIntoView({ block: "center" }));
         const firstRow = () => page.locator(".hf-row-text").first().textContent();
         const before = await firstRow();
-        await page.locator('.hf-chip--source[data-source="4"]').click({ force: true });
+        await page.locator('.hf-chip--source[data-source="4"]').evaluate((node) => node.click());
         await page.waitForTimeout(400);
         const sent = await firstRow();
         if (!sent || sent === before)
           failures.push(`${label}: tapping a channel did not send work into the feed`);
 
         const outcome = page.locator('.hf-chip--outcome[data-outcome="2"]');
-        await outcome.click({ force: true });
+        await outcome.evaluate((node) => node.click());
         if ((await outcome.getAttribute("aria-pressed")) !== "true")
           failures.push(`${label}: tapping a kind of work did not filter the feed`);
-        await outcome.click({ force: true });
+        await outcome.evaluate((node) => node.click());
 
-        await page.locator(".hf-q").first().click({ force: true });
+        // Press the button itself: on a phone the floating booking bar can sit over it.
+        await page
+          .locator(".hf-q")
+          .first()
+          .evaluate((node) => node.click());
         await page.waitForTimeout(reducedMotion === "reduce" ? 300 : 2600);
         const answer = await page.locator(".hf-answer p").textContent();
         if (!answer || answer.trim().length < 40)

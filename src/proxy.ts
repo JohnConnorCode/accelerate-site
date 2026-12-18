@@ -9,8 +9,21 @@ import { ACCELERATE_TENANT_ID, ACCELERATE_TENANT_SLUG } from "@/lib/tenancy/cons
 import { distributionProfile } from "@/lib/distribution/profile";
 import { distributionPath, isAgencyAsset, isAgencyPage } from "@/lib/distribution/routes";
 import { commandCenterOrigin } from "@/lib/command-center/runtime";
+import { isMarketingPath, marketingSiteOrigin } from "@/lib/marketing-split";
 
 export async function proxy(request: NextRequest) {
+  // A marketing page comes from the accelerate-web project. When the app's own client router asks
+  // for one (its requests carry the app's deployment id; the marketing project's do not), answer
+  // without a flight payload so the browser loads the page in full instead of trying to render
+  // another application's payload.
+  if (
+    marketingSiteOrigin() &&
+    request.headers.has("rsc") &&
+    request.headers.has("x-deployment-id") &&
+    isMarketingPath(request.nextUrl.pathname)
+  ) {
+    return new NextResponse(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+  }
   const requestHost = request.headers.get("host") || request.nextUrl.host;
   if (commandCenterOrigin && requestHost === new URL(commandCenterOrigin).host) {
     const path = request.nextUrl.pathname;

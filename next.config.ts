@@ -3,6 +3,7 @@ import { dirname, join, relative, sep } from "node:path";
 import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
 import { sourceIdentity } from "./scripts/lib/core-release-source.mjs";
+import { marketingPages, marketingSiteOrigin } from "./src/lib/marketing-split";
 
 // Shared worktree checkouts symlink node_modules to a sibling tree. Turbopack
 // only resolves modules inside its root, so a link out of the checkout panics
@@ -28,30 +29,9 @@ if (requestedDistDir && !/^\.next-[a-z0-9-]+$/.test(requestedDistDir)) {
 }
 
 /** Where the marketing pages are served from, when they are split out of the app. */
-const marketingSiteOrigin = process.env.MARKETING_SITE_ORIGIN?.replace(/\/$/, "");
+const marketingOrigin = marketingSiteOrigin();
 /** The marketing project's assets load from its own origin, so the policy names it. */
-const marketingSource = marketingSiteOrigin ? ` ${marketingSiteOrigin}` : "";
-/** The public marketing pages that accelerate-web serves. Every other path stays in the app. */
-const marketingPages = [
-  "/",
-  "/services",
-  "/command-center",
-  "/command-center/features",
-  "/command-center/features/:slug",
-  "/command-center/compare",
-  "/industries",
-  "/industries/:slug",
-  "/work",
-  "/work/:slug",
-  "/about",
-  "/team",
-  "/team/:slug",
-  "/partners",
-  "/contact",
-  "/chicago",
-  "/privacy",
-  "/terms",
-];
+const marketingSource = marketingOrigin ? ` ${marketingOrigin}` : "";
 
 const nextConfig: NextConfig = {
   // Public source identity only. Kept in the artifact so deployed forks need no Git checkout.
@@ -134,10 +114,10 @@ const nextConfig: NextConfig = {
       // The public marketing pages live in their own project (accelerate-web) so they can change
       // without rebuilding the app. When MARKETING_SITE_ORIGIN is set (only on Accelerate's own
       // hosting) the app serves those pages from it; everything else stays here.
-      beforeFiles: marketingSiteOrigin
+      beforeFiles: marketingOrigin
         ? marketingPages.map((source) => ({
             source,
-            destination: `${marketingSiteOrigin}${source}`,
+            destination: `${marketingOrigin}${source}`,
           }))
         : [],
       afterFiles: [
