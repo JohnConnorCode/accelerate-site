@@ -126,16 +126,23 @@ async function inspect(route, theme, width, isAdmin) {
       `${id}: horizontal overflow`,
     );
     if (route.startsWith("/industries/")) {
-      const stream = page.locator(".activity-stream");
-      assert.equal(await stream.count(), 1);
-      assert.equal(await stream.locator("li").count(), 6);
-      assert((await stream.locator("li[data-system]").count()) >= 2);
-      assert((await stream.locator("li:not([data-system])").count()) >= 2);
-      assert.match(await stream.locator("figcaption").innerText(), /\billustrative\b/i);
+      // One example window of the industry's work, marked as an example. Its steps arrive one at a
+      // time, so wait for the first scene to show finished work by the system.
+      const window = page.locator(".ccs-win");
+      assert.equal(await window.count(), 1);
+      assert.match(await window.locator(".ccs-tag").first().innerText(), /\bexample\b/i);
+      await page.waitForFunction(
+        () => document.querySelectorAll(".ccs-win .ccs-row[data-state='done']").length >= 3,
+        undefined,
+        { timeout: 12_000 },
+      );
+      assert((await window.locator(".ccs-row[data-by='system']").count()) >= 1);
+      // The key under the stream names both kinds of work: the system's and the team's.
+      assert.equal(await window.locator(".ccs-win-foot > span").count(), 2);
       const straySignal = await page.evaluate(() =>
         [...document.querySelectorAll("main *")]
           .filter((element) => {
-            if (element.closest(".activity-stream")) return false;
+            if (element.closest(".ccs-win")) return false;
             const style = getComputedStyle(element);
             return [style.color, style.backgroundColor, style.borderTopColor].some(
               (color) => color === "rgb(255, 90, 31)",
@@ -143,7 +150,7 @@ async function inspect(route, theme, width, isAdmin) {
           })
           .map((element) => element.tagName + "." + element.className),
       );
-      assert.deepEqual(straySignal, [], `${id}: signal outside the stream`);
+      assert.deepEqual(straySignal, [], `${id}: signal outside the example window`);
     }
     if (route === "/style-guide") {
       const guide = await page.evaluate(() => {
