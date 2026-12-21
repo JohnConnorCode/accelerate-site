@@ -125,7 +125,19 @@ async function inspect(route, theme, width, isAdmin) {
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2),
       `${id}: horizontal overflow`,
     );
-    if (route.startsWith("/industries/")) {
+    if (route === "/industries/nonprofits") {
+      // This page shows the same example as a plain activity list, marked as illustrative.
+      const activity = page.locator(".activity-stream");
+      assert.equal(await activity.count(), 1);
+      assert.match(
+        await activity.locator(".activity-stream-head").innerText(),
+        /\billustrative\b/i,
+      );
+      assert.equal(await activity.locator("li").count(), 6);
+      assert((await activity.locator("li[data-system]").count()) >= 2);
+      assert((await activity.locator("li:not([data-system])").count()) >= 2);
+      assert.equal(await activity.locator(".activity-stream-key > span").count(), 2);
+    } else if (route.startsWith("/industries/")) {
       // One example window of the industry's work, marked as an example. Its steps arrive one at a
       // time, so wait for the first scene to show finished work by the system.
       const window = page.locator(".ccs-win");
@@ -139,10 +151,12 @@ async function inspect(route, theme, width, isAdmin) {
       assert((await window.locator(".ccs-row[data-by='system']").count()) >= 1);
       // The key under the stream names both kinds of work: the system's and the team's.
       assert.equal(await window.locator(".ccs-win-foot > span").count(), 2);
+    }
+    if (route.startsWith("/industries/")) {
       const straySignal = await page.evaluate(() =>
         [...document.querySelectorAll("main *")]
           .filter((element) => {
-            if (element.closest(".ccs-win")) return false;
+            if (element.closest(".ccs-win, .activity-stream")) return false;
             const style = getComputedStyle(element);
             return [style.color, style.backgroundColor, style.borderTopColor].some(
               (color) => color === "rgb(255, 90, 31)",
@@ -150,7 +164,7 @@ async function inspect(route, theme, width, isAdmin) {
           })
           .map((element) => element.tagName + "." + element.className),
       );
-      assert.deepEqual(straySignal, [], `${id}: signal outside the example window`);
+      assert.deepEqual(straySignal, [], `${id}: signal outside the example`);
     }
     if (route === "/style-guide") {
       const guide = await page.evaluate(() => {
