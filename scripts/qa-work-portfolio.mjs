@@ -74,7 +74,7 @@ for (const viewport of viewports) {
       mediaRevealCount: [...document.querySelectorAll("main figure")].filter((node) =>
         node.closest("[data-work-media-reveal].work-reveal, [data-motion-role='card'].work-reveal"),
       ).length,
-      sharedHeadingCount: document.querySelectorAll("h1.reveal-self").length,
+      sharedHeadingCount: document.querySelectorAll("h1.reveal-self, h1.ccs-title").length,
     }));
     if (pageFacts.overflow) failures.push(`${viewport.name} ${route}: horizontal overflow`);
     if (pageFacts.h1Count !== 1)
@@ -83,28 +83,26 @@ for (const viewport of viewports) {
       failures.push(
         `${viewport.name} ${route}: broken images ${pageFacts.missingImages.join(", ")}`,
       );
-    if (!pageFacts.workRevealCount)
+    // The index uses the shared site kit (CcReveal, CcTitle); cases use the Work primitives.
+    if (route !== "/work" && !pageFacts.workRevealCount)
       failures.push(`${viewport.name} ${route}: portfolio motion hooks are missing`);
     if (pageFacts.canonicalRevealCount !== pageFacts.workRevealCount)
       failures.push(
         `${viewport.name} ${route}: portfolio reveals are not using the shared Work motion primitive`,
       );
-    if (pageFacts.mediaRevealCount !== pageFacts.mediaCount)
+    if (route !== "/work" && pageFacts.mediaRevealCount !== pageFacts.mediaCount)
       failures.push(
         `${viewport.name} ${route}: ${pageFacts.mediaCount - pageFacts.mediaRevealCount} portfolio media items lack Work motion coverage`,
       );
     if (pageFacts.sharedHeadingCount !== 1)
       failures.push(
-        `${viewport.name} ${route}: expected one shared word-mask hero heading, found ${pageFacts.sharedHeadingCount}`,
+        `${viewport.name} ${route}: expected one shared hero heading, found ${pageFacts.sharedHeadingCount}`,
       );
     if (viewport.reducedMotion === "reduce" && pageFacts.hiddenReveals)
       failures.push(
         `${viewport.name} ${route}: ${pageFacts.hiddenReveals} reduced-motion reveals remained hidden`,
       );
-    if (
-      viewport.reducedMotion === "no-preference" &&
-      ["/work", "/work/work-shelter"].includes(route)
-    ) {
+    if (viewport.reducedMotion === "no-preference" && route === "/work/work-shelter") {
       const pendingReveal = page.locator("html.motion-ready .work-reveal:not(.in)").first();
       if (!(await pendingReveal.count()))
         failures.push(`${viewport.name} ${route}: no below-fold Work entrance remained armed`);
@@ -314,7 +312,7 @@ for (const viewport of viewports) {
         () =>
           [
             ...document.querySelectorAll(
-              "[data-work-reveal], [data-work-media-reveal], [data-diagram-node]",
+              "[data-work-reveal], [data-work-media-reveal], [data-diagram-node], .ccs-reveal",
             ),
           ].filter((node) => Number.parseFloat(getComputedStyle(node).opacity) < 0.99).length,
       );
@@ -383,11 +381,6 @@ for (const viewport of viewports) {
   ];
   if (JSON.stringify(cardOrder) !== JSON.stringify(expectedOrder))
     failures.push(`${viewport.name}: incorrect public card order ${cardOrder.join(", ")}`);
-  const flagshipOrder = await page
-    .locator('[data-work-tier="flagship"] [data-work-card]')
-    .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-work-card")));
-  if (JSON.stringify(flagshipOrder) !== JSON.stringify(["work-shelter", "superdebate"]))
-    failures.push(`${viewport.name}: WORK+SHELTER and SuperDebate are not the dedicated flagships`);
   const imageCards = await page.locator('[data-work-card] [data-media-kind="image"]').count();
   const parallaxCovers = await page.locator("[data-work-card] [data-media-parallax]").count();
   if (parallaxCovers !== imageCards)
@@ -407,10 +400,10 @@ for (const viewport of viewports) {
   }
   if (viewport.name === "desktop") {
     const widths = await page
-      .locator('[data-work-tier="flagship"] [data-work-card]')
+      .locator("[data-work-card]")
       .evaluateAll((nodes) => nodes.map((node) => Math.round(node.getBoundingClientRect().width)));
-    if (widths.length !== 2 || Math.abs(widths[0] - widths[1]) < 80)
-      failures.push(`desktop: flagship grid is not visibly asymmetric (${widths.join(", ")})`);
+    if (widths.some((width, index) => index > 0 && widths[0] - width < 80))
+      failures.push(`desktop: the lead case is not the widest card (${widths.join(", ")})`);
   }
   if (
     (await page

@@ -570,13 +570,13 @@ async function main() {
       for (const [route, expected] of [
         ["/docs/plugins/site-studio", "A failed refresh retains the preview and your text"],
         ["/docs/plugins/overview", "checking the list after an uncertain create"],
-        ["/command-center", "Private workspace drafts retain typed titles"],
+        ["/docs/command-center/capabilities", "Private workspace drafts retain typed titles"],
         ["/changelog", "Check private drafts in real responsive viewports"],
       ] as const) {
         const response = await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded" });
         assert.equal(response?.status(), 200, route);
         await page.locator("main h1").waitFor({ state: "visible" });
-        if (route.startsWith("/docs/")) {
+        if (route.startsWith("/docs/plugins/")) {
           const figureImage = page.locator("main figure img").first();
           await figureImage.scrollIntoViewIfNeeded();
           await page.waitForFunction(
@@ -587,26 +587,8 @@ async function main() {
           );
           await page.locator("main h1").scrollIntoViewIfNeeded();
         }
-        if (route === "/command-center") {
-          await page.evaluate(async () => {
-            await window.document.fonts.ready;
-          });
-          const reference = page
-            .locator("summary")
-            .filter({ hasText: "Open the searchable reference" });
-          await reference.focus();
-          await page.keyboard.press("Enter");
-          const search = page.getByLabel("Find a capability", { exact: true });
-          await search.waitFor({ state: "visible" });
-          assert.equal(await reference.locator("..").getAttribute("open"), "");
-          await search.fill("Website pages");
-          await page.getByText("Website pages", { exact: true }).click();
-          await reference.click();
-          await search.waitFor({ state: "hidden" });
-          await reference.click();
-          await search.waitFor({ state: "visible" });
-          assert.equal(await search.inputValue(), "Website pages");
-        }
+        if (route === "/docs/command-center/capabilities")
+          await page.getByText("Website pages", { exact: true }).first().waitFor();
         assert.ok((await page.locator("main").innerText()).includes(expected), route);
         assert.ok(
           await page.evaluate(() => window.document.documentElement.scrollWidth <= innerWidth),

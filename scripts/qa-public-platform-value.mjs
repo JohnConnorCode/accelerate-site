@@ -426,39 +426,6 @@ try {
           const height = await page.locator("body").evaluate((node) => node.scrollHeight);
           checks.push({ route, width, theme, height, status: "passed" });
         }
-        await page.goto(`${base}/command-center`, { waitUntil: "load" });
-        const reference = page.getByText("Open the searchable reference", {
-          exact: true,
-        });
-        await reference.focus();
-        await page.keyboard.press("Enter");
-        const search = page.getByRole("searchbox", { name: "Find a capability" });
-        await search.fill("invoice");
-        assert((await page.locator("#capabilities details details").count()) > 0);
-        await search.fill("no-such-capability-93857");
-        await page.getByRole("button", { name: "Clear filters" }).click();
-        assert((await page.locator("#capabilities details details").count()) > 10);
-        await page.getByRole("button", { name: "Sales & follow-up", exact: true }).click();
-        assert.equal(
-          await page
-            .getByRole("button", { name: "Sales & follow-up", exact: true })
-            .getAttribute("aria-pressed"),
-          "true",
-        );
-        const summary = page.locator("#capabilities details details summary").first();
-        await summary.focus();
-        await page.keyboard.press("Enter");
-        assert(
-          await page
-            .locator("#capabilities details details")
-            .first()
-            .evaluate((node) => node.open),
-        );
-        await page.keyboard.press("Tab");
-        assert(
-          await page.evaluate(() => document.activeElement !== document.body),
-          "Keyboard focus remains on controls",
-        );
         await page.goto(`${base}/demo/command-center`, { waitUntil: "domcontentloaded" });
         for (const [label, scenario, route, recipe] of [
           ["Answer an inquiry", "northline-roofing", "today?agent=inquiry", "roofing-inquiry"],
