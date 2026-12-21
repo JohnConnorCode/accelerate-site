@@ -1,6 +1,6 @@
 /**
  * The public marketing pages that the accelerate-web project serves, when they are split out of
- * the app. MARKETING_SITE_ORIGIN (set only on Accelerate's own hosting) turns the split on:
+ * the app. MARKETING_SITE_ORIGIN (set only on the original site's hosting) turns the split on:
  * next.config.ts rewrites these paths to that origin, and the proxy keeps the app's client router
  * from trying to render them. Keep this list identical to accelerate-web's
  * src/lib/marketing-routes.ts.
