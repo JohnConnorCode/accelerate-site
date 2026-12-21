@@ -50,7 +50,7 @@ for (const config of [
   const publicDocumentCount = await page.evaluate(() =>
     sessionStorage.getItem("accelerate:qa-document-count"),
   );
-  const card = page.locator('[data-work-card="work-shelter"] a').first();
+  const card = page.locator('a[data-work-card="work-shelter"]');
   await card.scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollBy(0, 80));
   const publicOrigin = await page.evaluate(() => window.scrollY);

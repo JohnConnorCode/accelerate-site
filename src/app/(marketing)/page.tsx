@@ -11,7 +11,7 @@ import { PublishedWebsitePage, publishedWebsiteMetadata } from "@/lib/site-studi
 import { seoMetadata } from "@/lib/og";
 import { generateFaqJsonLd } from "@/lib/seo";
 import { homeFaqs } from "@/content/home-faq";
-import { Studio } from "@/components/v2/studio/Studio";
+import { DraftHome } from "@/components/home-draft/DraftHome";
 import { marketingPositioning } from "@/content/marketing-positioning";
 
 const bundledMetadata = seoMetadata({
@@ -37,7 +37,8 @@ const websiteJsonLd = {
   },
 };
 
-const faqJsonLd = generateFaqJsonLd(homeFaqs);
+// The homepage shows the first five questions; the structured data matches what is on the page.
+const faqJsonLd = generateFaqJsonLd(homeFaqs.slice(0, 5));
 
 const serviceJsonLd = {
   "@context": "https://schema.org",
@@ -105,7 +106,7 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <Studio
+      <DraftHome
         promotion={
           <Suspense fallback={null}>
             <WorkshopPromotion />

@@ -69,18 +69,20 @@ outcome. Today's Automation module, the Activity page and the site's product
 proof all use this language. On the site, prove the claim with the real
 instrument (product screenshots or the demo), never an illustration of one.
 
-### Homepage hero: the resting brand sculpture
+### Homepage hero: the labeled flow
 
-Jost headings and the established time-and-revenue headline retain the site's
-identity. The native SVG artwork uses the three extruded logo chevrons, visible
-face culling, depth order and a grounded base. One shared hero entrance brings
-the composition into view; then it rests. There are no ambient animation loops,
-spinning layers, branching workflow diagrams, signals or decorative controls.
-The mark remains visible on phones and never captures input or keyboard focus.
-Reduced motion and unavailable JavaScript show the complete static composition.
-`npm run qa:home-hero-timing` checks the actual resting geometry and pixels,
-copy, desktop/phone layouts, keyboard actions and reduced motion. The activity
-stream remains product proof below the hero.
+The hero artwork (`src/components/home/HeroArtwork.tsx`) is the same motif
+drawn as one diagram. Three named inputs come in on the left, the Accelerate
+mark decides in the middle, and three named actions land on the right. Every
+element carries a word; nothing is abstract. One workflow plays at a time:
+intake, thinking (the caption says what the system decided), acting, done.
+Actions that finish turn signal orange with a filled mark. Inputs are buttons
+that replay their workflow. The core reuses the native SVG sculpture: shaded
+extruded arrows change formation with the selected workflow and lift separately
+while it processes. Pointer movement adds bounded perspective; there is no
+continuous JavaScript rendering loop. Reduced motion shows the finished state. Below
+641px the flow is hidden because the activity stream directly under the hero
+tells the same story at phone width. `npm run qa:home-hero-timing` covers it.
 
 ## Command Center modes
 

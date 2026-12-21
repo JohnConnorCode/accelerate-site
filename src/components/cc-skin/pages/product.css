@@ -1,0 +1,331 @@
+/* Command Center product pages (/command-center, /features, /compare). Classes prefixed ccs-product-.
+   Same calm language as the kit: soft surfaces, sentence-case labels, gold only for finished work.
+   brand-system: allow (public page kit, gold accent) */
+
+/* The real interface, framed as a window. */
+.ccs-product-frame {
+  position: relative;
+  max-width: 1080px;
+  margin-inline: auto;
+  overflow: hidden;
+  overflow: clip;
+  border-radius: var(--ccs-r-lg);
+  background: var(--ccs-surface);
+  box-shadow: var(--ccs-shadow);
+  text-align: left;
+}
+.ccs-product-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--ccs-hairline);
+  color: var(--ccs-ink);
+  font: 600 0.875rem/1.2 var(--body);
+}
+.ccs-product-bar::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 6px;
+  background:
+    radial-gradient(circle at 50% 50%, var(--ccs-accent-fill) 0 3px, transparent 3.5px),
+    var(--ccs-ink);
+}
+.ccs-product-bar span {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ccs-soft);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The shared slider keeps its markup; here it loses its own radius and shadow. */
+.ccs-product-frame > div > div:first-child {
+  border-radius: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.ccs-product-frame [role="region"] {
+  max-width: 100%;
+  overflow: hidden;
+}
+.ccs-product-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 28px;
+  margin: 24px auto 0;
+  max-width: 1080px;
+  color: var(--ccs-muted);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+.ccs-product-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--ccs-ink);
+  font: 600 0.9375rem/1.2 var(--body);
+  text-decoration: none;
+}
+.ccs-product-link svg {
+  transition: transform 200ms var(--ccs-ease);
+}
+.ccs-product-link:hover svg {
+  transform: translateX(3px);
+}
+.ccs-product-link:focus-visible {
+  outline: 2px solid var(--ccs-ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.ccs-product-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin-top: 28px;
+}
+.ccs-product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+.ccs-product-grid--3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+@media (min-width: 960px) {
+  .ccs-product-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.ccs-product-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  height: 100%;
+  padding: 32px 28px 28px;
+}
+.ccs-product-card p {
+  margin: 0;
+  color: var(--ccs-muted);
+  line-height: 1.6;
+}
+.ccs-product-card .ccs-product-link {
+  margin-top: auto;
+  padding-top: 8px;
+}
+.ccs-product-card .ccs-product-link + .ccs-product-link {
+  margin-top: 0;
+  padding-top: 0;
+}
+.ccs-product-card-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: var(--ccs-subtle);
+  color: var(--ccs-ink);
+}
+.ccs-product-card-icon svg {
+  width: 19px;
+  height: 19px;
+}
+.ccs-product-outcome {
+  font-size: 0.9375rem;
+}
+.ccs-product-note {
+  margin: 0;
+  color: var(--ccs-soft);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  max-width: 64ch;
+}
+.ccs-product-embed {
+  min-width: 0;
+  max-width: 100%;
+}
+.ccs-product-embed :where(img, svg, video) {
+  max-width: 100%;
+}
+
+/* How a job moves: numbered steps joined by a hairline. */
+.ccs-product-steps {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+@media (min-width: 960px) {
+  .ccs-product-steps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+  }
+}
+.ccs-product-step {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 0 0 8px;
+}
+@media (min-width: 960px) {
+  .ccs-product-step {
+    padding: 0 24px 0 0;
+  }
+  .ccs-product-step::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: 44px;
+    right: 8px;
+    height: 1px;
+    background: var(--ccs-border);
+  }
+  .ccs-product-step:last-child::before {
+    display: none;
+  }
+}
+@media (max-width: 959px) {
+  .ccs-product-step {
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 16px;
+  }
+  .ccs-product-step > :not(.ccs-product-step-num) {
+    grid-column: 2;
+  }
+}
+.ccs-product-step-num {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ccs-surface);
+  box-shadow: 0 0 0 1px var(--ccs-border);
+  color: var(--ccs-ink);
+  font: 600 0.875rem/1 var(--body);
+  font-variant-numeric: tabular-nums;
+}
+.ccs-product-step:last-child .ccs-product-step-num {
+  background: var(--ccs-accent-soft);
+  box-shadow: none;
+  color: var(--ccs-accent);
+}
+.ccs-product-step h3 {
+  margin: 8px 0 0;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+}
+.ccs-product-step p {
+  margin: 0;
+  color: var(--ccs-muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+/* Questions: the heading and the button on the left, the answers on the right. */
+.ccs-product-qa {
+  display: grid;
+  gap: 32px;
+}
+@media (min-width: 960px) {
+  .ccs-product-qa {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 64px;
+  }
+  .ccs-product-qa-head {
+    position: sticky;
+    top: calc(var(--site-header-h, 64px) + 32px);
+    align-self: start;
+  }
+}
+.ccs-product-qa-head .ccs-lead {
+  margin-top: 14px;
+}
+.ccs-product-faq {
+  border-top: 1px solid var(--ccs-hairline);
+}
+.ccs-product-faq:last-of-type {
+  border-bottom: 1px solid var(--ccs-hairline);
+}
+.ccs-product-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+  padding: 14px 0;
+  cursor: pointer;
+  color: var(--ccs-ink);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.4;
+  list-style: none;
+}
+.ccs-product-faq summary::-webkit-details-marker {
+  display: none;
+}
+.ccs-product-faq summary::after {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-right: 1.5px solid var(--ccs-soft);
+  border-bottom: 1.5px solid var(--ccs-soft);
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 200ms var(--ccs-ease);
+}
+.ccs-product-faq[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+.ccs-product-faq summary:focus-visible {
+  outline: 2px solid var(--ccs-ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.ccs-product-faq p {
+  margin: 0 0 22px;
+  max-width: 64ch;
+  color: var(--ccs-muted);
+  line-height: 1.65;
+}
+.ccs-product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+@media (max-width: 640px) {
+  .ccs-product-actions {
+    flex-direction: column;
+  }
+  .ccs-product-actions .ccs-btn {
+    width: 100%;
+  }
+}
+
+/* Older product components still placed on /features and /compare: soften them to match. */
+.ccs-product-embed
+  :is([class*="card"], [class*="Card"], [class*="figure"], [class*="panel"], figure, article) {
+  border-radius: var(--ccs-r) !important;
+}
+.ccs-product-embed img {
+  border-radius: 12px;
+}
+.ccs-product-embed :is([class*="card"], [class*="Card"], article) {
+  background: var(--ccs-surface);
+  box-shadow: 0 0 0 1px var(--ccs-hairline);
+  border-color: transparent;
+}

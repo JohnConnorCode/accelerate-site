@@ -300,7 +300,7 @@ async function runServicesProfile(label, viewport, reducedMotion = "no-preferenc
   let reachedQuickNav = false;
   for (let i = 0; i < 40 && !reachedQuickNav; i += 1) {
     reachedQuickNav = await page.evaluate(() =>
-      document.activeElement?.classList.contains("services-subnav-link"),
+      Boolean(document.activeElement?.closest(".ccs-svc-nav")),
     );
     if (reachedQuickNav) break;
     await page.keyboard.press("Tab");
@@ -312,7 +312,7 @@ async function runServicesProfile(label, viewport, reducedMotion = "no-preferenc
       })
     : "unreached";
 
-  const quickNavLink = page.locator('.services-subnav-link[href="#build"]');
+  const quickNavLink = page.locator('.ccs-svc-nav a[href="#build"]');
   await quickNavLink.click();
   await page.waitForTimeout(reducedMotion === "reduce" ? 0 : 260);
   const buildInView = await page.evaluate(() => {
@@ -323,7 +323,7 @@ async function runServicesProfile(label, viewport, reducedMotion = "no-preferenc
   });
 
   const revealedSections = [];
-  const sections = await page.locator("section.section-reveal").all();
+  const sections = await page.locator("main section.ccs-section").all();
   if (sections.length < servicesAnchors.length + 2)
     throw new Error("Services process or closing section is absent");
   for (const [index, section] of sections.entries()) {
@@ -331,7 +331,7 @@ async function runServicesProfile(label, viewport, reducedMotion = "no-preferenc
     await section.evaluate((node) => node.scrollIntoView({ block: "start", behavior: "instant" }));
     await page.waitForFunction(
       (node) => {
-        const children = [...node.querySelectorAll(":scope > .page-shell > *")];
+        const children = [...node.querySelectorAll(":scope > .ccs-inner > *")];
         const heading = node.querySelector("h2");
         return (
           children.length > 0 &&
@@ -342,24 +342,14 @@ async function runServicesProfile(label, viewport, reducedMotion = "no-preferenc
       },
       await section.elementHandle(),
     );
-    for (const child of await section.locator("[data-reveal-state]").all()) {
-      // A fully visible node can still sit below the shared 78% reveal line.
-      // Move it through that line as a reader scrolling the page would.
+    for (const child of await section.locator(".ccs-reveal").all()) {
+      // Move each block through the reveal line as a reader scrolling the page would.
       await child.evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
       try {
         await page.waitForFunction(
-          (node) => {
-            const words = [...node.querySelectorAll(".word-mask-word > span")];
-            return (
-              node.getAttribute("data-reveal-state") === "visible" &&
-              Number(getComputedStyle(node).opacity) >= 0.99 &&
-              words.every((word) => {
-                const style = getComputedStyle(word);
-                const transform = new DOMMatrixReadOnly(style.transform);
-                return Number(style.opacity) >= 0.99 && Math.abs(transform.m42) < 0.5;
-              })
-            );
-          },
+          (node) =>
+            (!node.hasAttribute("data-armed") || node.hasAttribute("data-shown")) &&
+            Number(getComputedStyle(node).opacity) >= 0.99,
           await child.elementHandle(),
         );
       } catch (error) {
@@ -367,7 +357,8 @@ async function runServicesProfile(label, viewport, reducedMotion = "no-preferenc
         const state = await child.evaluate((node) => ({
           tag: node.tagName,
           classes: node.className,
-          reveal: node.getAttribute("data-reveal-state"),
+          armed: node.hasAttribute("data-armed"),
+          shown: node.hasAttribute("data-shown"),
           opacity: getComputedStyle(node).opacity,
           top: node.getBoundingClientRect().top,
           viewport: innerHeight,

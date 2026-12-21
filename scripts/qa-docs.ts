@@ -485,18 +485,14 @@ async function main() {
         await page.waitForLoadState("networkidle");
         await page.goto(`${base}/`, { waitUntil: "domcontentloaded" });
         const homeDocs = page
-          .locator("#command-center")
-          .getByRole("link", { name: "Read the docs" });
+          .locator("footer")
+          .getByRole("link", { name: "Documentation", exact: true });
         await homeDocs.scrollIntoViewIfNeeded();
-        await page.waitForFunction(() => {
-          const link = document.querySelector('#command-center a[href="/docs"]');
-          return link?.parentElement && getComputedStyle(link.parentElement).opacity === "1";
-        });
         await page.screenshot({ path: `${output}/${width}-home-docs-link.png` });
         await homeDocs.click();
         await page.waitForURL("**/docs");
         for (const [route, label, destination] of [
-          ["/command-center", "Make your first useful change", "/docs/extend/first-change"],
+          ["/command-center", "Make your first change", "/docs/extend/first-change"],
           ["/open-source", "Start with your coding agent", "/docs/extend/first-change"],
         ] as const) {
           await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded" });
@@ -719,113 +715,6 @@ async function main() {
         await context.close();
       }
     }
-    // Homepage design evidence: real content, both themes, both motion preferences.
-    for (const width of [1440, 390]) {
-      for (const theme of ["light", "dark"] as const) {
-        const context = await browser.newContext({
-          viewport: { width, height: width === 390 ? 844 : 1000 },
-          reducedMotion: theme === "dark" ? "reduce" : "no-preference",
-        });
-        try {
-          const page = await context.newPage();
-          page.on("pageerror", (error) => failures.push(error.message));
-          await page.goto(`${base}/`, { waitUntil: "domcontentloaded" });
-          if (theme === "dark") {
-            if (width < 1280)
-              await page.getByRole("button", { name: "Open navigation menu" }).click();
-            await page.getByRole("button", { name: "Switch to dark mode" }).click();
-            if (width < 1280)
-              await page.getByRole("button", { name: "Close navigation menu" }).click();
-          }
-          await page.waitForFunction(() => {
-            const cta = document.querySelector(".home-hero-cta");
-            return cta && getComputedStyle(cta).opacity === "1";
-          });
-          await page.screenshot({ path: `${output}/${width}-${theme}-home-hero.png` });
-          for (const selector of [".hero-statement", "#systems", "#trades"]) {
-            const section = page.locator(selector);
-            for (const reveal of await section.locator(".rv").all()) {
-              await reveal.evaluate((element) => element.scrollIntoView({ block: "center" }));
-              await page.waitForFunction(
-                (element) => element && getComputedStyle(element).opacity === "1",
-                await reveal.elementHandle(),
-              );
-            }
-            for (const img of await section.locator("img").all()) {
-              await img.scrollIntoViewIfNeeded();
-              await img.evaluate((element) => (element as HTMLImageElement).decode());
-            }
-            await section.scrollIntoViewIfNeeded();
-            if (selector === ".hero-statement")
-              await page.waitForFunction(() => {
-                const copy = document.querySelector(".hero-statement-copy");
-                return copy && getComputedStyle(copy).opacity === "1";
-              });
-            await section.screenshot({
-              path: `${output}/${width}-${theme}-home-${selector.replace(/[.#]/g, "")}.png`,
-            });
-            assert.equal(
-              await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1),
-              false,
-              `${selector}: ${width} ${theme} overflow`,
-            );
-          }
-          assert.equal(await page.locator("#systems h3").count(), 4);
-          assert.equal(await page.locator(".engagement-drawing").count(), 4);
-          const service = page.locator(".engagement-link").first();
-          await service.focus();
-          await service.press("Tab");
-          await page.keyboard.press("Shift+Tab");
-          assert.equal(
-            await service.evaluate((element) => element === document.activeElement),
-            true,
-          );
-          assert.notEqual(
-            await service.evaluate((element) => getComputedStyle(element).outlineStyle),
-            "none",
-          );
-          await service.press("Enter");
-          await page.waitForURL("**/services#strategy");
-          // History scroll restoration can move these links under the floating dock.
-          await page.goto(`${base}/`, { waitUntil: "domcontentloaded" });
-          for (const href of ["#systems", "#selected-work", "#command-center"]) {
-            const link = page
-              .getByRole("navigation", { name: "Explore the homepage" })
-              .locator(`a[href="${href}"]`);
-            await link.evaluate((element) => element.scrollIntoView({ block: "center" }));
-            let clickPosition: { x: number; y: number } | undefined;
-            if (theme === "light" && href === "#systems") {
-              await page.waitForFunction(() =>
-                document.querySelector(".hero-statement")?.classList.contains("in"),
-              );
-              // Keep the real entrance at an early frame. Pointer focus must
-              // not move its action before the native click reaches it.
-              await link.evaluate((element) => {
-                const owner = element.closest(".home-sequence")!;
-                for (const animation of owner.getAnimations({ subtree: true })) {
-                  const timing = animation.effect!.getTiming();
-                  animation.pause();
-                  animation.currentTime = (timing.delay ?? 0) + Number(timing.duration) * 0.05;
-                }
-              });
-              const size = await link.boundingBox();
-              assert.ok(size);
-              // Every part of the link must activate, including the lower edge
-              // that would move outside the pointer if focus settled it early.
-              clickPosition = { x: size.width / 2, y: size.height - 4 };
-            }
-            await link.click({ position: clickPosition });
-            await page.waitForURL(`**/${href}`);
-            assert.ok(await page.locator(href).count());
-          }
-          checks.push(
-            `${width} ${theme}: homepage sections, loaded photography, service keyboard navigation, local anchors, no overflow`,
-          );
-        } finally {
-          await context.close();
-        }
-      }
-    }
     const recovery = await browser.newContext();
     try {
       await recovery.route("**/api/search", (route) =>
@@ -866,6 +755,10 @@ async function main() {
             if (width < 1280)
               await page.getByRole("button", { name: "Close navigation menu" }).click();
           }
+          // Direct HTML can precede hydration, when the gallery's buttons do nothing yet.
+          await page.waitForFunction(
+            () => document.documentElement.dataset.motionHydrated === "true",
+          );
           const gallery = page.getByRole("region", { name: "Command Center screens", exact: true });
           await gallery.scrollIntoViewIfNeeded();
           await gallery.getByRole("button", { name: "Next screen", exact: true }).click();
@@ -996,13 +889,22 @@ async function main() {
               const heading = document.querySelector("main h1");
               return (
                 heading &&
-                (heading.classList.contains("in") ||
+                (heading.classList.contains("ccs-title") ||
+                  heading.classList.contains("in") ||
                   heading.closest(".in") ||
                   document.querySelector(".public-hero-entrance.in"))
               );
             });
             const sample = await page.locator("main h1").evaluate((heading) => {
-              const word = heading.querySelector(".word-mask-word > span");
+              const line = heading.querySelector<HTMLElement>(".ccs-title-in");
+              if (line) {
+                // The kit's entrance starts at first paint, so replay it before sampling.
+                line.style.animation = "none";
+                void line.offsetWidth;
+                line.style.removeProperty("animation");
+                if (!line.getAnimations().length) return null;
+              }
+              const word = line ?? heading.querySelector(".word-mask-word > span");
               let owner = word ?? heading;
               while (owner && !owner.getAnimations().length && owner !== document.body)
                 owner = owner.parentElement!;
@@ -1057,11 +959,12 @@ async function main() {
           );
           await navigation.getByRole("link", { name: "Work", exact: true }).click();
           await page.waitForURL("**/work");
-          await page.locator("h1.word-mask-heading.in").waitFor();
+          await page.locator("h1.ccs-title").waitFor();
           assert.equal(
             await page
-              .locator("h1")
-              .evaluate((heading) => heading.classList.contains("reveal-immediate")),
+              .locator(".ccs-title-in")
+              .first()
+              .evaluate((line) => getComputedStyle(line).animationName === "none"),
             reducedMotion === "reduce",
           );
           checks.push(
@@ -1093,9 +996,12 @@ async function main() {
           await page.goto(`${base}/docs`, { waitUntil: "domcontentloaded" });
           // The pending indicator is set by the client NavigationRuntime.
           // Clicking before hydration performs a full document load with no
-          // pending state — intermittent under CI load. Prove the client
-          // tree mounted before interacting.
+          // pending state — intermittent under CI load. The route entry is in
+          // the server HTML, so also wait for the client runtime to start.
           await page.locator("[data-route-entry]").waitFor({ timeout: 15000 });
+          await page.waitForFunction(
+            () => document.documentElement.dataset.motionHydrated === "true",
+          );
           const previousHeading = await page.locator("main h1").innerText();
           const clickDestination = () =>
             destination === "/work"

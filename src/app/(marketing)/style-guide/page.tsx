@@ -83,14 +83,14 @@ export default function StyleGuide() {
             <ActivityStream {...homeActivity} />
             <div
               data-style-guide-artwork
-              className="relative hidden w-full min-w-0 max-w-[600px] min-[641px]:block [&>.home-hero-artwork]:!relative [&>.home-hero-artwork]:!inset-auto [&>.home-hero-artwork]:!m-0 [&>.home-hero-artwork]:!w-full [&>.home-hero-artwork]:!h-auto [&>.home-hero-artwork]:aspect-square [&>.home-hero-artwork]:!translate-none"
+              className="relative hidden w-full min-w-0 max-w-[600px] min-[641px]:block [&>.home-hero-artwork]:!relative [&>.home-hero-artwork]:!inset-auto [&>.home-hero-artwork]:!m-0 [&>.home-hero-artwork]:!w-full [&>.home-hero-artwork]:!translate-none"
             >
               <HeroArtwork />
             </div>
           </div>
           <p className="mt-6 text-[var(--mid)]">
-            Hollow marks identify people. Filled signal marks identify system actions. The sculpted
-            logo supplies the brand artwork and remains still after its entrance.
+            Hollow marks identify people. Filled signal marks identify system actions. The labeled
+            flow follows the same language.
           </p>
         </section>
         <section

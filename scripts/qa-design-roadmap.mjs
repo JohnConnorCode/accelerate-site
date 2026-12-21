@@ -125,17 +125,38 @@ async function inspect(route, theme, width, isAdmin) {
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2),
       `${id}: horizontal overflow`,
     );
+    if (route === "/industries/nonprofits") {
+      // This page shows the same example as a plain activity list, marked as illustrative.
+      const activity = page.locator(".activity-stream");
+      assert.equal(await activity.count(), 1);
+      assert.match(
+        await activity.locator(".activity-stream-head").innerText(),
+        /\billustrative\b/i,
+      );
+      assert.equal(await activity.locator("li").count(), 6);
+      assert((await activity.locator("li[data-system]").count()) >= 2);
+      assert((await activity.locator("li:not([data-system])").count()) >= 2);
+      assert.equal(await activity.locator(".activity-stream-key > span").count(), 2);
+    } else if (route.startsWith("/industries/")) {
+      // One example window of the industry's work, marked as an example. Its steps arrive one at a
+      // time, so wait for the first scene to show finished work by the system.
+      const window = page.locator(".ccs-win");
+      assert.equal(await window.count(), 1);
+      assert.match(await window.locator(".ccs-tag").first().innerText(), /\bexample\b/i);
+      await page.waitForFunction(
+        () => document.querySelectorAll(".ccs-win .ccs-row[data-state='done']").length >= 3,
+        undefined,
+        { timeout: 12_000 },
+      );
+      assert((await window.locator(".ccs-row[data-by='system']").count()) >= 1);
+      // The key under the stream names both kinds of work: the system's and the team's.
+      assert.equal(await window.locator(".ccs-win-foot > span").count(), 2);
+    }
     if (route.startsWith("/industries/")) {
-      const stream = page.locator(".activity-stream");
-      assert.equal(await stream.count(), 1);
-      assert.equal(await stream.locator("li").count(), 6);
-      assert((await stream.locator("li[data-system]").count()) >= 2);
-      assert((await stream.locator("li:not([data-system])").count()) >= 2);
-      assert.match(await stream.locator("figcaption").innerText(), /\billustrative\b/i);
       const straySignal = await page.evaluate(() =>
         [...document.querySelectorAll("main *")]
           .filter((element) => {
-            if (element.closest(".activity-stream")) return false;
+            if (element.closest(".ccs-win, .activity-stream")) return false;
             const style = getComputedStyle(element);
             return [style.color, style.backgroundColor, style.borderTopColor].some(
               (color) => color === "rgb(255, 90, 31)",
@@ -143,7 +164,7 @@ async function inspect(route, theme, width, isAdmin) {
           })
           .map((element) => element.tagName + "." + element.className),
       );
-      assert.deepEqual(straySignal, [], `${id}: signal outside the stream`);
+      assert.deepEqual(straySignal, [], `${id}: signal outside the example`);
     }
     if (route === "/style-guide") {
       const guide = await page.evaluate(() => {
@@ -227,18 +248,11 @@ async function inspect(route, theme, width, isAdmin) {
       if (width >= 641) {
         await page.emulateMedia({ reducedMotion: "no-preference" });
         await page.locator("[data-style-guide-artwork]").scrollIntoViewIfNeeded();
-        const restingSculpture = await page
-          .locator("[data-style-guide-artwork] .home-sculpture")
-          .evaluate((root) => ({
-            layers: root.querySelectorAll(".home-sculpture-layer").length,
-            running: root
-              .getAnimations({ subtree: true })
-              .filter((animation) => animation.playState === "running").length,
-            controls: root.querySelectorAll("a, button, input, [tabindex]").length,
-          }));
-        assert.equal(restingSculpture.layers, 3, `${id}: brand sculpture is missing`);
-        assert.equal(restingSculpture.running, 0, `${id}: brand sculpture has ambient motion`);
-        assert.equal(restingSculpture.controls, 0, `${id}: decorative artwork exposes controls`);
+        await page.waitForFunction(() =>
+          [...document.querySelectorAll("[data-style-guide-artwork] .home-flow-pulse")].some(
+            (pulse) => getComputedStyle(pulse).animationName === "home-flow-travel",
+          ),
+        );
         const motionFrame = `${output}/${id}-ordinary-motion.png`;
         await page.screenshot({ path: motionFrame });
         result.screenshots.push(motionFrame);

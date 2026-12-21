@@ -9,8 +9,21 @@ import { ACCELERATE_TENANT_ID, ACCELERATE_TENANT_SLUG } from "@/lib/tenancy/cons
 import { distributionProfile } from "@/lib/distribution/profile";
 import { distributionPath, isAgencyAsset, isAgencyPage } from "@/lib/distribution/routes";
 import { commandCenterOrigin } from "@/lib/command-center/runtime";
+import { isMarketingPath, marketingSiteOrigin } from "@/lib/marketing-split";
 
 export async function proxy(request: NextRequest) {
+  // A marketing page comes from the accelerate-web project. When the app's own client router asks
+  // for one, answer without a flight payload so the browser loads the page in full instead of
+  // trying to render (or prefetch the scripts of) another application's payload. Next strips the
+  // router's own headers before this proxy runs, but its fetches still carry x-deployment-id; a
+  // document request never does, and the marketing project's router sends none.
+  if (
+    marketingSiteOrigin() &&
+    request.headers.has("x-deployment-id") &&
+    isMarketingPath(request.nextUrl.pathname)
+  ) {
+    return new NextResponse(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+  }
   const requestHost = request.headers.get("host") || request.nextUrl.host;
   if (commandCenterOrigin && requestHost === new URL(commandCenterOrigin).host) {
     const path = request.nextUrl.pathname;

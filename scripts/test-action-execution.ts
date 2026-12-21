@@ -587,13 +587,15 @@ async function main() {
     "completing an already-completed task must be refused, not silently repeated",
   );
 
+  // Two weeks out from whenever the suite runs: a fixed date eventually falls in the past.
+  const snoozeUntil = new Date(Date.now() + 14 * 86_400_000).toISOString().slice(0, 10);
   const snoozed = taskSeed(
     {},
-    { payload: { taskId: "task-1", changeType: "snooze", until: "2026-12-01" } },
+    { payload: { taskId: "task-1", changeType: "snooze", until: snoozeUntil } },
   );
   await approveAndExecuteAction(snoozed.client, "action-task-1", "john@acceleratewith.us");
   assert.equal(snoozed.rows("tasks")[0]!.status, "snoozed");
-  assert.equal(snoozed.rows("tasks")[0]!.snoozed_until, "2026-12-01");
+  assert.equal(snoozed.rows("tasks")[0]!.snoozed_until, snoozeUntil);
 
   const badSnoozeDate = taskSeed(
     {},

@@ -82,21 +82,21 @@ try {
       assert.equal(response.status(), 200, route);
       await stable(page);
       if (route === "/command-center") {
-        const business = page.getByRole("link", { name: "Run a business workflow", exact: true });
-        const builder = page
-          .getByRole("link", { name: "Build on the platform", exact: true })
-          .first();
-        await business.waitFor();
-        await builder.waitFor();
-        await page.getByText("Open the searchable reference", { exact: true }).click();
-        const filter = page.getByRole("button", { name: "Sales & follow-up", exact: true });
-        await filter.focus();
-        await page.keyboard.press("Enter");
-        assert.equal(await filter.getAttribute("aria-pressed"), "true");
-        await page.getByRole("searchbox", { name: "Find a capability" }).fill("zzz no capability");
-        await page.getByText("No capabilities match this search.", { exact: false }).waitFor();
-        await page.getByRole("button", { name: "Clear filters", exact: true }).click();
-        await page.getByText("Open the searchable reference", { exact: true }).click();
+        const hero = page.locator("main .ccs-hero");
+        await hero
+          .getByRole("link", { name: "Book a free strategy session", exact: true })
+          .waitFor();
+        await hero.getByRole("link", { name: "Try the live demo", exact: true }).waitFor();
+        for (const destination of [
+          "/command-center/features",
+          "/command-center/compare",
+          "/docs/start/business-owners",
+          "/docs/extend/first-change",
+        ])
+          assert(
+            await page.locator(`main a[href="${destination}"]`).count(),
+            `Command Center links to ${destination}`,
+          );
       }
       if (route === "/command-center/features")
         for (const area of areas)

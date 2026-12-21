@@ -1,16 +1,15 @@
 "use client";
 
 import { ChicagoHeadquarters } from "@/components/sections/ChicagoHeadquarters";
-
 import { Mail, Clock, Zap, Check } from "lucide-react";
-import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
-import { HeroEntranceItem, PublicHeroEntrance } from "@/components/motion/PublicHeroEntrance";
-import { Section, Container, Eyebrow, Heading } from "@/components/v2/studio/primitives";
-import { RevealHeading } from "@/components/v2/studio/RevealHeading";
-import { HERO_HEADING } from "@/lib/type-recipes";
+import { CcHero } from "@/components/cc-skin/CcHero";
+import { LiveWindow } from "@/components/cc-skin/LiveWindow";
+import { CcReveal } from "@/components/cc-skin/CcReveal";
+import { contactLiveWindow } from "@/content/company-page";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { CalendlyEmbed } from "@/components/sections/CalendlyEmbed";
 import { hasScheduler } from "@/lib/booking";
+import "@/components/cc-skin/pages/company.css";
 
 const INFO_CARDS = [
   {
@@ -39,134 +38,113 @@ const RISK_REVERSAL = [
 
 export function ContactPageContent() {
   return (
-    <>
-      {/* hero — eyebrow + display heading + info cards in dark-glass tiles */}
-      <PublicHeroEntrance className="page-offset-roomy relative overflow-hidden pb-24">
-        <Container width="wide">
-          <div className="grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-            {/* left: statement */}
-            <div className="min-w-0">
-              <HeroEntranceItem step={1}>
-                <Eyebrow className="mb-7">contact</Eyebrow>
-              </HeroEntranceItem>
-              <HeroEntranceItem step={2}>
-                <RevealHeading
-                  as="h1"
-                  className={HERO_HEADING}
-                  lead="Let's"
-                  accent="talk."
-                  entrance="parent"
-                />
-              </HeroEntranceItem>
-              <HeroEntranceItem step={3}>
-                <p className="mt-7 max-w-md text-base leading-relaxed text-white-secondary">
-                  Tell us what is breaking. We reply within one business day. The session is with
-                  John.
-                </p>
-              </HeroEntranceItem>
+    <div className="ccs-skin">
+      <CcHero
+        id="contact-hero"
+        layout="split"
+        eyebrow="Contact"
+        lines={["Let's talk."]}
+        sub="Tell us what is breaking. We reply within one business day. The session is with John."
+        primary={{ label: "Book a free strategy session", href: "#book", track: "contact_hero" }}
+      >
+        <LiveWindow {...contactLiveWindow} minRows={3} />
+      </CcHero>
 
-              {/* info cards */}
-              <div className="mt-10 flex flex-col gap-3">
+      <section id="book" className="ccs-section scroll-mt-24" aria-labelledby="contact-book">
+        <div className="ccs-inner">
+          <div className="ccs-company-grid ccs-company-grid--2">
+            <CcReveal>
+              <div className="ccs-section-head">
+                <p className="ccs-label">
+                  <span className="ccs-num">01</span> Start here
+                </p>
+                <h2 id="contact-book" className="ccs-h2">
+                  Book your free AI strategy session.
+                </h2>
+              </div>
+              <div style={{ display: "grid", gap: 12 }}>
                 {INFO_CARDS.map((card) => {
                   const Icon = card.icon;
                   const href = "href" in card ? card.href : undefined;
-                  const shell =
-                    "group flex items-center gap-4 border border-[color-mix(in_srgb,var(--fg)_14%,transparent)] p-4";
                   const inner = (
                     <>
-                      <span className="grid h-10 w-10 shrink-0 place-items-center border border-[color-mix(in_srgb,var(--fg)_14%,transparent)]">
-                        <Icon className="h-5 w-5" strokeWidth={1.75} />
-                      </span>
-                      <span className="flex flex-col">
-                        <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-white-muted">
-                          {card.label}
+                      <Icon width={20} height={20} strokeWidth={1.5} aria-hidden="true" />
+                      <span style={{ display: "grid", gap: 2 }}>
+                        <span className="ccs-label">{card.label}</span>
+                        <span style={{ color: "var(--ccs-ink)", fontWeight: 500 }}>
+                          {card.value}
                         </span>
-                        <span className="text-sm font-medium text-heading">{card.value}</span>
                       </span>
                     </>
                   );
-                  return (
-                    <HeroEntranceItem step={4} key={card.label}>
-                      {href ? (
-                        <a href={href} data-cursor="link" className={shell}>
-                          {inner}
-                        </a>
-                      ) : (
-                        <div className={shell}>{inner}</div>
-                      )}
-                    </HeroEntranceItem>
+                  const shell = "ccs-card ccs-company-info";
+                  return href ? (
+                    <a key={card.label} href={href} data-cursor="link" className={shell}>
+                      {inner}
+                    </a>
+                  ) : (
+                    <div key={card.label} className={shell}>
+                      {inner}
+                    </div>
                   );
                 })}
               </div>
-            </div>
+            </CcReveal>
 
-            {/* right: the active campaign booking path. Keep the manual form below
-              as a fallback for visitors who prefer to send context first. */}
-            <HeroEntranceItem step={3} className="lg:sticky lg:top-32">
-              <div className="border border-[color-mix(in_srgb,var(--fg)_14%,transparent)] p-4 sm:p-6">
-                <p className="mb-1 px-2 font-mono text-[10.5px] uppercase tracking-[0.22em] text-white-muted">
-                  Start here
-                </p>
-                <h2 className="mb-2 px-2 font-display text-2xl font-bold tracking-[-0.02em] text-heading">
-                  Book your free AI strategy session
-                </h2>
+            {/* The active booking path. The manual form stays as a fallback. */}
+            <CcReveal delay={80}>
+              <div className="ccs-card ccs-company-pad">
                 {hasScheduler() ? (
                   <>
-                    <p className="mb-5 px-2 text-pretty text-sm leading-6 text-white-secondary">
-                      Choose a time directly on John’s calendar.
+                    <p className="ccs-company-text" style={{ marginBottom: 20 }}>
+                      Choose a time directly on John&rsquo;s calendar.
                     </p>
                     <CalendlyEmbed />
-                    <details className="mt-5 border border-[color-mix(in_srgb,var(--fg)_14%,transparent)] px-4 py-3">
-                      <summary className="cursor-pointer text-sm font-medium text-heading">
-                        Prefer to send context first?
-                      </summary>
-                      <div className="pt-4">
+                    <details className="ccs-company-details" style={{ marginTop: 20 }}>
+                      <summary>Prefer to send context first?</summary>
+                      <div>
                         <ContactForm />
                       </div>
                     </details>
                   </>
                 ) : (
                   <>
-                    <p className="mb-5 px-2 text-pretty text-sm leading-6 text-white-secondary">
+                    <p className="ccs-company-text" style={{ marginBottom: 20 }}>
                       Tell us what is going on and John comes back with times that work, usually the
                       same day.
                     </p>
-                    <div className="px-2 pb-2">
-                      <ContactForm />
-                    </div>
+                    <ContactForm />
                   </>
                 )}
               </div>
-            </HeroEntranceItem>
-          </div>
-        </Container>
-      </PublicHeroEntrance>
-
-      {/* risk reversal — what you walk away with, free */}
-      <Section width="wide" divide>
-        <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
-          <div>
-            <Eyebrow className="mb-7">what you walk away with</Eyebrow>
-            <Heading size={2} as="h2" className="max-w-md">
-              A useful next step, in writing.
-            </Heading>
-          </div>
-          <div className="flex flex-col gap-4 lg:mt-3">
-            {RISK_REVERSAL.map((item, i) => (
-              <AnimateOnScroll
-                as="div"
-                key={item}
-                delay={i * 0.12}
-                className="flex items-start gap-3 border-t border-[color-mix(in_srgb,var(--fg)_12%,transparent)] pt-4 text-base text-white-secondary"
-              >
-                <Check className="mt-1 h-5 w-5 shrink-0" strokeWidth={2.5} />
-                <span>{item}</span>
-              </AnimateOnScroll>
-            ))}
+            </CcReveal>
           </div>
         </div>
-      </Section>
+      </section>
+
+      <section className="ccs-section" aria-labelledby="contact-walk">
+        <div className="ccs-inner">
+          <div className="ccs-company-grid ccs-company-grid--2">
+            <div className="ccs-section-head">
+              <p className="ccs-label">What you walk away with</p>
+              <h2 id="contact-walk" className="ccs-h2">
+                A useful next step, in writing.
+              </h2>
+            </div>
+            <CcReveal>
+              <ul className="ccs-company-list">
+                {RISK_REVERSAL.map((item) => (
+                  <li key={item}>
+                    <Check width={18} height={18} strokeWidth={2} aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </CcReveal>
+          </div>
+        </div>
+      </section>
       <ChicagoHeadquarters />
-    </>
+    </div>
   );
 }

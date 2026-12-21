@@ -3,6 +3,7 @@ import { dirname, join, relative, sep } from "node:path";
 import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
 import { sourceIdentity } from "./scripts/lib/core-release-source.mjs";
+import { marketingPages, marketingSiteOrigin } from "./src/lib/marketing-split";
 
 // Shared worktree checkouts symlink node_modules to a sibling tree. Turbopack
 // only resolves modules inside its root, so a link out of the checkout panics
@@ -27,9 +28,19 @@ if (requestedDistDir && !/^\.next-[a-z0-9-]+$/.test(requestedDistDir)) {
   throw new Error("NEXT_DIST_DIR must be a repository-local .next-* directory name");
 }
 
+/** Where the marketing pages are served from, when they are split out of the app. */
+const marketingOrigin = marketingSiteOrigin();
+/** The marketing project's assets load from its own origin, so the policy names it. */
+const marketingSource = marketingOrigin ? ` ${marketingOrigin}` : "";
+
 const nextConfig: NextConfig = {
   // Public source identity only. Kept in the artifact so deployed forks need no Git checkout.
   env: { ACCELERATE_CORE_IDENTITY: JSON.stringify(sourceIdentity(__dirname)) },
+
+  // Next's required TypeScript pass checks the application only, which keeps it
+  // inside the gate's 2 GiB heap. `npm run typecheck`, which CI runs before every
+  // build, still checks scripts and every other file in tsconfig.json.
+  typescript: { tsconfigPath: "tsconfig.build.json" },
   ...(linkedNodeModules ? { turbopack: { root: turbopackRoot } } : {}),
   // Allows browser verification to use an isolated artifact when another local
   // worktree process is building concurrently. Production remains on `.next`.
@@ -99,16 +110,28 @@ const nextConfig: NextConfig = {
 
   // Plausible analytics proxy (bypasses ad blockers)
   async rewrites() {
-    return [
-      {
-        source: "/js/script.js",
-        destination: "https://plausible.io/js/script.tagged-events.js",
-      },
-      {
-        source: "/api/event",
-        destination: "https://plausible.io/api/event",
-      },
-    ];
+    return {
+      // The public marketing pages live in their own project (accelerate-web) so they can change
+      // without rebuilding the app. When MARKETING_SITE_ORIGIN is set (only on Accelerate's own
+      // hosting) the app serves those pages from it; everything else stays here.
+      beforeFiles: marketingOrigin
+        ? marketingPages.map((source) => ({
+            source,
+            destination: `${marketingOrigin}${source}`,
+          }))
+        : [],
+      afterFiles: [
+        {
+          source: "/js/script.js",
+          destination: "https://plausible.io/js/script.tagged-events.js",
+        },
+        {
+          source: "/api/event",
+          destination: "https://plausible.io/api/event",
+        },
+      ],
+      fallback: [],
+    };
   },
 
   // Security headers
@@ -132,8 +155,7 @@ const nextConfig: NextConfig = {
           {
             // Keep the broad policy in reporting mode until custom connector origins are covered.
             key: "Content-Security-Policy-Report-Only",
-            value:
-              "default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://js.stripe.com https://www.googletagmanager.com https://connect.facebook.net https://assets.calendly.com; style-src 'self' 'unsafe-inline' https://assets.calendly.com; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.stripe.com https://*.stripe.network https://www.google-analytics.com https://*.supabase.co https://calendly.com https://*.calendly.com; frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://calendly.com https://*.calendly.com https://www.youtube-nocookie.com",
+            value: `default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'${marketingSource} https://js.stripe.com https://www.googletagmanager.com https://connect.facebook.net https://assets.calendly.com; style-src 'self' 'unsafe-inline'${marketingSource} https://assets.calendly.com; img-src 'self' data: https:; font-src 'self' data:${marketingSource}; connect-src 'self' https://*.stripe.com https://*.stripe.network https://www.google-analytics.com https://*.supabase.co https://calendly.com https://*.calendly.com; frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://calendly.com https://*.calendly.com https://www.youtube-nocookie.com`,
           },
         ],
       },
