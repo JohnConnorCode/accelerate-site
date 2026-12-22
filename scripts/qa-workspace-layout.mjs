@@ -210,10 +210,16 @@ await (async () => {
       const from = page.getByLabel("From date", { exact: true });
       const to = page.getByLabel("To date", { exact: true });
       await from.waitFor();
-      assert(
-        Math.abs((await from.boundingBox()).y - (await to.boundingBox()).y) < 2,
-        "Date range stays paired",
-      );
+      // Read both fields in one frame: the page can still be settling between two reads.
+      await to.waitFor();
+      const paired = await page
+        .waitForFunction(
+          ([a, b]) => Math.abs(a.getBoundingClientRect().y - b.getBoundingClientRect().y) < 2,
+          [await from.elementHandle(), await to.elementHandle()],
+          { timeout: 5000 },
+        )
+        .catch(() => null);
+      assert(paired, "Date range stays paired");
       assert(await page.getByText("From", { exact: true }).isVisible());
       assert(await page.getByText("To", { exact: true }).isVisible());
       await from.fill("2099-01-01");
