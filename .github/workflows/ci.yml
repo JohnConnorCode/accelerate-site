@@ -122,6 +122,10 @@ jobs:
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: npm run verify:agent-contract
 
+      - name: Keep the repository small and tidy
+        if: always()
+        run: npm run verify:repo-size && npm run test:repo-tidy
+
       - name: Verify admin AI operation inventory
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: |

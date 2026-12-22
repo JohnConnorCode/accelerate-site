@@ -1,0 +1,4 @@
+#!/bin/sh
+# A new working copy was just made (Git passes an all-zero previous commit): clear finished ones.
+case "$1" in *[!0]*) exit 0 ;; esac
+[ -n "${CI:-}" ] || [ ! -f scripts/repo-tidy.mjs ] || node scripts/repo-tidy.mjs --apply --quiet || true

@@ -272,6 +272,9 @@
     "test:work-completion:postgres": "node scripts/test-work-completion-postgres.mjs",
     "qa:work-completion": "npm run test:work-completion -- --browser-fixtures && node scripts/qa-work-completion.mjs",
     "hooks:install": "node scripts/install-git-hooks.mjs",
+    "tidy": "node scripts/repo-tidy.mjs",
+    "test:repo-tidy": "node scripts/test-repo-tidy.mjs",
+    "verify:repo-size": "node scripts/verify-repo-size.mjs",
     "verify:commit": "node scripts/verify-commit.mjs",
     "verify:review": "npm run verify:agent-contract && npm run verify:guardrails && npm run lint && npm run resources:run -- npm run test:core && npm run build",
     "test:verification-workflow": "node scripts/test-verification-workflow.mjs",
@@ -479,6 +482,7 @@
     "typescript": "^5"
   },
   "overrides": {
+    "cross-spawn": "^7.1.2",
     "eslint-config-next": {
       "eslint-plugin-react-hooks": "7.0.1"
     }
