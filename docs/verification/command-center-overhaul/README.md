@@ -27,6 +27,9 @@ selection reasons. It does not claim independently verified parity or pricing.
 
 ## Acceptance evidence
 
+The screenshots and raw browser results were removed on 2026-12-21; they are in the Git
+history of this folder.
+
 The production build includes TypeScript validation and all 570 generated pages.
 The focused browser suite covers 1440px and 390px widths, normal and reduced
 motion, all new public routes, unknown-feature recovery, keyboard capability
@@ -87,7 +90,7 @@ Recorded local handoff checks:
 The complete 87-command local core run used application commit `2d65ca51`. The
 shared-chat change is confined to `AdminAIChat.tsx`. Its source fingerprint,
 fresh build, strict lint, navigation contract and browser acceptance are recorded
-in [the handoff checks](handoff-checks.json). The later Today change removes one
+in the handoff checks. The later Today change removes one
 repeated instruction while retaining the update timestamp. Its actual gallery,
 docs and README captures were refreshed, with a new gallery filename and a
 regenerated private Site Studio draft. Screenshot descriptions now match the

@@ -64,7 +64,13 @@ instruction and make no claim or shared work mutation.
 - Repeated feedback is evidence of a shared-system defect. Fix the owning primitive
   or workflow, inspect its other consumers, and verify the user-visible outcome.
   Do not keep adding route-specific patches for shared motion or navigation.
-- Preserve another agent's work even when it looks old. Completed, accepted,
+- Leave no mess. Whoever makes a working copy, branch or build removes it when its
+  work is published: `npm run tidy` lists what is finished and `-- --apply` clears
+  it (making a new copy runs it for you). It never touches unsaved or unpublished
+  work. Attach screenshots, logs and receipts to the pull request; do not commit
+  them, and do not keep them in an archive folder. `npm run verify:repo-size`
+  enforces this in CI.
+- Preserve another agent's unpublished work even when it looks old. Completed, accepted,
   integrated and deployed are separate states. Pin handoffs, retain exclusions,
   and use the live board for claims rather than inferring ownership from files.
 - Capture reusable lessons where they belong: broad operating invariants here,
@@ -123,7 +129,8 @@ emitted `agent:run` wrapper, which renews every five minutes while that job runs
 With compatible schema and the project's recovery policy enabled, `agent:go`
 resumes an expired attempt from its checkpoint with new ownership. Missing source
 requires inspection of the retained work, not another routine permission request.
-Preserve old checkouts and sessions; there is no force bypass.
+Preserve unpublished work and sessions; there is no force bypass. Published, idle
+checkouts are cleared by `npm run tidy`; the branch stays on the remote.
 An explicit request for a named expired task also permits normal revision-checked
 claim continuation without another approval. Work volume never blocks an authorized
 claim. The new attempt rotates ownership and preserves its predecessor; the CLI
