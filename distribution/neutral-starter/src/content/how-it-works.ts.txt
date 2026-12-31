@@ -1,3 +1,0 @@
-// Empty business-owned content. Add only material you have rights to publish.
-import type { HowItWorksStep } from "@/lib/types";
-export const howItWorksSteps: HowItWorksStep[] = [];

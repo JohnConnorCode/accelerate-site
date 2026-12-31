@@ -8,6 +8,10 @@
  * or stage events. Fails on console errors and server 5xx. Desktop + mobile
  * screenshots are retained under /tmp/accelerate-qa-inbound-pipeline.
  *
+ * The contact page belongs to the marketing site. Start the app with
+ * MARKETING_SITE_ORIGIN pointing at a running copy of that site, so /contact is
+ * served from it while the form still posts to this app.
+ *
  * Fixture discipline (mirrors scripts/verify-inbound-canonical.ts): every row
  * this journey creates is namespaced by a single run id
  * (qa-inbound-<runId>@example.invalid / "QA Journey Co <runId>"). Cleanup

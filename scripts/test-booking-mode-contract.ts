@@ -139,7 +139,6 @@ const sources = {
   qualify: readFileSync("src/app/api/qualify/route.ts", "utf8"),
   resume: readFileSync("src/app/api/qualify/resume/route.ts", "utf8"),
   qualifier: readFileSync("src/components/roofing/RoofingQualifier.tsx", "utf8"),
-  contact: readFileSync("src/components/sections/ContactPage.tsx", "utf8"),
   catalogLoad: readFileSync("src/lib/revenue-os/integrations.ts", "utf8"),
   bookingMachine: readFileSync("docs/internal/BOOKING-MACHINE.md", "utf8"),
   setupDoc: readFileSync("docs/self-hosting/REVENUE-OS-SETUP.md", "utf8"),
@@ -161,7 +160,6 @@ assert.doesNotMatch(sources.setupPage, /Leave CALENDLY_ENABLED unset/);
 assert.match(sources.qualify, /bookingMode: publicBookingMode/);
 assert.match(sources.resume, /bookingMode: bookingMode\(\)/);
 assert.match(sources.qualifier, /showsPublicEmbed/);
-assert.match(sources.contact, /hasScheduler\(\)/);
 assert.match(sources.catalogLoad, /calendly_webhook_receipts/);
 assert.doesNotMatch(sources.bookingMachine, /Set `CALENDLY_ENABLED=true`/);
 assert.match(sources.bookingMachine, /src\/lib\/booking\.ts/);

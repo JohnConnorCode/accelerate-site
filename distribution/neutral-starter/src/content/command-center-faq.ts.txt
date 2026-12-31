@@ -1,3 +1,0 @@
-import type { FAQ } from "@/lib/types";
-export const commandCenterFaqs: FAQ[] = [];
-export const productFaqs: FAQ[] = [];

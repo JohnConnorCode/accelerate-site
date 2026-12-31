@@ -1,3 +1,4 @@
+import { isMarketingPath } from "../src/lib/marketing-split";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -492,7 +493,6 @@ async function main() {
         await homeDocs.click();
         await page.waitForURL("**/docs");
         for (const [route, label, destination] of [
-          ["/command-center", "Make your first change", "/docs/extend/first-change"],
           ["/open-source", "Start with your coding agent", "/docs/extend/first-change"],
         ] as const) {
           await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded" });
@@ -701,6 +701,8 @@ async function main() {
               path && path.startsWith("/"),
               `Real navigation destination required: ${href}`,
             );
+            // The marketing project serves these; its own checks open them.
+            if (path && isMarketingPath(path)) continue;
             if (!documents.has(path)) {
               const response = await page.request.get(`${base}${path}`);
               assert.equal(response.status(), 200, `Public link ${href}`);
@@ -709,7 +711,9 @@ async function main() {
             if (hash)
               assert.ok(documents.get(path)?.includes(`id="${hash}"`), `Missing section ${href}`);
           }
-          checks.push("All shared header/footer destinations return 200 and service anchors exist");
+          checks.push(
+            "Every shared header/footer destination in this app returns 200 and its anchors exist",
+          );
         }
       } finally {
         await context.close();
@@ -747,7 +751,7 @@ async function main() {
           page.on("console", (message) => {
             if (message.type() === "error") failures.push(message.text());
           });
-          await page.goto(`${base}/command-center`, { waitUntil: "domcontentloaded" });
+          await page.goto(`${base}/open-source`, { waitUntil: "domcontentloaded" });
           if (reducedMotion === "reduce") {
             if (width < 1280)
               await page.getByRole("button", { name: "Open navigation menu" }).click();
@@ -869,20 +873,7 @@ async function main() {
         try {
           const page = await context.newPage();
           page.on("pageerror", (error) => failures.push(error.message));
-          for (const route of [
-            "/work",
-            "/work/work-shelter",
-            "/learn",
-            "/resources",
-            "/about",
-            "/contact",
-            "/partners",
-            "/open-source",
-            "/industries",
-            "/services",
-            "/roadmap",
-            "/changelog",
-          ]) {
+          for (const route of ["/learn", "/resources", "/open-source", "/roadmap", "/changelog"]) {
             await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded" });
             await page.locator("main h1").waitFor();
             await page.waitForFunction(() => {
@@ -929,7 +920,7 @@ async function main() {
                   (sample.transform !== "none" || (sample.opacity > 0 && sample.opacity < 1)),
                 `${route}: header has a real intermediate entrance frame`,
               );
-            if (["/work", "/learn", "/resources"].includes(route)) {
+            if (["/learn", "/resources"].includes(route)) {
               await page.evaluate(() =>
                 document.getAnimations().forEach((animation) => {
                   if (animation.effect?.getComputedTiming().iterations !== Infinity)
@@ -957,18 +948,8 @@ async function main() {
             await navigation.locator('a[href="/learn"], a[href="/resources"]').count(),
             0,
           );
-          await navigation.getByRole("link", { name: "Work", exact: true }).click();
-          await page.waitForURL("**/work");
-          await page.locator("h1.ccs-title").waitFor();
-          assert.equal(
-            await page
-              .locator(".ccs-title-in")
-              .first()
-              .evaluate((line) => getComputedStyle(line).animationName === "none"),
-            reducedMotion === "reduce",
-          );
           checks.push(
-            `${width} ${reducedMotion}: twelve public header routes, Work menu navigation, hidden Learn/Resources primary links`,
+            `${width} ${reducedMotion}: five public header routes, hidden Learn/Resources primary links`,
           );
         } finally {
           await context.close();
@@ -976,7 +957,7 @@ async function main() {
       }
     }
     for (const width of [1440, 390]) {
-      for (const destination of ["/work", "/docs/start/daily-path"]) {
+      for (const destination of ["/docs/start/daily-path"]) {
         const context = await browser.newContext({ viewport: { width, height: 1000 } });
         let release!: () => void;
         const heldResponse = new Promise<void>((resolve) => {
@@ -1004,17 +985,7 @@ async function main() {
           );
           const previousHeading = await page.locator("main h1").innerText();
           const clickDestination = () =>
-            destination === "/work"
-              ? page
-                  .getByRole("navigation", {
-                    name: width < 1280 ? "Mobile" : "Primary",
-                    exact: true,
-                  })
-                  .getByRole("link", { name: "Work", exact: true })
-                  .click({ noWaitAfter: true })
-              : page.getByRole("link", { name: "Try your first workflow", exact: true }).click();
-          if (destination === "/work" && width < 1280)
-            await page.getByRole("button", { name: "Open navigation menu" }).click();
+            page.getByRole("link", { name: "Try your first workflow", exact: true }).click();
           // A click can be swallowed without starting navigation when the
           // runner is saturated. Retry once; the pending assertion below
           // stays strict — it must still appear and persist while held.
@@ -1084,15 +1055,7 @@ async function main() {
             previousHeading,
           );
           const started = Date.now();
-          if (destination === "/work") {
-            if (width < 1280)
-              await page.getByRole("button", { name: "Open navigation menu" }).click();
-            await page
-              .getByRole("navigation", { name: width < 1280 ? "Mobile" : "Primary", exact: true })
-              .getByRole("link", { name: "Work", exact: true })
-              .click({ noWaitAfter: true });
-          } else
-            await page.getByRole("link", { name: "Try your first workflow", exact: true }).click();
+          await clickDestination();
           await page.waitForURL(`**${destination}`);
           checks.push(
             `${width} ${destination}: no skeleton or blank during delayed RSC; repeat navigation ${Date.now() - started}ms`,

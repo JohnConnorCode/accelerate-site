@@ -13,13 +13,12 @@ The original active checkout and its unfinished work remain intact.
 
 - [Positioning and official-source competitor research](../../planning/COMMAND-CENTER-POSITIONING-2026-10-10.md)
 - [Shared business-area model](../../../src/content/command-center-business.ts)
-- [Public product page](../../../src/components/sections/CommandCenterPage.tsx),
-  `/command-center/features` and its six feature pages, and `/command-center/compare`
+- The public product page, `/command-center/features` and its six feature pages, and
+  `/command-center/compare` (served by the accelerate-web project since December 2026)
 - [Business workflow guide](../../../src/content/docs/start/daily-path.mdx) and
   [working developer exercise](../../../src/content/docs/extend/first-change.mdx)
 - [Admin groups](../../../src/lib/admin/navigation.ts), first-use workflow choices
   and business jobs in the AI workspace
-- [Schema-validated Site Studio review draft](site-studio-draft.json)
 
 The comparison guide covers Twenty, Kyma, Attio, HubSpot, HighLevel, Zoho One,
 Odoo, ERPNext, Retool and n8n. It cites their official descriptions and explains
@@ -134,24 +133,6 @@ QA_PRODUCTION=1 NEXT_PUBLIC_DISTRIBUTION_PROFILE=branded QA_FOCUS=product-story,
 The capture focuses are `product` and `docs-captures`. They overwrite their own
 image assets. Rebuild after a capture changes an image before verifying the docs'
 content-hash cache keys.
-
-## Site Studio release preparation
-
-The checked-in JSON is a bundled review draft. No connected installation was
-saved or published. Before importing it, regenerate from the current owner's
-website export so unrelated pages, identity and custom links are preserved:
-
-```bash
-NEXT_PUBLIC_DISTRIBUTION_PROFILE=branded node --import tsx scripts/prepare-command-center-content-draft.ts --website /tmp/current-website.json --output /tmp/product-draft.json
-```
-
-The command validates the portable website schema, preserves an existing product
-page's ID and refuses to overwrite the input export. It updates ten product pages,
-the native homepage product section and relevant navigation. It has no database
-connection or publication operation. Import and preview the unpublished draft
-before the separately authorized publication step.
-Deploy the reviewed code before publishing content that links to the new feature
-pages.
 
 ## Verification boundaries
 

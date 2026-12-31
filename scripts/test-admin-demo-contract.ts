@@ -158,27 +158,15 @@ assert.doesNotMatch(
   "The exploration-first workspace must not render the paused guided tour",
 );
 
-for (const file of [
-  "src/components/home/CommandCenter.tsx",
-  "src/components/sections/CommandCenterPage.tsx",
-]) {
-  if (file === "src/components/home/CommandCenter.tsx") {
-    assert.ok(
-      homeCommandCenterContent.links.some((link) => link.href === "/demo/command-center"),
-      "Bundled homepage content retains the full-admin demo destination",
-    );
-  } else
-    assert.match(
-      readFileSync(file, "utf8"),
-      /href="\/demo\/command-center(?:#workflows)?"/,
-      `${file}: public full-admin demo link is missing`,
-    );
-  assert.doesNotMatch(
-    readFileSync(file, "utf8"),
-    /href="\/command-center\/demo"/,
-    `${file}: obsolete standalone preview link remains`,
-  );
-}
+assert.ok(
+  homeCommandCenterContent.links.some((link) => link.href === "/demo/command-center"),
+  "Bundled homepage content retains the full-admin demo destination",
+);
+assert.doesNotMatch(
+  readFileSync("src/components/home/CommandCenter.tsx", "utf8"),
+  /href="\/command-center\/demo"/,
+  "Bundled homepage: obsolete standalone preview link remains",
+);
 
 const legacyDemoRoute = readFileSync("src/app/(marketing)/command-center/demo/page.tsx", "utf8");
 assert.match(

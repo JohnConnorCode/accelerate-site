@@ -2,7 +2,6 @@ import { verticals } from "../src/content/verticals";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { demoWorkflows } from "../src/content/demo-workflows";
-import { productFaqs } from "../src/content/command-center-faq";
 import { workflowRecipes } from "../src/content/workflow-recipes";
 import { validateDemoContract } from "../src/components/command-center/demo/demo-contract";
 import { capabilities, CURRENT_SURFACES } from "../src/content/command-center";
@@ -63,18 +62,6 @@ console.log(
 );
 
 assert.equal(demoWorkflows.length, 3);
-assert.equal(new Set(productFaqs.map((faq) => faq.question)).size, productFaqs.length);
-for (const question of [
-  "What is Command Center?",
-  "What business work can we do with it?",
-  "How does AI help with the work?",
-  "Can I try Command Center before setting it up?",
-  "Can we build a completely different App or interface?",
-])
-  assert(
-    productFaqs.some((faq) => faq.question === question),
-    question,
-  );
 assert.equal(
   new Set(workflowRecipes.map((recipe) => recipe.description)).size,
   workflowRecipes.length,

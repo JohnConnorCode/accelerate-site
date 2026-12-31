@@ -1,14 +1,14 @@
 /**
- * The stage subset a few legacy dashboard widgets show (LeadPipeline,
- * ConversionFunnel, RevenueSnapshot, LeadsTable). The subset is deliberate:
- * these widgets summarize the sales path and omit the terminal and holding
- * stages (lost, nurture, negotiation, meeting).
+ * The stage subset a few legacy dashboard widgets show (LeadPipeline and
+ * LeadsTable). The subset is deliberate: these widgets summarize the sales path
+ * and omit the terminal and holding stages (lost, nurture, negotiation,
+ * meeting).
  *
  * Scope trim (accepted as part of the kanban-unification work — see
  * docs/NORTHSTAR.md-adjacent plan and src/lib/revenue-os/types.ts's
  * DEFAULT_PIPELINE_STAGES comment): pipeline stages are now admin add/
  * rename/deletable per tenant via kanban_columns, resolved at request time
- * through `loadPipelineStages()`. These five widgets are synchronous,
+ * through `loadPipelineStages()`. These widgets are synchronous,
  * module-level, and used in several places that don't currently thread a
  * tenant-scoped resolver call through — rather than doing that larger,
  * lower-value refactor now, they keep showing the DEFAULT seed labels here.

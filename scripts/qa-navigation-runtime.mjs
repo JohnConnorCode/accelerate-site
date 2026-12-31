@@ -43,30 +43,38 @@ for (const config of [
   // Route readiness is asserted from the rendered destination below. Waiting
   // for global network idleness makes navigation QA hostage to unrelated
   // third-party media and analytics connections.
-  await page.goto(`${base}/work`, { waitUntil: "domcontentloaded" });
+  await page.goto(`${base}/learn`, { waitUntil: "domcontentloaded" });
   // Direct HTML can precede hydration. A raw DOM click before the runtime
   // mounts is a document navigation, not the client handoff this check owns.
-  await page.waitForFunction(() => document.documentElement.dataset.navigationPhase === "idle");
+  await page.waitForFunction(
+    () =>
+      document.documentElement.dataset.navigationPhase === "idle" &&
+      document.documentElement.dataset.motionHydrated === "true",
+  );
   const publicDocumentCount = await page.evaluate(() =>
     sessionStorage.getItem("accelerate:qa-document-count"),
   );
-  const card = page.locator('a[data-work-card="work-shelter"]');
+  const card = page
+    .locator('main a[href^="/learn/"]:not([href*="/category/"]):not([href*="/tag/"])')
+    .first();
+  const article = await card.getAttribute("href");
+  const listTitle = await page.title();
   await card.scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollBy(0, 80));
   const publicOrigin = await page.evaluate(() => window.scrollY);
   await card.evaluate((node) => node.click());
-  await page.waitForURL("**/work/work-shelter");
-  await page.waitForFunction(() => /WORK\+SHELTER/i.test(document.title), undefined, {
+  await page.waitForURL(`**${article}`);
+  await page.waitForFunction((title) => document.title && document.title !== title, listTitle, {
     timeout: 15_000,
   });
   // Metadata can arrive before the route tree and its two-frame focus handoff.
   // Observe the real destination, rather than guessing at browser frame timing.
   await page
     .waitForFunction(
-      () =>
-        document.querySelector('[data-route-entry="/work/work-shelter"]') &&
+      (path) =>
+        document.querySelector(`[data-route-entry="${path}"]`) &&
         document.activeElement?.matches("h1, [data-route-heading]"),
-      undefined,
+      article,
       { timeout: 2000 },
     )
     .catch(() => {});
@@ -88,7 +96,7 @@ for (const config of [
     failures.push(`${config.label}: public route entrance did not run`);
   if (config.reducedMotion === "reduce" && publicForward.animation !== "none")
     failures.push("reduced: public route entrance remained animated");
-  if (!/WORK\+SHELTER/i.test(publicForward.title))
+  if (!publicForward.title || publicForward.title === listTitle)
     failures.push(
       `${config.label}: public destination title is not contextual (${publicForward.title})`,
     );

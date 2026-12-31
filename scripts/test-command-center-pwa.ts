@@ -15,7 +15,6 @@ async function main() {
     offlineStore,
     pwa,
     docs,
-    faq,
     tenants,
     recovery,
     google,
@@ -30,7 +29,6 @@ async function main() {
     read("src/lib/admin/offline-store.ts"),
     read("src/components/admin/CommandCenterPwa.tsx"),
     read("src/content/docs/workspace/overview.mdx"),
-    read("src/content/command-center-faq.ts"),
     read("src/app/api/admin/tenants/route.ts"),
     read("src/app/api/admin/password-reset/route.ts"),
     read("src/lib/revenue-os/google.ts"),
@@ -66,7 +64,6 @@ async function main() {
   assert.doesNotMatch(activation, /if \(!navigator\.serviceWorker\.controller\)[\s\S]*reload\(\);/);
   assert.match(activation, /controllerchange[\s\S]*waiting\.postMessage/);
   assert.match(docs, /Install Command Center/);
-  assert.match(faq, /Can I install Command Center/);
   assert.match(workspaceBootstrap, /supabase\.auth\.getUser\(\)/);
   assert.match(workspaceBootstrap, /tenant_memberships/);
   assert.match(workspaceBootstrap, /activeSlugs\.includes\("accelerate"\)/);
