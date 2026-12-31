@@ -268,12 +268,10 @@ try {
       const page = await context.newPage();
       for (const route of [
         "/",
-        "/command-center",
         "/open-source",
         "/demo/command-center",
         "/docs",
         "/docs/recipes/roofing-inquiry",
-        "/industries/home-services",
       ]) {
         const response = await page.goto(base + route, {
           waitUntil: "domcontentloaded",
@@ -293,18 +291,6 @@ try {
       await context.close();
     }
   } else {
-    const industries = [
-      "home-services",
-      "law-firms",
-      "professional-services",
-      "real-estate",
-      "manufacturing",
-      "startups",
-      "medical-dental",
-      "insurance-agencies",
-      "auto-dealers",
-      "nonprofits",
-    ];
     const scenarios = [
       "northline-roofing",
       "alder-ridge-law",
@@ -328,13 +314,10 @@ try {
           if (message.type() === "error") errors.push(message.text());
         });
         for (const route of [
-          "/command-center",
           "/demo/command-center",
           "/docs",
           "/docs/recipes",
           "/docs/recipes/roofing-inquiry",
-          "/industries/home-services",
-          "/industries/nonprofits",
         ]) {
           const response = await page.goto(base + route, {
             waitUntil: "load",
@@ -406,14 +389,6 @@ try {
           await page.screenshot({
             path: `${output}/top-${width}-${theme}-${route.replaceAll("/", "_")}.png`,
           });
-          if (route === "/command-center")
-            await page
-              .locator("#surface")
-              .screenshot({ path: `${output}/features-${width}-${theme}.png` });
-          if (route === "/industries/home-services")
-            await page
-              .locator("#workflow-recipes")
-              .screenshot({ path: `${output}/recipes-${width}-${theme}.png` });
           if (route === "/docs/recipes/roofing-inquiry")
             assert.equal(
               await page
@@ -498,11 +473,6 @@ try {
       sessionStorage.setItem("accelerate:admin-demo:northline-roofing:appearance:v1", "operator");
     });
     const page = await context.newPage();
-    for (const industry of industries) {
-      await page.goto(`${base}/industries/${industry}`, { waitUntil: "domcontentloaded" });
-      await page.locator("#workflow-recipes article").first().waitFor();
-      assert.equal(await page.locator("#workflow-recipes article").count(), 2, industry);
-    }
     await page.goto(`${base}/demo/command-center`, { waitUntil: "domcontentloaded" });
     await page.locator("#business-demos article").first().waitFor();
     assert.equal(await page.locator("#business-demos article").count(), 6);

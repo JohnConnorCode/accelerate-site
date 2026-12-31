@@ -605,11 +605,6 @@ for (const file of adminPageFiles) {
   const source = readFileSync(file, "utf8");
   assert.doesNotMatch(
     source,
-    /AdminRouteSkeleton/,
-    `${file}: client data loading must not replace the page with the route fallback`,
-  );
-  assert.doesNotMatch(
-    source,
     /\{[^\n]*&&\s*<AdminDialog/,
     `${file}: controlled dialogs must stay mounted so exit motion can finish`,
   );

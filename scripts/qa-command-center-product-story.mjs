@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import { chromium } from "playwright";
 
@@ -10,7 +9,6 @@ const origin = new URL(base).origin;
 assert(["localhost", "127.0.0.1"].includes(new URL(base).hostname));
 const output = process.env.PRODUCT_STORY_QA_OUTPUT || "/tmp/command-center-overhaul-qa";
 await mkdir(output, { recursive: true });
-const areas = ["customer-context", "sales", "delivery", "billing", "marketing", "custom-apps"];
 const scenarios = [
   "northline-roofing",
   "alder-ridge-law",
@@ -62,10 +60,6 @@ try {
     page.setDefaultTimeout(20_000);
     page.on("pageerror", (error) => errors.push(error.message));
     const routes = [
-      "/command-center",
-      "/command-center/features",
-      ...areas.map((id) => `/command-center/features/${id}`),
-      "/command-center/compare",
       "/open-source",
       "/docs",
       "/docs/start/daily-path",
@@ -81,42 +75,6 @@ try {
       });
       assert.equal(response.status(), 200, route);
       await stable(page);
-      if (route === "/command-center") {
-        const hero = page.locator("main .ccs-hero");
-        await hero
-          .getByRole("link", { name: "Book a free strategy session", exact: true })
-          .waitFor();
-        await hero.getByRole("link", { name: "Try the live demo", exact: true }).waitFor();
-        for (const destination of [
-          "/command-center/features",
-          "/command-center/compare",
-          "/docs/start/business-owners",
-          "/docs/extend/first-change",
-        ])
-          assert(
-            await page.locator(`main a[href="${destination}"]`).count(),
-            `Command Center links to ${destination}`,
-          );
-      }
-      if (route === "/command-center/features")
-        for (const area of areas)
-          assert(await page.locator(`a[href="/command-center/features/${area}"]`).count());
-      if (areas.some((area) => route === `/command-center/features/${area}`)) {
-        const figure = page.locator("main figure").first();
-        const fullSize = new URL(await figure.locator("a").getAttribute("href"), base);
-        const asset = await page.request.get(base + fullSize.pathname);
-        assert.equal(asset.status(), 200);
-        const revision = createHash("sha256")
-          .update(await asset.body())
-          .digest("hex")
-          .slice(0, 12);
-        assert.equal(fullSize.searchParams.get("v"), revision, "Full-size screenshot is current");
-        const rendered = new URL(await figure.locator("img").getAttribute("src"), base);
-        const image = new URL(rendered.searchParams.get("url") ?? rendered.href, base);
-        assert.equal(image.searchParams.get("v"), revision, "Optimized screenshot is current");
-      }
-      if (route === "/command-center/compare")
-        assert((await page.locator('main a[href^="https://"]').count()) >= 10);
       if (route === "/docs") {
         await page.getByRole("heading", { name: "Run your business", exact: true }).waitFor();
         await page.getByRole("heading", { name: "Build business apps", exact: true }).waitFor();
@@ -125,17 +83,7 @@ try {
         for (const anchor of ["inquiry", "onboarding", "invoice"])
           assert.equal(await page.locator(`#${anchor}`).count(), 1);
       }
-      if (
-        [
-          "/command-center",
-          "/command-center/features",
-          "/command-center/features/billing",
-          "/command-center/compare",
-          "/docs",
-          "/docs/extend/first-change",
-          "/demo/command-center",
-        ].includes(route)
-      ) {
+      if (["/docs", "/docs/extend/first-change", "/demo/command-center"].includes(route)) {
         await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
         await page.screenshot({
           path: `${output}/${width}-${route.slice(1).replaceAll("/", "-")}.png`,
@@ -147,9 +95,6 @@ try {
       }
       checks.push({ width, route, result: "passed" });
     }
-    const bad = await page.goto(base + "/command-center/features/not-a-feature");
-    assert.equal(bad.status(), 404);
-
     // The audience switch works through the desktop sidebar and mobile disclosure.
     await page.goto(base + "/docs/start");
     if (width === 390) {

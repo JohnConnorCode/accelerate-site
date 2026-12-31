@@ -47,8 +47,6 @@ try {
     ["command", "./qa-command-center-interactions.mjs"],
   ])
     if (!focus || focus.split(",").includes(name)) await import(file);
-  if (focus?.split(",").includes("home")) await import("./qa-home-polish.mjs");
-  if (focus?.split(",").includes("hero")) await import("./qa-home-flow.mjs");
   if (focus?.split(",").includes("today")) await import("./qa-today-workspace.mjs");
   if (focus?.split(",").includes("product"))
     await new Promise((resolve, reject) => {

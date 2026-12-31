@@ -23,9 +23,6 @@ import { join } from "node:path";
 /** The guard itself has to quote the constructions it bans. */
 const ALLOWED_FILES: string[] = [];
 
-/** Files that must contain no statistic of any kind. */
-const NO_STATISTICS = ["src/components/sections/NonprofitLanding.tsx"];
-
 /**
  * Files that must contain no "not X, it's Y" antithesis.
  *
@@ -126,30 +123,6 @@ const ANTITHESIS_PATTERNS: Array<{ pattern: RegExp; why: string }> = [
   },
 ];
 
-/** Patterns that assert a measured fact. */
-const CLAIM_PATTERNS: Array<{ pattern: RegExp; why: string }> = [
-  { pattern: /\d+(\.\d+)?\s?%/, why: "a percentage" },
-  { pattern: /\$\s?\d/, why: "a dollar figure" },
-  { pattern: /\b\d+(\.\d+)?\s?x\b/i, why: "a multiplier" },
-  {
-    pattern: /\b(?:studies|research|survey|report)s?\s+(?:show|shows|found|suggests?)/i,
-    why: "an appeal to unnamed research",
-  },
-  { pattern: /\baccording to\b/i, why: "a citation" },
-  { pattern: /\b(?:on average|industry average|benchmark)\b/i, why: "an unsourced average" },
-  { pattern: /\b\d{4}\s+(?:report|study|survey|index)\b/i, why: "a named source document" },
-  {
-    pattern: /\bFEP\b|Fundraising Effectiveness/i,
-    why: "a fabricated source that appeared in an earlier version",
-  },
-];
-
-/**
- * Numbers that are promises we make, not measurements we claim. A commitment we
- * choose to keep is checkable by the reader; a benchmark is not.
- */
-const ALLOWED = [/\b(?:20|30)[- ]minute\b/i, /\bTwenty minutes\b/i];
-
 /** Quoted strings, since only shipped copy matters. */
 function stringLiterals(source: string): string[] {
   const withoutComments = source.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/^\s*\/\/.*$/gm, " ");
@@ -187,23 +160,6 @@ function isCopy(literal: string): boolean {
 }
 
 const failures: string[] = [];
-let inspected = 0;
-
-for (const file of NO_STATISTICS) {
-  const source = readFileSync(file, "utf8");
-  for (const literal of stringLiterals(source)) {
-    if (!isCopy(literal)) continue;
-    inspected += 1;
-    if (ALLOWED.some((allowed) => allowed.test(literal))) continue;
-    for (const rule of CLAIM_PATTERNS) {
-      if (rule.pattern.test(literal)) {
-        failures.push(
-          `${file}: contains ${rule.why} in copy we have not measured:\n    "${literal.slice(0, 130)}"`,
-        );
-      }
-    }
-  }
-}
 
 /** Prose files: markdown is copy in its entirety, TSX only inside literals. */
 function copyChunks(file: string, source: string): string[] {
@@ -270,8 +226,8 @@ for (const dir of NO_ROI_THEATER_DIRS) {
 }
 
 assert.ok(
-  inspected > 10,
-  `only inspected ${inspected} copy strings, so this guard is probably not looking at the right thing`,
+  antithesisScanned > 10 && roiScanned > 10,
+  `only scanned ${antithesisScanned} and ${roiScanned} copy strings, so this guard is probably not looking at the right thing`,
 );
 
 if (failures.length) {
@@ -285,10 +241,8 @@ if (failures.length) {
   console.log(
     JSON.stringify(
       {
-        statisticsGuarded: NO_STATISTICS.length,
         antithesisChunksScanned: antithesisScanned,
         roiChunksScanned: roiScanned,
-        copyStringsInspected: inspected,
         result: "passed",
       },
       null,

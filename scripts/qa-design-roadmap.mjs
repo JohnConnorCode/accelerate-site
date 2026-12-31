@@ -4,26 +4,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { chromium } from "playwright";
 import AxeBuilder from "@axe-core/playwright";
-import { verticals } from "../src/content/verticals.ts";
 import { EXTENSION_MODULES } from "../src/lib/revenue-os/extension-modules.generated.ts";
 
 const base = process.env.PLAYWRIGHT_BASE_URL || "http://localhost:3015";
 assert(["localhost", "127.0.0.1"].includes(new URL(base).hostname));
 const output = resolve(process.env.DESIGN_ROADMAP_QA_OUTPUT || "output/playwright/design-roadmap");
 mkdirSync(output, { recursive: true });
-const marketing = [
-  ...new Set([
-    "/",
-    "/services",
-    "/industries",
-    "/command-center",
-    "/about",
-    "/contact",
-    "/roofing",
-    "/style-guide",
-    ...verticals.map((vertical) => `/industries/${vertical.slug}`),
-  ]),
-];
+const marketing = ["/", "/roofing", "/style-guide"];
 const admin = [
   "analytics",
   "campaigns",
@@ -79,17 +66,6 @@ async function inspect(route, theme, width, isAdmin) {
   page.on("pageerror", (error) => result.errors.push(error.message));
   page.on("console", (message) => {
     if (message.type() !== "error") return;
-    if (
-      route === "/contact" &&
-      [
-        "requestStorageAccess: Permission denied.",
-        `Framing 'https://www.recaptcha.net/' violates the following report-only Content Security Policy directive: "frame-ancestors 'self'". The violation has been logged, but no further action has been taken.`,
-      ].includes(message.text().trim()) &&
-      page.frames().some((frame) => frame.url().startsWith("https://calendly.com/"))
-    ) {
-      result.warnings.push({ message: message.text(), provider: "Calendly embed" });
-      return;
-    }
     result.errors.push(message.text());
   });
   try {
@@ -125,47 +101,6 @@ async function inspect(route, theme, width, isAdmin) {
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2),
       `${id}: horizontal overflow`,
     );
-    if (route === "/industries/nonprofits") {
-      // This page shows the same example as a plain activity list, marked as illustrative.
-      const activity = page.locator(".activity-stream");
-      assert.equal(await activity.count(), 1);
-      assert.match(
-        await activity.locator(".activity-stream-head").innerText(),
-        /\billustrative\b/i,
-      );
-      assert.equal(await activity.locator("li").count(), 6);
-      assert((await activity.locator("li[data-system]").count()) >= 2);
-      assert((await activity.locator("li:not([data-system])").count()) >= 2);
-      assert.equal(await activity.locator(".activity-stream-key > span").count(), 2);
-    } else if (route.startsWith("/industries/")) {
-      // One example window of the industry's work, marked as an example. Its steps arrive one at a
-      // time, so wait for the first scene to show finished work by the system.
-      const window = page.locator(".ccs-win");
-      assert.equal(await window.count(), 1);
-      assert.match(await window.locator(".ccs-tag").first().innerText(), /\bexample\b/i);
-      await page.waitForFunction(
-        () => document.querySelectorAll(".ccs-win .ccs-row[data-state='done']").length >= 3,
-        undefined,
-        { timeout: 12_000 },
-      );
-      assert((await window.locator(".ccs-row[data-by='system']").count()) >= 1);
-      // The key under the stream names both kinds of work: the system's and the team's.
-      assert.equal(await window.locator(".ccs-win-foot > span").count(), 2);
-    }
-    if (route.startsWith("/industries/")) {
-      const straySignal = await page.evaluate(() =>
-        [...document.querySelectorAll("main *")]
-          .filter((element) => {
-            if (element.closest(".ccs-win, .activity-stream")) return false;
-            const style = getComputedStyle(element);
-            return [style.color, style.backgroundColor, style.borderTopColor].some(
-              (color) => color === "rgb(255, 90, 31)",
-            );
-          })
-          .map((element) => element.tagName + "." + element.className),
-      );
-      assert.deepEqual(straySignal, [], `${id}: signal outside the example`);
-    }
     if (route === "/style-guide") {
       const guide = await page.evaluate(() => {
         const title = document.querySelector("main h1").getBoundingClientRect();

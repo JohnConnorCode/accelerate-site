@@ -11,10 +11,6 @@ on:
         description: Verify public pages and docs without repeating unrelated workspace suites
         type: boolean
         default: false
-      hero_target_url:
-        description: Optional exact Accelerate staging or canonical URL for real hosted homepage QA
-        type: string
-        default: ""
       admin_design_only:
         description: Capture admin appearance evidence without the full CI suite
         type: boolean
@@ -81,7 +77,7 @@ jobs:
   # Fail source typing once before starting the application/fork build fan-out.
   typecheck:
     needs: scope
-    if: ${{ !inputs.admin_design_only && !inputs.hero_target_url }}
+    if: ${{ !inputs.admin_design_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -408,7 +404,7 @@ jobs:
 
   build:
     needs: [scope, typecheck]
-    if: ${{ !inputs.admin_design_only && !inputs.cold_start_only && !inputs.hero_target_url && needs.scope.outputs.fixtures_only != 'true' }}
+    if: ${{ !inputs.admin_design_only && !inputs.cold_start_only && needs.scope.outputs.fixtures_only != 'true' }}
     runs-on: ubuntu-latest
     # Full browser coverage includes native SVG interaction across viewports,
     # owner workflows and isolated navigation. Preserve every acceptance check
@@ -593,12 +589,11 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
-      - name: Verify native homepage and cached mobile motion
+      - name: Verify public loading, the demo and core release pages
         if: ${{ needs.scope.outputs.docs_only != 'true' }}
         env:
           PLAYWRIGHT_BASE_URL: http://localhost:3018
           PUBLIC_PAGES_ONLY: ${{ inputs.public_pages_only }}
-          HERO_QA_TARGET_URL: ${{ inputs.hero_target_url }}
         run: |
           setsid npm run start -- --hostname localhost --port 3018 > /tmp/accelerate-mobile-motion-server.log 2>&1 &
           server_pid=$!
@@ -614,38 +609,19 @@ jobs:
           if [ "$PUBLIC_PAGES_ONLY" != "true" ]; then
             node scripts/qa-admin-demo.mjs --one || admin_status=$?
           fi
-          hero_status=0
-          observer_status=0
-          mobile_status=0
           loading_status=0
           core_release_status=0
-          positioning_status=0
-          node scripts/test-hero-motion-observer.mjs || observer_status=$?
-          node scripts/qa-home-flow.mjs --webkit || hero_status=$?
           node scripts/qa-public-loading.mjs || loading_status=$?
           node scripts/qa-core-release.mjs || core_release_status=$?
-          QA_BASE="$PLAYWRIGHT_BASE_URL" node scripts/qa-marketing-positioning.mjs || positioning_status=$?
-          test "$positioning_status" -eq 0 && test "$core_release_status" -eq 0 && test "$admin_status" -eq 0 && test "$observer_status" -eq 0 && test "$hero_status" -eq 0 && test "$mobile_status" -eq 0 && test "$loading_status" -eq 0
-      - name: Retain focused homepage motion diagnostics
-        if: ${{ always() && needs.scope.outputs.docs_only != 'true' }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: homepage-motion-diagnostics
-          path: |
-            /tmp/accelerate-hero-motion-observer/results.json
-            /tmp/accelerate-home-flow/
-          if-no-files-found: ignore
-          retention-days: 7
+          test "$core_release_status" -eq 0 && test "$admin_status" -eq 0 && test "$loading_status" -eq 0
       - name: Retain native mobile motion evidence
         if: ${{ always() && needs.scope.outputs.docs_only != 'true' }}
         uses: actions/upload-artifact@v7
         with:
           name: mobile-motion-browser-evidence
           path: |
-            /tmp/accelerate-home-flow/
             /tmp/accelerate-public-loading/
             /tmp/accelerate-core-release-browser/
-            /tmp/accelerate-positioning-qa/
             /tmp/accelerate-mobile-motion-server.log
             /tmp/accelerate-full-admin-demo/
           if-no-files-found: ignore
@@ -705,15 +681,15 @@ jobs:
             /tmp/admin-ai-capabilities-qa/
           if-no-files-found: ignore
           retention-days: 7
-      - name: Verify industry and Chicago release pages
+      - name: Verify guides, articles and sitemap
         if: ${{ needs.scope.outputs.docs_only != 'true' }}
-        run: node scripts/qa-chicago-industries.mjs
-      - name: Retain industry and Chicago browser evidence
+        run: node scripts/qa-guides-sitemap.mjs
+      - name: Retain guides and sitemap browser evidence
         if: ${{ always() && needs.scope.outputs.docs_only != 'true' }}
         uses: actions/upload-artifact@v7
         with:
-          name: industry-chicago-browser-evidence
-          path: /tmp/accelerate-chicago-qa/
+          name: guides-sitemap-browser-evidence
+          path: /tmp/accelerate-guides-qa/
           if-no-files-found: ignore
           retention-days: 7
       - name: Verify workspace configuration approvals
@@ -802,10 +778,8 @@ jobs:
             node scripts/qa-conversational-agent.mjs
             node scripts/qa-ai-cost-controls.mjs
             node scripts/qa-proposal-public-decisions.mjs
-            node scripts/qa-work-portfolio.mjs
             node scripts/qa-invoice-navigation.mjs
             node scripts/qa-customer-workflow-context.mjs
-            node scripts/qa-home-polish.mjs
             node scripts/qa-demo-business-workflows.mjs
           ) &
           public_qa_pid=$!
@@ -831,11 +805,6 @@ jobs:
           for browser_pid in "$workspace_qa_pid" "$public_qa_pid" "$admin_qa_pid"; do
             if ! wait "$browser_pid"; then browser_status=1; fi
           done
-          # Measure navigation performance without competing browser suites on
-          # this runner. Keep the same 200ms limit and retain failure evidence.
-          if [ "$DOCS_ONLY" != "true" ]; then
-            if ! node scripts/qa-public-navigation-profile.mjs --services-only; then browser_status=1; fi
-          fi
           if [ "$PUBLIC_PAGES_ONLY" != "true" ] && [ "$DOCS_ONLY" != "true" ]; then
             if ! node scripts/qa-navigation-runtime.mjs; then browser_status=1; fi
             if ! node scripts/qa-navigation-filmstrip.mjs; then browser_status=1; fi
@@ -945,10 +914,6 @@ jobs:
             /tmp/accelerate-demo-business/
             /tmp/accelerate-invoice-navigation/
             /tmp/accelerate-docs-takeover-qa/
-            /tmp/accelerate-work-portfolio-qa/
-            /tmp/accelerate-public-navigation-profile/
-            /tmp/accelerate-home-flow/
-            /tmp/accelerate-home-polish/
             /tmp/accelerate-collections-workspace/
             /tmp/accelerate-analytics-workspace/
             /tmp/accelerate-radar-workspace/
@@ -968,33 +933,6 @@ jobs:
             /tmp/accelerate-theme-persistence/
             /tmp/accelerate-policy-browser/
           if-no-files-found: ignore
-          retention-days: 7
-
-  # Reuse the same browser suite against an immutable deployment or canonical
-  # release. A hosted check needs no local build, server, credentials or secrets.
-  hosted-homepage:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.public_pages_only && inputs.hero_target_url }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium webkit
-      - name: Verify actual hosted homepage
-        env:
-          HERO_QA_TARGET_URL: ${{ inputs.hero_target_url }}
-        run: node scripts/qa-home-flow.mjs --webkit
-      - name: Retain actual hosted homepage evidence
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: hosted-homepage-browser-evidence
-          path: /tmp/accelerate-home-flow/
-          if-no-files-found: warn
           retention-days: 7
 
   full-product-fork:
@@ -1201,7 +1139,6 @@ jobs:
           CUSTOMER_WORKFLOW_QA_OUTPUT: /tmp/accelerate-design-capture/customer-workflow
           TODAY_REVIEW_QA_OUTPUT: /tmp/accelerate-today-review
           PRODUCT_SCREENSHOT_RECEIPT: /tmp/accelerate-design-capture/product.json
-          HERO_QA_OUTPUT: /tmp/accelerate-design-capture/hero
           DESIGN_ROADMAP_QA_OUTPUT: /tmp/accelerate-design-roadmap
         run: |
           start_preview() {
@@ -1231,11 +1168,9 @@ jobs:
           wait "$server_pid" || true
           sleep 1
           start_preview
-          node scripts/qa-home-flow.mjs || capture_status=1
           node scripts/qa-theme-persistence.mjs || capture_status=1
           node scripts/qa-today-review-layout.mjs || capture_status=1
           node scripts/qa-collections-workspace.mjs || capture_status=1
-          node scripts/qa-marketing-positioning.mjs || capture_status=1
           npm run qa:design-roadmap || capture_status=1
           node scripts/qa-workspace-layout.mjs || capture_status=1
           exit "$capture_status"
@@ -1285,7 +1220,6 @@ jobs:
             /tmp/accelerate-theme-persistence/
             /tmp/accelerate-today-review/
             /tmp/accelerate-collections-workspace/
-            /tmp/accelerate-positioning-qa/
             /tmp/accelerate-design-roadmap/
             /tmp/work-desktop-browser/
           if-no-files-found: ignore

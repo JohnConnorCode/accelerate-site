@@ -16,44 +16,18 @@ try {
 // The package command also runs the manifest-derived docs gate against this build.
 const required = [
   "/",
-  "/about",
   "/blog",
   "/changelog",
-  "/command-center",
   "/docs",
   "/open-source",
   "/command-center/demo",
-  "/contact",
-  "/industries",
-  "/industries/auto-dealers",
-  "/industries/home-services",
-  "/industries/insurance-agencies",
-  "/industries/law-firms",
-  "/industries/manufacturing",
-  "/industries/medical-dental",
-  "/industries/nonprofits",
-  "/industries/professional-services",
-  "/industries/real-estate",
-  "/industries/startups",
   "/learn",
   "/packages",
-  "/partners",
   "/plan-builder",
-  "/privacy",
   "/resources",
   "/results",
   "/roofing",
-  "/services",
   "/style-guide",
-  "/terms",
-  "/work",
-  "/work/work-shelter",
-  "/work/healthcare-real-estate",
-  "/work/superdebate",
-  "/work/sparkblox",
-  "/work/thrive-protocol",
-  "/work/green-goods",
-  "/work/northern-trust",
   "/results/sparkblox",
   "/results/farrell-roofing",
   "/results/montoya-capital",
@@ -69,23 +43,12 @@ if (missing.length) {
 const learnRoutes = [...prerendered].filter(
   (route) => route === "/learn" || route.startsWith("/learn/"),
 );
-const workRoutes = [...prerendered].filter(
-  (route) =>
-    (route === "/work" || route.startsWith("/work/")) && !route.includes("/opengraph-image"),
-);
 if (learnRoutes.length < 195) {
   console.error(
     `expected the complete generated Learn catalog, found ${learnRoutes.length} prerendered routes`,
   );
   process.exit(1);
 }
-if (workRoutes.length !== 8) {
-  console.error(
-    `expected the Work index plus seven cases, found ${workRoutes.length} prerendered routes`,
-  );
-  process.exit(1);
-}
-
 const livePatterns = ["/plan/[token]", "/proposal/[token]"];
 const appPaths = JSON.parse(
   readFileSync(join(process.cwd(), ".next", "server", "app-paths-manifest.json"), "utf8"),
@@ -109,7 +72,6 @@ console.log(
     {
       requiredPublicRoutes: required.length,
       learnRoutes: learnRoutes.length,
-      workRoutes: workRoutes.length,
       intentionalLivePatterns: livePatterns,
       protectedRoutesExcluded: true,
       result: "passed",

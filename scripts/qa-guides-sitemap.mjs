@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { spawn, execFileSync } from "node:child_process";
 import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 
-const output = process.env.QA_OUTPUT ?? "/tmp/accelerate-chicago-qa";
+const output = process.env.QA_OUTPUT ?? "/tmp/accelerate-guides-qa";
 const port = 3028;
 const base = `http://localhost:${port}`;
 mkdirSync(output, { recursive: true });
@@ -18,20 +18,6 @@ const verticals = JSON.parse(
     ],
     { encoding: "utf8" },
   ),
-);
-const newIndustries = verticals.filter((vertical) =>
-  [
-    "restaurants-catering",
-    "retail-ecommerce",
-    "salons-spas",
-    "fitness-studios",
-    "pet-services",
-    "auto-repair",
-    "property-management",
-    "cleaning-companies",
-    "staffing-recruiting",
-    "events-venues",
-  ].includes(vertical.slug),
 );
 const articles = JSON.parse(
   execFileSync(
@@ -59,9 +45,8 @@ server.stderr.on("data", (data) => (serverLog += data));
 const checks = [];
 let browser;
 async function visit(page, route) {
-  // The optional booking iframe can keep /contact active after its document is ready.
   const response = await page.goto(base + route, {
-    waitUntil: route === "/contact" ? "domcontentloaded" : "networkidle",
+    waitUntil: "networkidle",
     timeout: 60000,
   });
   assert(response?.ok(), `${route}: HTTP ${response?.status()}`);
@@ -135,18 +120,13 @@ try {
         if (message.type() === "error") errors.push(message.text());
       });
       const routes = [
-        "/chicago",
-        "/industries",
-        "/industries/home-services",
-        "/industries/nonprofits",
         "/docs/recipes/catering-inquiry",
         "/docs/recipes/catering-event-handoff",
         "/learn/chicago-small-businesses-ai-2026",
-        ...newIndustries.map((item) => `/industries/${item.slug}`),
       ];
       for (const route of routes) await inspect(page, route, width, theme);
       assert(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches));
-      await visit(page, "/chicago");
+      await visit(page, "/learn/chicago-small-businesses-ai-2026");
       await page.keyboard.press("Tab");
       assert.match(await page.locator(":focus").innerText(), /Skip to main content/i);
       await page.keyboard.press("Enter");
@@ -173,22 +153,6 @@ try {
         await page.locator("#mobile-site-navigation").waitFor({ state: "hidden" });
         assert(await trigger.evaluate((element) => element === document.activeElement));
       }
-      const question = page.getByText("Do you work with businesses outside downtown?", {
-        exact: true,
-      });
-      // Follow the real keyboard path. A programmatic focus call can fail while
-      // the menu's visibility update settles, leaving Enter on the menu trigger.
-      await question.waitFor({ state: "visible" });
-      for (let step = 0; step < 60; step++) {
-        if (await question.evaluate((element) => element === document.activeElement)) break;
-        await page.keyboard.press("Tab");
-      }
-      assert(
-        await question.evaluate((element) => element === document.activeElement),
-        `${width}/${theme}: FAQ reachable by keyboard after closing navigation`,
-      );
-      await page.keyboard.press("Enter");
-      await page.waitForFunction(() => document.querySelector("main details")?.open === true);
       assert.equal(errors.length, 0, errors.join("\n"));
       await context.close();
     }
@@ -198,29 +162,9 @@ try {
   const page = await context.newPage();
   const normalErrors = [];
   page.on("pageerror", (error) => normalErrors.push(error.message));
-  const titles = new Set();
-  for (const vertical of verticals) {
-    const route = `/industries/${vertical.slug}`;
-    await visit(page, route);
-    const title = await page.title();
-    assert(!titles.has(title), `${route}: unique title`);
-    titles.add(title);
-    assert((await page.locator('link[rel="canonical"]').getAttribute("href")).endsWith(route));
-    assert.equal(await page.locator('#workflow-recipes a[href^="/docs/recipes/"]').count(), 2);
-    const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
-    assert(schemas.map(JSON.parse).some((schema) => schema["@type"] === "Service"));
-    assert(!(await page.locator('meta[name="robots"][content*="noindex"]').count()));
-    assert.equal(
-      await page.locator('meta[name="description"]').getAttribute("content"),
-      vertical.shortDescription,
-    );
-    assert((await page.locator("main").innerText()).includes(vertical.pilot.measure));
-    assert((await page.locator("main").innerText()).includes(vertical.pilot.readyWhen));
-  }
   for (const route of recipes) await visit(page, route);
-  for (const route of ["/chicago", "/about", "/contact"]) {
+  for (const route of ["/learn", "/docs/recipes/catering-inquiry"]) {
     await visit(page, route);
-    assert((await page.locator("main").innerText()).includes("1 W Monroe Street, Chicago, IL"));
     assert((await page.locator("footer").innerText()).includes("1 W Monroe Street, Chicago, IL"));
     const organization = (
       await page.locator('script[type="application/ld+json"]').allTextContents()
@@ -260,20 +204,9 @@ try {
       `${route}: newest publication or revision date`,
     );
   }
-  await visit(page, "/chicago");
-  const internal = await page
-    .locator('main a[href^="/"]')
-    .evaluateAll((links) => [
-      ...new Set(links.map((link) => link.getAttribute("href").split("#")[0])),
-    ]);
-  for (const route of internal)
-    assert((await fetch(base + route)).ok, `${route}: Chicago internal link`);
-  const missing = await fetch(`${base}/industries/unknown-industry`);
-  assert.equal(missing.status, 404);
   checks.push({
     status: "passed",
-    checks:
-      "20 unique industry pages, 40 guides, HQ consistency, schemas, sitemap, internal links, unknown route and normal motion",
+    checks: "40 guides, headquarters facts, sitemap dates and normal motion",
   });
   assert.deepEqual(normalErrors, [], "Normal-motion route errors");
   await context.close();

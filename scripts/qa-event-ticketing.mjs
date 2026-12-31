@@ -237,18 +237,18 @@ try {
   assert.equal(publicRead.status, 200);
   assert.equal((await publicRead.json()).event.price_cents, 5000);
   assert.equal(publicRead.headers.get("cache-control"), "no-store");
-  // Revalidate any build-time homepage snapshot against this isolated event.
-  // The production save path invalidates the homepage immediately.
-  let homePromotionReady = false;
+  // Revalidate the build-time page against this isolated event. The marketing
+  // project owns the homepage; this app's own pages carry the menu link.
+  let menuLinkReady = false;
   for (let attempt = 0; attempt < 90; attempt++) {
-    const home = await (await fetch(base)).text();
-    if (home.includes('aria-label="Upcoming workshop"')) {
-      homePromotionReady = true;
+    const page = await (await fetch(`${base}/docs`)).text();
+    if (page.includes("data-workshop-link")) {
+      menuLinkReady = true;
       break;
     }
     await new Promise((resolve) => setTimeout(resolve, 1000));
   }
-  assert.ok(homePromotionReady, "The published event must reach the homepage");
+  assert.ok(menuLinkReady, "The published event must reach the menu");
   browser = await chromium.launch({ headless: true });
   for (const [width, theme, reducedMotion] of [
     [1440, "light", "no-preference"],
@@ -293,11 +293,6 @@ try {
         errors.push(message.text());
     });
     await page.addInitScript((theme) => localStorage.setItem("theme", theme), theme);
-    await page.addInitScript(
-      ({ id, startsAt }) =>
-        sessionStorage.setItem(`accelerate:workshop-announcement:${id}`, startsAt),
-      { id: event.id, startsAt: event.starts_at },
-    );
     page.on("request", (request) => {
       const url = new URL(request.url());
       if (
@@ -417,68 +412,7 @@ try {
       }
       return route.continue();
     });
-    await page.goto(base, { waitUntil: "domcontentloaded" });
-    const announcement = page.getByRole("complementary", { name: "Upcoming workshop" });
-    await page.waitForLoadState("networkidle");
-    assert.equal(
-      await announcement.isVisible(),
-      false,
-      "The announcement must not cover the first screen and its primary call to action",
-    );
-    await page.evaluate(() => window.scrollTo({ top: window.innerHeight, behavior: "instant" }));
-    await announcement.waitFor({ state: "visible" });
-    assert.equal(await announcement.getByRole("heading").innerText(), event.headline);
-    const ticketCta = announcement.getByRole("link", { name: "View workshop · $50" });
-    assert.equal(await ticketCta.getAttribute("href"), `/events/${event.slug}`);
-    const timer = announcement.getByRole("timer");
-    const originalClock = await timer.innerText();
-    await page.waitForFunction(
-      (previous) => document.querySelector('[role="timer"]')?.innerText !== previous,
-      originalClock,
-    );
-    const bounds = await announcement.boundingBox();
-    assert.ok(bounds.x >= 8 && bounds.x + bounds.width <= width - 8);
-    assert.ok(bounds.y >= 0 && bounds.y + bounds.height <= (width === 390 ? 844 : 1000));
-    const announcementAccessibility = await new AxeBuilder({ page })
-      .include("[data-workshop-announcement]")
-      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-      .analyze();
-    assert.deepEqual(
-      announcementAccessibility.violations.map((item) => item.id),
-      [],
-    );
-    await page.screenshot({ path: `${output}/homepage-workshop-${width}-${theme}.png` });
-    if (theme === "light") {
-      await ticketCta.click();
-      await page.waitForURL(`**/events/${event.slug}`);
-      await page.waitForFunction(() => {
-        const box = document.getElementById("workshop-heading")?.getBoundingClientRect();
-        return location.hash === "" && box && box.top >= 0 && box.top < innerHeight;
-      });
-      await page.goBack({ waitUntil: "domcontentloaded" });
-      await announcement.waitFor({ state: "visible" });
-    }
-    await page.evaluate(() => window.scrollTo(0, innerHeight * 1.4));
-    await page.waitForFunction(() => document.body.dataset.mcta !== "on");
-    assert.equal(await page.locator("[data-dock]").isVisible(), false);
-    assert.equal(await page.locator(".chat-widget-root").isVisible(), false);
-    const dismissAnnouncement = announcement.getByRole("button", {
-      name: "Dismiss workshop announcement",
-    });
-    if (width === 1440 && theme === "dark") {
-      await dismissAnnouncement.focus();
-      await page.keyboard.press("Escape");
-    } else await dismissAnnouncement.click();
-    await announcement.waitFor({ state: "hidden" });
-    assert.equal(
-      await page.evaluate(() => document.activeElement?.closest("header") !== null),
-      true,
-    );
-    assert.equal(await page.evaluate(() => document.body.dataset.workshopPromotion), undefined);
-    await page.reload({ waitUntil: "domcontentloaded" });
-    await page.evaluate(() => window.scrollTo({ top: window.innerHeight, behavior: "instant" }));
-    await announcement.waitFor({ state: "visible" });
-    assert.equal(await announcement.count(), 1, "Every homepage reload shows the announcement");
+    await page.goto(`${base}/docs`, { waitUntil: "networkidle" });
     if (width === 390) {
       await page.getByRole("button", { name: "Open navigation menu" }).click();
     }
@@ -493,38 +427,12 @@ try {
     results.push({
       width,
       theme,
-      homepageAnnouncement: true,
-      liveCountdown: true,
-      reloadReopensAnnouncement: true,
-      legacyDismissalDoesNotSuppressAnnouncement: true,
       workshopMenu: true,
-      noCompetingDocks: true,
     });
     await page.goto(`${base}/events/${event.slug}?utm_source=venue&utm_campaign=workshop`, {
       waitUntil: "networkidle",
     });
     await page.getByRole("heading", { level: 1, name: event.headline }).waitFor();
-    if (width === 1440 && theme === "light") {
-      await page.locator("header a").first().click();
-      await page.waitForURL(base + "/");
-      await page.evaluate(() => window.scrollTo({ top: window.innerHeight, behavior: "instant" }));
-      await announcement.waitFor({ state: "visible" });
-      await announcement.getByRole("button", { name: "Dismiss workshop announcement" }).click();
-      await announcement.waitFor({ state: "hidden" });
-      await page
-        .getByRole("navigation", { name: "Primary", exact: true })
-        .getByRole("link", { name: "Workshop", exact: true })
-        .click();
-      await page.waitForURL(`**/events/${event.slug}`);
-      await page.locator("header a").first().click();
-      await page.waitForURL(base + "/");
-      await page.evaluate(() => window.scrollTo({ top: window.innerHeight, behavior: "instant" }));
-      await announcement.waitFor({ state: "visible" });
-      results.push({ returningHomeReopensAnnouncement: true });
-      await page.goto(`${base}/events/${event.slug}?utm_source=venue&utm_campaign=workshop`, {
-        waitUntil: "networkidle",
-      });
-    }
     if (controlledTracking) {
       await page.locator("#gtag-init").waitFor({ state: "attached" });
       await page.locator("#meta-pixel").waitFor({ state: "attached" });
@@ -1167,38 +1075,6 @@ try {
     });
     await context.close();
   }
-  const deadlineContext = await browser.newContext({
-    viewport: { width: 320, height: 720 },
-    reducedMotion: "reduce",
-  });
-  const deadlinePage = await deadlineContext.newPage();
-  await deadlinePage.clock.install({ time: new Date(Date.parse(event.starts_at) - 60000) });
-  await deadlinePage.goto(base, { waitUntil: "domcontentloaded" });
-  const deadlineBanner = deadlinePage.getByRole("complementary", { name: "Upcoming workshop" });
-  await deadlinePage.evaluate(() =>
-    window.scrollTo({ top: window.innerHeight, behavior: "instant" }),
-  );
-  await deadlineBanner.waitFor({ state: "visible" });
-  assert.equal(
-    await deadlinePage.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1),
-    false,
-  );
-  await deadlinePage.screenshot({ path: `${output}/homepage-workshop-320.png` });
-  await deadlinePage.clock.fastForward(61000);
-  await deadlineBanner.waitFor({ state: "hidden" });
-  assert.equal(
-    await deadlinePage.evaluate(() => document.body.dataset.workshopPromotion),
-    undefined,
-  );
-  await deadlineContext.close();
-  results.push({ width: 320, countdownDeadline: true, noOverflow: true });
-  const staticContext = await browser.newContext({ javaScriptEnabled: false });
-  const staticPage = await staticContext.newPage();
-  await staticPage.goto(base, { waitUntil: "domcontentloaded" });
-  const staticPromotion = staticPage.getByRole("region", { name: "Upcoming workshop" });
-  await staticPromotion.getByRole("link", { name: /View workshop/ }).waitFor();
-  await staticContext.close();
-  results.push({ homepageWithoutJavaScript: true });
   for (const [width, theme] of [
     [1440, "light"],
     [390, "light"],

@@ -86,4 +86,3 @@ After setup:
 1. Visit the site and trigger a conversion (e.g., use the ROI calculator)
 2. Check Plausible Goals dashboard within a few minutes
 3. Verify the event shows up with correct properties
-4. Check admin dashboard (`/admin`) — PlausibleWidget should show data

@@ -99,23 +99,17 @@ const COLOR_BUDGET = {
   "src/components/admin/AdminErrorBoundary.tsx": 3,
   "src/components/admin/AdminReadBody.tsx": 4,
   "src/components/admin/AdminShell.tsx": 0,
-  "src/components/admin/ChannelBreakdown.tsx": 5,
   "src/components/admin/ClientDetail.tsx": 1,
   "src/components/admin/ContactTimeline.tsx": 3,
   "src/components/admin/ContentItemForm.tsx": 2,
-  "src/components/admin/ConversionFunnel.tsx": 3,
   "src/components/admin/EmailBlockComposer.tsx": 4,
   "src/components/admin/LeadsTable.tsx": 0,
   "src/components/admin/NotificationBell.tsx": 1,
-  "src/components/admin/PlausibleWidget.tsx": 1,
   "src/components/admin/ProposalEditor.tsx": 1,
   "src/components/admin/RevenueAICommand.tsx": 5,
   "src/components/admin/RevenueSetupGate.tsx": 3,
-  "src/components/admin/RevenueSnapshot.tsx": 4,
   "src/components/admin/StatusBadge.tsx": 0,
-  "src/components/admin/TaskWidget.tsx": 5,
   "src/components/admin/TenantProviderControls.tsx": 11,
-  "src/components/admin/TodaysPriorities.tsx": 14,
 };
 
 const colorPattern =

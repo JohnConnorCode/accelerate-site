@@ -211,19 +211,6 @@ try {
       /PATH="\$\(pg_config --bindir\):\$PATH" npm run test:opportunity-create:postgres/,
     );
   });
-  check("navigation performance runs after parallel browser suites finish", () => {
-    const workflow = readFileSync(resolve(source, ".github/workflows/ci.yml"), "utf8");
-    const command = "node scripts/qa-public-navigation-profile.mjs --services-only";
-    assert.equal(workflow.split(command).length, 2, "Exactly one performance run");
-    assert.ok(
-      workflow.indexOf(command) > workflow.indexOf('wait "$browser_pid"'),
-      "No competing browser group while measuring performance",
-    );
-    assert.match(
-      workflow,
-      /if ! node scripts\/qa-public-navigation-profile\.mjs --services-only; then browser_status=1; fi/,
-    );
-  });
   check("narrow CI scopes use real Git changes and fail closed", () => {
     const workflow = readFileSync(resolve(source, ".github/workflows/ci.yml"), "utf8");
     const detector = workflow
@@ -386,12 +373,7 @@ try {
     );
     assert.match(
       workflow,
-      /build:\s+needs: \[scope, typecheck\]\s+if: \$\{\{ !inputs\.admin_design_only && !inputs\.cold_start_only && !inputs\.hero_target_url && needs\.scope\.outputs\.fixtures_only != 'true' \}\}/,
-    );
-    assert.match(workflow, /hero_target_url:[\s\S]*?type: string\s+default: ""/);
-    assert.match(
-      workflow,
-      /hosted-homepage:\s+if: \$\{\{ github\.event_name == 'workflow_dispatch' && inputs\.public_pages_only && inputs\.hero_target_url \}\}/,
+      /build:\s+needs: \[scope, typecheck\]\s+if: \$\{\{ !inputs\.admin_design_only && !inputs\.cold_start_only && needs\.scope\.outputs\.fixtures_only != 'true' \}\}/,
     );
     assert.match(workflow, /checks:[\s\S]*?needs: scope[\s\S]*?docs_only != 'true'/);
     for (const job of ["checks", "typecheck"]) {
